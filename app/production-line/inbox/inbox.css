@@ -1,9 +1,9 @@
 /* The home page. The look comes from glass.css; these rules place the few things only this page has. Every rule sits under .inbox-page. */
-/* The page behind the app is the glass system's own near black while this page is open. */
-html:has(.inbox-page),body:has(.inbox-page){background:#070c15}
+/* The page behind the app is the room's pale sky while this page is open. */
+html:has(.inbox-page),body:has(.inbox-page){background:#f5f7fb}
 .line-app.line-refined.inbox-page .lg-banner{margin-bottom:16px}
 /* A commercial's name opens it, so one with nothing waiting can still be reached in one tap. */
-.line-app.line-refined.inbox-page .inbox-open{position:relative;display:inline-block;max-width:100%;color:inherit;text-decoration:none;overflow-wrap:anywhere;border-radius:3px}
+.line-app.line-refined.inbox-page .inbox-open{position:relative;display:inline-block;max-width:100%;color:inherit;text-decoration:none;overflow-wrap:anywhere;border-radius:0}
 /* The name is one line of text; the place a thumb can press is a full 44px, without moving anything around it. */
 .line-app.line-refined.inbox-page .inbox-open::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
 .line-app.line-refined.inbox-page .inbox-open:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lg-line)}
@@ -28,7 +28,7 @@ html:has(.inbox-page),body:has(.inbox-page){background:#070c15}
 /* The link to the relay window and a hold sit under the shot count, on one line where there is room. */
 .line-app.line-refined.inbox-page .inbox-line{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0;padding:0 6px 6px}
 .line-app.line-refined.inbox-page .inbox-line .lg-relay{padding:0;white-space:normal}
-.line-app.line-refined.inbox-page .inbox-relay{display:inline-flex;align-items:center;min-height:32px;border-radius:3px}
+.line-app.line-refined.inbox-page .inbox-relay{display:inline-flex;align-items:center;min-height:32px;border-radius:0}
 .line-app.line-refined.inbox-page .lg-link.inbox-relay{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
 .line-app.line-refined.inbox-page a.lg-relay.inbox-relay:hover{text-decoration:underline;text-underline-offset:3px}
 /* The figures the bar of the review page shows, in one line under the shot count. Beside the relay link, where the newest decision has got to: quiet while it is
@@ -69,7 +69,7 @@ html:has(.inbox-page),body:has(.inbox-page){background:#070c15}
 .line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading{margin:14px 0 0}
 .line-app.line-refined.inbox-page .inbox-accounts .lg-rv-readingrow{grid-template-columns:minmax(0,1fr)}
 .line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading :is(input,select){height:44px;font-size:16px}
-.line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading .lg-btn:disabled{color:var(--lg-ink-3);--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading .lg-btn:disabled{color:var(--lg-ink-3);--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:inset 0 0 0 1.5px rgba(13,16,20,.23)}
 @media (max-width:1100px){.line-app.line-refined.inbox-page .inbox-quiet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:850px){
   .line-app.line-refined.inbox-page .inbox-quiet{grid-template-columns:minmax(0,1fr);margin-top:20px}
@@ -85,8 +85,8 @@ html:has(.inbox-page),body:has(.inbox-page){background:#070c15}
 .line-app.line-refined.inbox-page .mobile-review summary::before{content:"";flex:none;width:20px;height:20px;background:var(--lg-brand-text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E") center/contain no-repeat}
 .line-app.line-refined.inbox-page .mobile-review p{max-width:65ch;margin:10px 0;overflow-wrap:anywhere}
 .line-app.line-refined.inbox-page .mobile-review a{color:var(--lg-brand-text);text-decoration:underline;text-decoration-color:var(--lg-brand);text-underline-offset:3px}
-.line-app.line-refined.inbox-page .mobile-review button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin:6px 8px 4px 0;padding:0 18px;border:0;border-radius:var(--lg-r-cap);background:rgba(214,232,246,.06);box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-ink);font:600 var(--lg-t-body)/1.2 var(--lg-font);cursor:pointer}
-.line-app.line-refined.inbox-page .mobile-review button:not(:disabled):hover{background:rgba(75,156,211,.20)}
+.line-app.line-refined.inbox-page .mobile-review button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin:6px 8px 4px 0;padding:0 18px;border:0;border-radius:var(--lg-r-cap);background:rgba(7,24,37,.06);box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-ink);font:600 var(--lg-t-body)/1.2 var(--lg-font);cursor:pointer}
+.line-app.line-refined.inbox-page .mobile-review button:not(:disabled):hover{background:rgba(34,111,163,.2)}
 .line-app.line-refined.inbox-page .mobile-review button:disabled{opacity:.45;cursor:default}
 .line-app.line-refined.inbox-page .mobile-review button:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
 /* KEEP APPROVALS: the tile's button and the link to the commercial on one row, wrapping on a phone. */
