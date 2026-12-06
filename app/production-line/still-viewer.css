@@ -5,7 +5,7 @@
 .tsd-sv-open:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (pointer:coarse){.tsd-sv-open{width:44px;height:44px;top:8px;right:8px}}
 
-.tsd-sv{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#000;color:#f6f7f8;font:400 15px/1.4 Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:contain}
+.tsd-sv{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#000;color:#f6f7f8;font:400 15px/1.4 var(--tsdpl-sans),Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:contain}
 .tsd-sv-bar{display:flex;align-items:center;gap:12px;min-height:56px;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));background:#07090c;border-bottom:1px solid rgba(255,255,255,.1)}
 .tsd-sv-what{flex:1 1 auto;min-width:0}
 .tsd-sv-name{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 14px/1.3 ui-monospace,"SF Mono",Menlo,monospace}
@@ -28,7 +28,7 @@
 .tsd-sv-hint{margin:0;padding:6px 14px max(8px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:rgba(246,247,248,.55);background:#07090c}
 
 /* His pins, the same shapes as on the review page, kept at one size on screen however far the picture is zoomed. */
-.tsd-sv-pin{position:absolute;display:grid;place-items:center;width:30px;height:38px;padding:0 0 9px;box-sizing:border-box;transform:translate(-50%,-100%) scale(var(--tsd-sv-inv,1));transform-origin:50% 100%;font:700 13px/1 Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;color:#f6f7f8;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));
+.tsd-sv-pin{position:absolute;display:grid;place-items:center;width:30px;height:38px;padding:0 0 9px;box-sizing:border-box;transform:translate(-50%,-100%) scale(var(--tsd-sv-inv,1));transform-origin:50% 100%;font:700 13px/1 var(--tsdpl-sans),Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;color:#f6f7f8;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M15 37C15 37 2 24.3 2 14.6a13 13 0 0 1 26 0C28 24.3 15 37 15 37z' fill='%232a2f34' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .tsd-sv-pin.is-new{color:#0b0d0e;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M15 37C15 37 2 24.3 2 14.6a13 13 0 0 1 26 0C28 24.3 15 37 15 37z' fill='%23fff' stroke='%230b0d0e' stroke-width='1.6'/%3E%3C/svg%3E")}
 .tsd-sv-pin.is-old{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M15 37C15 37 2 24.3 2 14.6a13 13 0 0 1 26 0C28 24.3 15 37 15 37z' fill='%230b0d0f' stroke='%23fff' stroke-width='1.6' fill-opacity='.84' stroke-dasharray='3 2.4'/%3E%3C/svg%3E")}

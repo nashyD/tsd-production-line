@@ -88,8 +88,9 @@ const abs=file=>JSON.stringify(path.resolve(file));
 fs.writeFileSync(path.join(dir,'setup.js'),SETUP);
 fs.writeFileSync(path.join(dir,'entry.tsx'),`import {createRoot} from 'react-dom/client';\nimport ImportClient from ${abs('app/production-line/import/import-client.tsx')};\nimport * as lib from ${abs('lib/production-line/import-plan.ts')};\nconst w=window as unknown as Record<string,unknown>;w.__lib=lib;\nw.__mount=(projectId:string,viewerId:string)=>{createRoot(document.getElementById('root')!).render(<ImportClient projectId={projectId} viewerId={viewerId}/>);return true;};\n`);
 fs.writeFileSync(path.join(dir,'page.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>import page test</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif}button{font:inherit;cursor:pointer}h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}</style><link rel="stylesheet" href="page.css"></head><body><div id="root"></div><script src="setup.js"></script><script src="page.js"></script></body></html>');
+// A dependency in the bundle reads process.env as it loads, and a browser has no process, so the bundle opens with an empty one.
 {const {build}=await import('esbuild').catch(()=>{throw new Error('esbuild is needed to bundle the page for this suite; it is installed with vite.');});
-  await build({entryPoints:[path.join(dir,'entry.tsx')],bundle:true,jsx:'automatic',format:'iife',define:{'process.env.NODE_ENV':'"production"'},outfile:path.join(dir,'page.js'),logLevel:'silent'});}
+  await build({entryPoints:[path.join(dir,'entry.tsx')],bundle:true,jsx:'automatic',format:'iife',define:{'process.env.NODE_ENV':'"production"'},banner:{js:'var process={env:{}};'},outfile:path.join(dir,'page.js'),logLevel:'silent'});}
 
 // Real folders on disk for the cases that need the browser's own folder handles: two hand-off folders written by the hand-off tool,
 // a production folder with a hand-off folder inside it, a hand-off folder with a stray file beside the hand-off, and a staged bundle.
@@ -308,8 +309,8 @@ try {
   // A commercial that is closed to imports: the one white button is the way to open it. Choosing a folder is still there, as an outline, and nothing asks for the ID.
   await check('closed',async()=>{await load({mount:false});await ev(`(__site.stage='disabled',true)`);await ev(`__mount(__P,__V)`);await until('the closed page',`/Closed to imports/.test(document.querySelector('h1')?.textContent||'')`);
     const primary=await ev(`[...document.querySelectorAll('.lg-btn--primary')].map(b=>b.tagName+' '+b.textContent.trim()+' '+(b.getAttribute('href')||''))`);assert.deepEqual(primary,['A Open the production line /production-line?project_id=cove']);
-    // It is drawn as the white button it is, dark words on white, also where it sits inside a notice.
-    const drawn=await ev(`(()=>{const s=getComputedStyle(document.querySelector('.lg-btn--primary'));return {fill:s.backgroundImage+' '+s.backgroundColor,ink:s.color};})()`);assert.match(drawn.fill,/rgb\(255, 255, 255\)/,JSON.stringify(drawn));assert.match(drawn.ink,/^rgb\(1?\d, 1?\d, 1?\d\)$/,JSON.stringify(drawn));
+    // It is drawn as the ink button it is, white words on ink, also where it sits inside a notice.
+    const drawn=await ev(`(()=>{const s=getComputedStyle(document.querySelector('.lg-btn--primary'));return {fill:s.backgroundImage+' '+s.backgroundColor,ink:s.color};})()`);assert.match(drawn.fill,/rgb\(13, 16, 20\)/,JSON.stringify(drawn));assert.match(drawn.ink,/^rgb\(255, 255, 255\)$/,JSON.stringify(drawn));
     assert.equal(await ev(`(()=>{const b=__button('Choose the hand-off folder');return !!b&&!b.disabled&&!b.classList.contains('lg-btn--primary');})()`),true);assert.ok(!await ev(`!!document.querySelector('.import-dock')||!!document.getElementById('import-confirm')`));
     // Opened in another tab and seen on coming back: the folder is the next thing to do, and it is the white button again.
     await ev(`(__site.stage='intake',window.dispatchEvent(new Event('focus')),true)`);await until('the open page',`/Bring files in/.test(document.querySelector('h1')?.textContent||'')`);

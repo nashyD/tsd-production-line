@@ -40,7 +40,8 @@ window.fetch=async(url,options={})=>{const u=new URL(String(url),location.href);
  if(options.method==='POST'){const body=JSON.parse(options.body);window.fixture.posts.push(body);throw Error('Synthetic interrupted reply');}
  const body=u.searchParams.has('request_id')?{status:window.fixture.receipt,event_id:u.searchParams.get('request_id')}:snapshot;return new Response(JSON.stringify(body),{status:200,headers:{'Content-Type':'application/json'}});};
 createRoot(document.getElementById('root')).render(<ProductionLine initial={snapshot} viewerId="fixture" projectId={project} projectTitle={snapshot.project_title} pilot={false} initialStep={scene?'scene':'one:clip'}/>);`;
-const bundle=await build({stdin:{contents:entry,loader:'tsx',resolveDir:root},bundle:true,write:false,format:'iife',platform:'browser',define:{'process.env.NODE_ENV':'"production"'},loader:{'.css':'empty'},logLevel:'silent'});
+// A dependency in the bundle reads process.env as it loads, and a browser has no process, so the bundle opens with an empty one.
+const bundle=await build({stdin:{contents:entry,loader:'tsx',resolveDir:root},bundle:true,write:false,format:'iife',platform:'browser',define:{'process.env.NODE_ENV':'"production"'},banner:{js:'var process={env:{}};'},loader:{'.css':'empty'},logLevel:'silent'});
 await stop(); // Release the bundler before the one browser starts.
 const styles=['app/globals.css','app/production-line/review.css','app/production-line/glass.css','app/production-line/rail.css','app/production-line/account-meter.css'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n');
 const html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+styles+'</style><body style="margin:0"><div id="root"></div><script>'+bundle.outputFiles[0].text.replaceAll('</script','<\\/script')+'</script>';

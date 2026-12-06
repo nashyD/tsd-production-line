@@ -42,7 +42,7 @@
 .line-app.line-refined.lg .lg-segs,.line-app.line-refined.lg .lg-tiles{position:relative;display:flex;min-width:0;margin:-5px;padding:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}
 .line-app.line-refined.lg .lg-segs::-webkit-scrollbar,.line-app.line-refined.lg .lg-tiles::-webkit-scrollbar{display:none}
 .line-app.line-refined.lg .lg-segs{gap:6px}
-.line-app.line-refined.lg .lg-seg{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;flex:1 0 auto;min-width:104px;height:60px;padding:8px 14px 0;border-radius:6px;text-align:left;white-space:nowrap;color:var(--lg-ink-2);--lg-bg-h:var(--lg-fill-1);scroll-snap-align:center;transition:background-color var(--lg-press) linear}
+.line-app.line-refined.lg .lg-seg{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;flex:1 0 auto;min-width:104px;height:60px;padding:8px 14px 0;border-radius:0;text-align:left;white-space:nowrap;color:var(--lg-ink-2);--lg-bg-h:var(--lg-fill-1);scroll-snap-align:center;transition:background-color var(--lg-press) linear}
 .line-app.line-refined.lg .lg-seg-t{font-size:var(--lg-t-body);font-weight:650;line-height:1.3;color:var(--lg-ink)}
 .line-app.line-refined.lg .lg-seg-w{font-size:var(--lg-t-sub);font-weight:500;line-height:1.3;color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
 .line-app.line-refined.lg .lg-seg-h{color:var(--lg-care)}
@@ -51,10 +51,10 @@
 .line-app.line-refined.lg :is(.lg-segs,.lg-tiles)[data-more="l"]{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 100%)}
 .line-app.line-refined.lg :is(.lg-segs,.lg-tiles)[data-more="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}
 /* The fill. The track is always there; the green part is drawn only for what he has approved. */
-.line-app.line-refined.lg .lg-seg-fill{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
-.line-app.line-refined.lg .lg-seg-fill>i{display:block;height:100%;border-radius:2px;background:var(--lg-ok)}
+.line-app.line-refined.lg .lg-seg-fill{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:0;background:rgba(13,16,20,.2);overflow:hidden}
+.line-app.line-refined.lg .lg-seg-fill>i{display:block;height:100%;border-radius:0;background:var(--lg-ok)}
 .line-app.line-refined.lg .lg-seg.is-locked .lg-seg-t{font-weight:600;color:var(--lg-ink-2)}
-/* A stage at rest is words over its track. The stage he is in carries the lens. A stage that waits on him is the one loud thing in the row: the white outline. */
+/* A stage at rest is words over its track. The stage he is in carries the lens. A stage that waits on him is the one loud thing in the row: the ink outline. */
 .line-app.line-refined.lg .lg-seg.is-viewed{--lg-bg:var(--lg-fill-2);--lg-bg-h:var(--lg-fill-2);--lg-sh:var(--lg-lens)}
 .line-app.line-refined.lg .lg-seg.is-yours{--lg-sh:inset 0 0 0 1.5px var(--lg-you)}
 .line-app.line-refined.lg .lg-seg:is(.is-viewed,.is-yours) :is(.lg-seg-t,.lg-seg-w){color:var(--lg-ink)}
@@ -84,15 +84,15 @@
 
 /* 4. ROW 2, THE SHOTS -----------------------------------------------------
    One tile per shot of the stage he is in: the real frame, the shot's own
-   name, its state in words. The tile he is on carries the white outline. */
+   name, its state in words. The tile he is on carries the ink outline. */
 .line-app.line-refined.lg .lg-tiles{gap:8px}
-.line-app.line-refined.lg .lg-tile{display:grid;grid-template-columns:clamp(60px,34%,96px) minmax(0,1fr);align-items:center;gap:9px;flex:1 1 0;min-width:164px;max-width:320px;padding:5px 9px 5px 5px;border-radius:5px;text-align:left;color:var(--lg-ink-2);--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);scroll-snap-align:center;transition:background-color var(--lg-press) linear}
-.line-app.line-refined.lg .lg-tile-pic{position:relative;display:block;width:100%;height:46px;border-radius:4px;overflow:hidden;background:#000}
+.line-app.line-refined.lg .lg-tile{display:grid;grid-template-columns:clamp(60px,34%,96px) minmax(0,1fr);align-items:center;gap:9px;flex:1 1 0;min-width:164px;max-width:320px;padding:5px 9px 5px 5px;border-radius:0;text-align:left;color:var(--lg-ink-2);--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);scroll-snap-align:center;transition:background-color var(--lg-press) linear}
+.line-app.line-refined.lg .lg-tile-pic{position:relative;display:block;width:100%;height:46px;border-radius:0;overflow:hidden;background:#0d1014}
 .line-app.line-refined.lg .lg-tile-pic>img{display:block;width:100%;height:100%;object-fit:cover}
 /* No file, or one that will not load: a quiet empty frame, narrower than a picture. The state is in the words beside it. */
-.line-app.line-refined.lg .lg-tile-pic.is-none{background:rgba(0,0,0,.2);border:1px dashed rgba(255,255,255,.34)}
+.line-app.line-refined.lg .lg-tile-pic.is-none{background:rgba(255,255,255,.54);border:1px dashed rgba(13,16,20,.391)}
 .line-app.line-refined.lg .lg-tile.is-empty{grid-template-columns:46px minmax(0,1fr)}
-.line-app.line-refined.lg .lg-tile-no{position:absolute;left:3px;top:3px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:3px;background:var(--lg-frost);color:var(--lg-ink);font-size:var(--lg-t-cap);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.line-app.line-refined.lg .lg-tile-no{position:absolute;left:3px;top:3px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:0;background:var(--lg-frost);color:var(--lg-ink);font-size:var(--lg-t-cap);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 /* A clip says so in the corner of its still, so the picture itself stays clear. */
 .line-app.line-refined.lg .lg-tile-play{position:absolute;left:3px;bottom:3px;width:17px;height:17px}
 .line-app.line-refined.lg .lg-tile-t{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -124,7 +124,7 @@
   .line-app.line-refined.lg .lg-rail.lg-rail--bar{gap:4px 8px;padding:6px 8px 10px}
   .line-app.line-refined.lg .lg-stages{--lg-st-gap:6px}
   .line-app.line-refined.lg .lg-rail-map-w{display:none}
-  .line-app.line-refined.lg .lg-seg{flex:0 0 auto;min-width:116px;height:58px;padding:8px 13px 0;border-radius:6px}
+  .line-app.line-refined.lg .lg-seg{flex:0 0 auto;min-width:116px;height:58px;padding:8px 13px 0;border-radius:0}
   .line-app.line-refined.lg .lg-seg-fill{left:13px;right:13px;bottom:7px}
   .line-app.line-refined.lg .lg-tile{flex:0 0 auto;width:208px;max-width:none}
   .line-app.line-refined.lg .lg-figs{order:3;padding:0 13px}
@@ -157,12 +157,12 @@
 @media (max-height:860px) and (min-width:851px){
   .line-app.line-refined.lg .lg-rail.lg-rail--bar{row-gap:4px;padding-top:6px;padding-bottom:9px}
   .line-app.line-refined.lg .lg-stages{--lg-st-gap:6px}
-  .line-app.line-refined.lg .lg-seg{height:52px;padding-top:6px;border-radius:6px}
+  .line-app.line-refined.lg .lg-seg{height:52px;padding-top:6px;border-radius:0}
   .line-app.line-refined.lg .lg-seg-t{font-size:14px}
   .line-app.line-refined.lg .lg-seg-fill{bottom:6px}
   .line-app.line-refined.lg .lg-figs{min-height:18px;line-height:1.4}
-  .line-app.line-refined.lg .lg-tile{padding:4px 9px 4px 4px;border-radius:5px}
-  .line-app.line-refined.lg .lg-tile-pic{height:40px;border-radius:4px}
+  .line-app.line-refined.lg .lg-tile{padding:4px 9px 4px 4px;border-radius:0}
+  .line-app.line-refined.lg .lg-tile-pic{height:40px;border-radius:0}
 }
 /* A tall desk has the room for bigger pictures. */
 @media (min-height:1000px) and (min-width:1200px){
@@ -183,8 +183,8 @@
 }
 
 /* FRAMES: at the Frames stage each shot's 3D frame and its still stand together, the 3D frame first and marked 3D. */
-.line-app.line-refined.lg .lg-pair{display:flex;flex:0 0 auto;gap:4px;padding:3px;border-radius:6px;background:var(--lg-fill-1);scroll-snap-align:center}
+.line-app.line-refined.lg .lg-pair{display:flex;flex:0 0 auto;gap:4px;padding:3px;border-radius:0;background:var(--lg-fill-1);scroll-snap-align:center}
 .line-app.line-refined.lg .lg-pair>.lg-tile{flex:0 0 auto;min-width:150px;max-width:220px}
-.line-app.line-refined.lg .lg-tile-kind{position:absolute;left:4px;top:4px;z-index:1;padding:0 5px;border-radius:3px;background:var(--lg-frost);color:var(--lg-ink);font-size:12px;font-weight:700;letter-spacing:.04em}
+.line-app.line-refined.lg .lg-tile-kind{position:absolute;left:4px;top:4px;z-index:1;padding:0 5px;border-radius:0;background:var(--lg-frost);color:var(--lg-ink);font-size:12px;font-weight:700;letter-spacing:.04em}
 .line-app.line-refined.lg .lg-pair-board{flex:0 0 auto;min-width:150px}
 .line-app.line-refined.lg .lg-pair-board>.lg-icon{width:22px;height:22px;justify-self:center}

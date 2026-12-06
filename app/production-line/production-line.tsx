@@ -69,6 +69,7 @@ import {lineFigures as figuresFromRules} from '../../lib/production-line/metrics
 import {VIEW_ONLY} from '../../lib/production-line/people';
 import {LeadCard,leadWords} from './lead-card';
 import {ActsCard,actsShown} from './acts-card';
+import {StageMargin} from './daylight';
 // Whatever their own types are, the page hands each the snapshot as it is and passes on what it answers. A rule that fails hands over nothing and the bar draws as it did before.
 type FromRules=((snapshot:unknown)=>unknown)|undefined;
 const RULES:{barFor?:FromRules;lineFigures?:FromRules}={barFor:barFromRules as unknown as FromRules,lineFigures:figuresFromRules as unknown as FromRules};
@@ -780,6 +781,8 @@ export default function ProductionLine({initial,initialRollout=null,viewerId,per
   <section className={'lg-stage'+(reads||onCard?' lg-rv-readstage':'')} aria-label={onCard?'The shot card under review':'The file under review'}>{sweep&&step&&<SweepStrip sweep={sweep} at={step.id} cells={rail?.cells||[]} waiting={sweepWaiting} name={nameOf} onGo={id=>chooseStep(id)} onLeave={()=>setSweep(null)}/>}
    {cardHere?.current&&version&&<div className="lg-rv-above"><FaceSwitch card={'Card v'+cardHere.current.number+(cardHere.state==='waiting'?' · waiting':'')} file={(kind==='image'?'Still':'File')+' v'+(currentVersion?.number??version.number)} face={face} onFace={setFace}/></div>}
    {!onCard&&optionSet&&version&&<div className="lg-rv-above"><OptionsStrip set={optionSet} at={version.id} onGo={chooseVersion} side={optionSide} onSide={kind==='image'?setOptionSide:undefined}/></div>}
+   {/* The margin beside the film, for the eye only: the shot's numeral, its name and the colours of the still on screen (daylight.tsx). */}
+   {!reads&&!onCard&&step&&version&&source&&<StageMargin mark={shotIndex>=0?String(shotIndex+1):stepTitle.trim().charAt(0).toUpperCase()} name={shotIndex>=0?stepSub||stepTitle:stepTitle} place={shotIndex>=0&&line?({reference:'Still',clip:'Clip',frame:'3D frame'}[step.role as string]||'Shot')+' '+(shotIndex+1)+' of '+line.shots.length:undefined} still={stillRef} ready={kind==='image'&&loaded&&!compare} file={source}/>}
    <div className="lg-fit" onTouchStart={optionSet&&!onCard?e=>{swipe.current=e.touches[0]?.clientX??null;}:undefined} onTouchEnd={optionSet&&!onCard?e=>{const from=swipe.current,to=from===null?null:swipeTo(optionSet,version?.id,(e.changedTouches[0]?.clientX??from)-from);swipe.current=null;if(to&&!composer.open)chooseVersion(to);}:undefined}>{!onCard&&step?.role==='scene'&&version&&data?<ScenePreview key={projectId+':'+version.id} data={data} version={version} onActive={()=>{mediaRef.current?.pause();setLoaded(false);setPlaying(false);}}>{stageBody}</ScenePreview>:stageBody}</div></section>
   <aside className="lg-context" aria-label="About this version">
    {/* A question from a session comes first: one tap answers it. */}

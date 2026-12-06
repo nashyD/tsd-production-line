@@ -1,23 +1,23 @@
 /* Higgsfield account meter. Every rule sits under .account-meter and carries the review palette itself, so it draws the same in the header, in a drawer and on the relay page. */
-.account-meter{--am-text:#eef2f3;--am-soft:#cdd3de;--am-muted:#939fb0;--am-rule:#2c384a;--am-warn:#e6ca99;--am-warn-edge:#786649;min-width:0;margin:0;padding:0;color:var(--am-text);font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:0;text-align:left}
+.account-meter{--am-text:#0a0e0f;--am-soft:#1c222d;--am-muted:#445060;--am-rule:#d2d9e3;--am-warn:#5c4213;--am-warn-edge:#d0c6b6;min-width:0;margin:0;padding:0;color:var(--am-text);font-family:var(--tsdpl-sans),Inter,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.5;letter-spacing:0;text-align:left}
 .account-meter ul{list-style:none;margin:0;padding:0}.account-meter li{margin:0;padding:0;font-size:inherit;min-width:0}
 /* Each piece of text is drawn on its own, so a direction mark inside one can never reorder the words beside it. */
 .account-meter span{unicode-bidi:isolate}
-.account-meter .account-meter-caption{margin:0 0 4px;font-size:10px;letter-spacing:.3px;color:#c1cad7}
+.account-meter .account-meter-caption{margin:0 0 4px;font-size:10px;letter-spacing:.3px;color:#222b37}
 /* One line per account: its name, what it was last seen to hold, and when it resets. Beneath it, who said so and how long ago. There is no bar, because the provider gives no allotment to draw one against. */
 .account-meter .account-meter-row{display:grid;grid-template-columns:minmax(0,1fr) auto 124px;grid-template-areas:"name credits reset" "source source source";align-items:baseline;gap:3px 14px;padding:10px 0 10px 10px;border-top:1px solid var(--am-rule);border-left:2px solid transparent}.account-meter li:first-child .account-meter-row{border-top-color:transparent}
-.account-meter .account-meter-name{grid-area:name;min-width:0;font-size:13px;font-weight:500;color:#e3eadf;overflow-wrap:anywhere}
-.account-meter .account-meter-credits{grid-area:credits;min-width:0;font-size:13px;font-variant-numeric:tabular-nums;text-align:right;color:#eef2e9;overflow-wrap:anywhere}
-.account-meter .account-meter-reset{grid-area:reset;min-width:0;font-size:11px;text-align:right;color:#a6b1c0}
-.account-meter .account-meter-source{grid-area:source;min-width:0;font-size:11px;color:var(--am-muted);overflow-wrap:anywhere}.account-meter .account-meter-note{color:#b4becd}.account-meter .account-meter-flag{font-weight:500;color:var(--am-warn)}
+.account-meter .account-meter-name{grid-area:name;min-width:0;font-size:13px;font-weight:500;color:#161d12;overflow-wrap:anywhere}
+.account-meter .account-meter-credits{grid-area:credits;min-width:0;font-size:13px;font-variant-numeric:tabular-nums;text-align:right;color:#10140b;overflow-wrap:anywhere}
+.account-meter .account-meter-reset{grid-area:reset;min-width:0;font-size:11px;text-align:right;color:#37414f}
+.account-meter .account-meter-source{grid-area:source;min-width:0;font-size:11px;color:var(--am-muted);overflow-wrap:anywhere}.account-meter .account-meter-note{color:#2b3543}.account-meter .account-meter-flag{font-weight:500;color:var(--am-warn)}
 /* A stale reading, one from before the last reset and a missing one are each marked by a dashed edge as well as by colour, a number that may be out of date is underlined, and the words in the row say which it is. */
 .account-meter .account-meter-row.is-stale,.account-meter .account-meter-row.is-before-reset,.account-meter .account-meter-row.is-none{border-left:2px dashed var(--am-warn-edge)}
 .account-meter .account-meter-row.is-stale .account-meter-credits,.account-meter .account-meter-row.is-before-reset .account-meter-credits{text-decoration:underline dashed var(--am-warn-edge);text-underline-offset:3px}
 .account-meter .account-meter-row.is-none .account-meter-credits{font-size:12px;color:var(--am-warn)}
 /* Header chips: one row where there is room, wrapping where there is not, and never scrolling sideways. A chip keeps its words at every width. */
 .account-meter.is-compact{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;font-size:10px}.account-meter.is-compact li{display:flex;max-width:100%}
-.account-meter .account-chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;min-width:0;max-width:100%;padding:4px 9px;border:1px solid #344257;border-radius:2px;background:#18212d;color:#a6b1c0;letter-spacing:.2px}
-.account-meter .account-chip-name{font-weight:600;color:var(--am-soft);overflow-wrap:anywhere}.account-meter .account-chip-credits{font-variant-numeric:tabular-nums;white-space:nowrap;color:#eef2e9}.account-meter .account-chip-age{white-space:nowrap}.account-meter .account-chip-flag{white-space:nowrap;color:var(--am-warn)}.account-meter .account-chip-reset{white-space:nowrap}
+.account-meter .account-chip{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;min-width:0;max-width:100%;padding:4px 9px;border:1px solid #cad2de;border-radius:0;background:#e9edf2;color:#37414f;letter-spacing:.2px}
+.account-meter .account-chip-name{font-weight:600;color:var(--am-soft);overflow-wrap:anywhere}.account-meter .account-chip-credits{font-variant-numeric:tabular-nums;white-space:nowrap;color:#10140b}.account-meter .account-chip-age{white-space:nowrap}.account-meter .account-chip-flag{white-space:nowrap;color:var(--am-warn)}.account-meter .account-chip-reset{white-space:nowrap}
 .account-meter .account-chip.is-none,.account-meter .account-chip.is-stale,.account-meter .account-chip.is-before-reset{border-style:dashed;border-color:var(--am-warn-edge)}
 /* In the review header the chips take a row of their own under the three header cells. */
 .line-app.line-refined .line-top>.account-meter.is-compact{grid-column:1/-1}
@@ -29,13 +29,13 @@
 .account-meter .account-meter-check{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 14px;font-size:11px;color:var(--am-soft)}
 .account-meter .account-meter-row:has(.account-meter-check){grid-template-areas:"name credits reset" "source source source" "check check check"}
 .account-meter .account-meter-check{grid-area:check}
-.account-summary{margin:0 0 14px;padding:14px;border:1px solid #344257;border-radius:5px;background:#151c21;color:#e3eadf;font:13px/1.45 Inter,Arial,sans-serif;min-width:0}
-.account-summary p{margin:6px 0;color:#b5bfcd;font-size:12px;overflow-wrap:anywhere}
+.account-summary{margin:0 0 14px;padding:14px;border:1px solid #cad2de;border-radius:0;background:#eff2f4;color:#161d12;font:13px/1.45 var(--tsdpl-sans),Inter,Arial,sans-serif;min-width:0}
+.account-summary p{margin:6px 0;color:#2b3542;font-size:12px;overflow-wrap:anywhere}
 .account-summary-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
 .account-summary-total strong{font-size:22px;font-variant-numeric:tabular-nums}
-.account-summary .account-summary-care{color:#e6ca99}.account-summary details{margin:10px 0}.account-summary summary{cursor:pointer;min-height:32px}
+.account-summary .account-summary-care{color:#5c4213}.account-summary details{margin:10px 0}.account-summary summary{cursor:pointer;min-height:32px}
 .account-summary-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(110px,1fr);gap:10px}
 .account-summary-fields label{display:grid;gap:4px;min-width:0}
-.account-summary-fields :is(select,input){box-sizing:border-box;min-width:0;width:100%;min-height:44px;padding:8px;background:#202b31;color:#eef2e9;border:1px solid #657589;border-radius:3px;font-size:16px}
+.account-summary-fields :is(select,input){box-sizing:border-box;min-width:0;width:100%;min-height:44px;padding:8px;background:#e7ecef;color:#10140b;border:1px solid #abb4bf;border-radius:0;font-size:16px}
 @media(max-width:700px){.account-meter .account-meter-row:has(.account-meter-check){grid-template-areas:"name credits" "reset reset" "source source" "check check"}}
 @media(max-width:480px){.account-summary-fields{grid-template-columns:minmax(0,1fr)}}

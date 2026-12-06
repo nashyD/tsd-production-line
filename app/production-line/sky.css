@@ -1,0 +1,225 @@
+/* ==========================================================================
+   TSD Production Line · sky.css · the Daylight look, in Sky
+
+   A light room in Carolina blue. The page is a soft sky wash with grain; the
+   film sits in it with registration ticks; one sharp pane of glass holds the
+   decision; progress is a ruled line with square stations; the shots of the
+   stage run along the foot of the window as a strip of real frames.
+
+   The colours, the faces and the base controls are in glass.css (section 1
+   holds every token). This file is the composition laid over it: the room,
+   the stage line, the strip, the film and its margin, and where the decision
+   sits. It changes how things look and where they sit, and never what they
+   do. It is loaded once from app/layout.tsx. Every rule is nested under the
+   root selector below, written three times over so that it outweighs the
+   sheets it restyles whatever order the bundler loads them in.
+
+   Colour law, unchanged in meaning:
+     ink     your move: the one loud button, the waiting count, the outline
+     green   your approval and nothing else
+     coral   you sent it back
+     amber   a caution or a record
+     blue    the brand: the mark, links, focus, the place you are on
+   ========================================================================== */
+
+.line-app.line-refined.line-app.line-refined.line-app.line-refined{
+
+  /* 1. MEASURES ----------------------------------------------------------- */
+  --sky-gutter:0px;                   /* the margin left of the film, where the numeral stands */
+  --sky-aside:272px;                  /* the notes column right of the film */
+  --sky-strip-h:112px;                /* the strip of shots at the foot of the window */
+
+  /* 2. THE ROOM ----------------------------------------------------------- */
+  .lg-ambient{background:linear-gradient(180deg,#eef5fb,#d6e6f3)}
+  .lg-ambient::before{content:"";position:absolute;inset:-120px;filter:blur(60px);
+    background:
+      radial-gradient(42% 52% at 14% 26%,#fff 0,rgba(255,255,255,0) 70%),
+      radial-gradient(46% 58% at 88% 58%,var(--lg-amb-1) 0,rgba(111,176,226,0) 72%),
+      radial-gradient(40% 46% at 30% 96%,var(--lg-amb-2) 0,rgba(169,210,242,0) 70%),
+      radial-gradient(30% 34% at 62% 8%,var(--lg-amb-3) 0,rgba(207,230,248,0) 70%)}
+  .lg-ambient::after{opacity:1;mix-blend-mode:normal;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/200px 200px,
+      radial-gradient(1100px 620px at 50% 44%,rgba(255,255,255,0) 0,rgba(236,243,249,.45) 100%),
+      linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 30%,rgba(255,255,255,.3))}
+  .lg-ambient-src{display:none}
+
+  /* 3. MARKS -------------------------------------------------------------- */
+
+
+  .lg-ring{background:conic-gradient(var(--lg-you) calc(var(--lg-left,1)*360deg),rgba(13,16,20,.16) 0)}
+  .lg-tick input:focus-visible~.lg-box{box-shadow:inset 0 0 0 2px var(--lg-you),0 0 0 7px rgba(255,255,255,.75)}
+
+  /* 4. CARDS -------------------------------------------------------------- */
+  .lg-thumb{border-radius:0;background:#0d1014;box-shadow:0 0 0 1px rgba(13,16,20,.5)}
+  .lg-thumb::after{box-shadow:none}
+  .lg-thumb--none{background:repeating-linear-gradient(135deg,rgba(13,16,20,.07) 0 1px,transparent 1px 9px),rgba(255,255,255,.5);color:var(--lg-ink-3);box-shadow:inset 0 0 0 1px rgba(13,16,20,.22)}
+  .lg-prev .lg-btn,.lg-rv-offer{--lg-bg:rgba(255,255,255,.46);--lg-bg-h:rgba(255,255,255,.8);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 0 2px rgba(13,16,20,.1),0 8px 18px -12px rgba(var(--lg-shade),.5)}
+  .lg-card-k{font:italic 500 19px/1.2 var(--lg-display);color:var(--lg-ink);letter-spacing:0}
+  .lg-card-k .lg-icon{color:var(--lg-ink-2)}
+  .lg-quote blockquote{border-left:1px solid var(--lg-ink)}
+  .lg-title{font-weight:700;letter-spacing:-.015em}
+
+  /* 5. THE RAIL ----------------------------------------------------------- */
+  .lg-switch{font-weight:650}
+  .lg-waitpill{font-family:var(--lg-mono);font-size:12px;font-weight:500;letter-spacing:-.01em}
+  .lg-waitpill:not(.is-zero){--lg-bg:var(--lg-you);--lg-bg-h:#1c2530;color:#fff}
+  .lg-waitpill.is-zero{--lg-bg:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px rgba(13,16,20,.16)}
+
+  /* The stages: one ruled line, a square station for each stage, its name and its count in words beneath. */
+  .lg-seg{min-width:96px;height:64px;padding:25px 14px 0 0;border-radius:0;overflow:visible;--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:0 0 rgba(0,0,0,0)}
+  .lg-seg::before{content:"";position:absolute;left:0;right:-6px;top:9px;height:1px;background:rgba(13,16,20,.24)}
+  .lg-seg:last-child::before{right:0}
+  .lg-seg::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--lg-ink);transition:transform var(--lg-press) var(--lg-ease)}
+  .lg-seg:hover::after{transform:scale(1.25)}
+  .lg-seg-fill{left:0;right:-6px;top:8px;bottom:auto;height:3px;border-radius:0;background:none;overflow:visible}
+  .lg-seg:last-child .lg-seg-fill{right:0}
+  .lg-seg-fill>i{border-radius:0;background:var(--lg-ink)}
+  .lg-seg-t{font-size:13px;font-weight:650;line-height:1.3}
+  .lg-seg-w{font-size:12px;line-height:1.35;color:var(--lg-ink-2)}
+  .lg-seg-y{font-weight:700}
+  .lg-seg-h{color:var(--lg-care)}
+  /* Every part approved: a solid station, and the count in green. */
+  .lg-seg:has(.lg-seg-fill>i[style*="100%"])::after{background:var(--lg-ink)}
+  .lg-seg:has(.lg-seg-fill>i[style*="100%"]) .lg-seg-w{color:var(--lg-ok);font-weight:600}
+  .lg-seg.is-locked::after{box-shadow:inset 0 0 0 1.5px rgba(13,16,20,.3);background:rgba(255,255,255,.6)}
+  .lg-seg.is-locked :is(.lg-seg-t,.lg-seg-w){color:var(--lg-ink-3)}
+  .lg-seg.is-yours{--lg-sh:0 0 rgba(0,0,0,0)}
+  .lg-seg.is-yours::after{left:0;top:3px;width:13px;height:13px;background:linear-gradient(var(--lg-ink),var(--lg-ink)) center/5px 5px no-repeat,#fff}
+  .lg-seg.is-yours .lg-seg-w{font-weight:700;color:var(--lg-ink)}
+  /* Where he is: the large station with the blue square. */
+  .lg-seg.is-viewed{--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:0 0 rgba(0,0,0,0)}
+  .lg-seg.is-viewed::after{left:0;top:0;width:19px;height:19px;background:linear-gradient(var(--lg-brand),var(--lg-brand)) center/7px 7px no-repeat,#fff;box-shadow:inset 0 0 0 1.5px var(--lg-ink),0 0 0 5px rgba(255,255,255,.8)}
+  .lg-seg.is-viewed:has(.lg-seg-fill>i[style*="100%"])::after{background:linear-gradient(#fff,#fff) center/7px 7px no-repeat,var(--lg-ink)}
+  .lg-seg.is-skipped::after{box-shadow:inset 0 0 0 1.5px var(--lg-care);background:#fff}
+  .lg-seg.is-skipped .lg-seg-fill{top:8px;height:3px}
+  .lg-figs{padding:0;font-size:12px;color:var(--lg-ink-2)}
+  .lg-figs b{font-family:var(--lg-mono);font-size:11px;font-weight:400;letter-spacing:-.03em;color:var(--lg-ink)}
+
+  /* The shots of the stage: a strip of real frames. */
+  .lg-tile{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:132px;max-width:236px;padding:0;border-radius:0;--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:0 0 rgba(0,0,0,0)}
+  .lg-tile.is-empty{display:flex}
+  .lg-tile-pic{height:60px;border-radius:0;background:#0d1014;box-shadow:0 0 0 1px rgba(13,16,20,.55);transition:transform var(--lg-move) var(--lg-ease),box-shadow var(--lg-move) var(--lg-ease)}
+  .lg-tile-pic.is-none{background:repeating-linear-gradient(135deg,rgba(13,16,20,.08) 0 1px,transparent 1px 9px),rgba(255,255,255,.5);border:0;box-shadow:inset 0 0 0 1px rgba(13,16,20,.26)}
+  .lg-tile:hover .lg-tile-pic{transform:translateY(-2px)}
+  .lg-tile-no{left:0;top:0;min-width:22px;height:22px;padding:0 5px 1px;border-radius:0;background:#fff;color:var(--lg-ink);font:italic 500 16px/1 var(--lg-display)}
+  .lg-tile-m{right:0;bottom:0;width:22px;height:22px;border-radius:0;background:#fff}
+  .lg-tile-kind{border-radius:0;font-family:var(--lg-mono);font-size:11px;font-weight:500;left:auto;right:0;top:0}
+  .lg-tile-t{gap:1px;padding-right:6px}
+  .lg-tile-n{-webkit-line-clamp:1;font-size:13px;font-weight:650}
+  .lg-tile-s{font-size:12px;color:var(--lg-ink-2)}
+  .lg-tile.is-complete .lg-tile-s{color:var(--lg-ok);font-weight:600}
+  .lg-tile.is-changes .lg-tile-s{color:var(--lg-back);font-weight:600}
+  .lg-tile.is-changes .lg-tile-pic::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(217,87,63,.6) 0 1.5px,transparent 1.5px 9px)}
+  .lg-tile.is-yours .lg-tile-s{font-weight:700;color:var(--lg-ink)}
+  .lg-tile.is-viewed{--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:0 0 rgba(0,0,0,0)}
+  .lg-tile.is-viewed .lg-tile-pic{transform:translateY(-6px);box-shadow:0 0 0 2px var(--lg-ink),0 0 0 6px rgba(255,255,255,.8),0 16px 26px -10px rgba(var(--lg-shade),.6)}
+  .lg-tile.is-viewed :is(.lg-tile-s,.lg-tile-h){color:var(--lg-ink)}
+  .lg-tile.is-viewed.is-complete .lg-tile-s{color:var(--lg-ok)}
+  .lg-tile.is-viewed.is-changes .lg-tile-s{color:var(--lg-back)}
+  .lg-pair{border-radius:0;background:rgba(255,255,255,.3);gap:10px;padding:0}
+
+  /* 6. THE FILM ----------------------------------------------------------- */
+  .lg-frame{background:#0d1014;box-shadow:0 0 0 1px rgba(13,16,20,.6),0 2px 0 rgba(255,255,255,.4),0 34px 60px -30px rgba(var(--lg-shade),.75)}
+  .lg-caption{font-family:var(--lg-mono);font-size:11px;letter-spacing:-.02em;color:var(--lg-ink-2)}
+  .lg-caption .lg-mono{font-size:11px;color:var(--lg-ink)}
+  .lg-caption .lg-link{font-family:var(--lg-font);font-size:12px;letter-spacing:0}
+
+  /* The margin beside the film: the shot's numeral, its name, and five colours read from the frame. */
+  .lg-sky-margin{display:none}
+  .lg-sky-num{display:block;font:italic 400 clamp(230px,40vh,430px)/.76 var(--lg-display);font-variation-settings:"opsz" 96;letter-spacing:-.05em;padding:.12em 0 0 .03em;color:rgba(255,255,255,.84);text-shadow:0 1px 0 rgba(255,255,255,.9),0 30px 60px rgba(40,96,150,.3);white-space:nowrap;user-select:none}
+  .lg-sky-margin.is-wide .lg-sky-num{font-size:clamp(150px,24vh,260px)}
+  .lg-sky-cap{margin-top:18px;max-width:calc(var(--sky-gutter) - 22px)}
+  .lg-sky-cap>em{display:block;font:italic 500 28px/1.08 var(--lg-display);color:var(--lg-ink);text-wrap:balance}
+  .lg-sky-cap>span{display:block;margin-top:8px;font-size:13px;color:var(--lg-ink-2)}
+  .lg-sky-chips{display:grid;gap:5px;margin-top:auto;padding:0;list-style:none}
+  .lg-sky-chips>li{display:flex;align-items:center;gap:9px;font:500 11px/1 var(--lg-mono);letter-spacing:-.02em;color:var(--lg-ink-2)}
+  .lg-sky-chips>li>i{flex:none;width:20px;height:20px;box-shadow:0 0 0 1px rgba(13,16,20,.5),0 0 0 3px rgba(255,255,255,.7)}
+
+  /* 7. THE DECISION ------------------------------------------------------- */
+  .lg-bar{box-shadow:var(--lg-g-edge),0 1px 1px rgba(13,16,20,.06),0 22px 44px -18px rgba(var(--lg-shade),.55)}
+  .lg-bar-line{color:var(--lg-ink-2)}
+  .lg-rv-delivery.is-care{color:var(--lg-care)}
+
+  /* 8. BESIDE THE FILM ---------------------------------------------------- */
+  &.lg--review .lg-context .lg-card{padding:14px 0 0;background:none;box-shadow:none;border-top:1px solid rgba(13,16,20,.2)}
+  &.lg--review .lg-context .lg-card-k{margin-bottom:10px}
+  &.lg--review .lg-context .lg-title{font-size:17px;letter-spacing:-.01em}
+  &.lg--review .lg-context .lg-sub{font-size:14px}
+
+  /* 9. DESK: THE DAYLIGHT REVIEW ------------------------------------------
+     The rail loses its bar and is drawn on the room. The film stands in the
+     middle with the numeral in the margin, the notes run down the right, the
+     glass rests on the foot of the film and the strip of shots is at the foot
+     of the window. */
+  @media (min-width:851px){
+    &.lg--review .lg-top{padding:14px 24px 0}
+    &.lg--review .lg-rail.lg-rail--bar{padding:0;gap:6px 8px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+    &.lg--review .lg-rail.lg-rail--bar::before{content:none}
+    &.lg--review .lg-rail--bar .lg-rail-id::before{margin-left:0}
+    &.lg--review .lg-rail--bar .lg-rv-name{font:italic 500 23px/1.15 var(--lg-display);letter-spacing:0}
+    &.lg--review .lg-rail--bar .lg-switch{padding-left:8px}
+    &.lg--review .lg-stages{--lg-st-gap:4px}
+    &.lg--review .lg-review{grid-template-columns:minmax(0,1fr) var(--sky-aside);column-gap:28px;padding:12px 24px 0}
+    &.lg--review .lg-stage{position:relative}
+    &.lg--review .lg-fit{position:relative;z-index:1}
+    &.lg--review .lg-fitbox{display:flex;flex-direction:column}
+    &.lg--review .lg-caption{order:-1;height:auto;min-height:26px;padding:0 0 8px}
+    /* Registration ticks, a hair outside each corner of the film. */
+    &.lg--review .lg-frame::before{content:"";position:absolute;inset:-21px;pointer-events:none;
+      background:
+        linear-gradient(var(--lg-ink),var(--lg-ink)) 0 21px/14px 1px no-repeat,
+        linear-gradient(var(--lg-ink),var(--lg-ink)) 100% 21px/14px 1px no-repeat,
+        linear-gradient(var(--lg-ink),var(--lg-ink)) 0 calc(100% - 21px)/14px 1px no-repeat,
+        linear-gradient(var(--lg-ink),var(--lg-ink)) 100% calc(100% - 21px)/14px 1px no-repeat,
+        linear-gradient(var(--lg-ink),var(--lg-ink)) 21px 100%/1px 14px no-repeat,
+        linear-gradient(var(--lg-ink),var(--lg-ink)) calc(100% - 21px) 100%/1px 14px no-repeat;
+      opacity:.7}
+    &.lg--review .lg-context{padding:26px 2px 16px;gap:16px}
+  }
+  @media (min-width:851px) and (min-height:701px){
+    /* The strip leaves the rail and runs along the foot of the window. */
+    &.lg--review .lg-rail--bar .lg-tiles{position:absolute;left:0;right:0;top:calc(100dvh - var(--lg-kb,0px) - var(--sky-strip-h) - 28px);height:var(--sky-strip-h);margin:0;padding:14px 6px 0;gap:14px;justify-content:center;border-top:1px solid rgba(13,16,20,.2)}
+    &.lg--review .lg-rail--bar .lg-tiles>.lg-tile{flex:1 1 0}
+    &.lg--review:has(.lg-rail--bar .lg-tiles) .lg-review{padding-bottom:calc(var(--sky-strip-h) + 14px)}
+    /* The strip shows every neighbour as a frame, so the card that names two of them rests. */
+    &.lg--review:has(.lg-rail--bar .lg-tiles) .lg-rv-near{display:none}
+  }
+  @media (min-width:1180px) and (min-height:701px){
+    --sky-gutter:clamp(150px,13.5vw,210px);
+    &.lg--review .lg-stage:has(>.lg-sky-margin){padding-left:var(--sky-gutter)}
+    &.lg--review .lg-sky-margin{display:flex;flex-direction:column;position:absolute;left:0;top:0;bottom:8px;width:calc(var(--sky-gutter) + 140px);pointer-events:none}
+    /* The name is already in the margin, in the display face. */
+    &.lg--review .lg-stage:has(>.lg-sky-margin)~.lg-context>div:has(>.lg-titleline)>.lg-sub{display:none}
+    /* The glass is centred on the film, and rests on its foot while a still is on screen and nothing is being written. */
+    &.lg--review .lg-review:has(.lg-sky-margin) .lg-bottom{padding-left:var(--sky-gutter);padding-right:calc(var(--sky-aside) + 28px)}
+  }
+  @media (min-width:851px){
+    &.lg--review .lg-review:has(.lg-frame>img.lg-media:not([hidden])) .lg-bottom:has(.lg-rv-stack>.lg-bar:first-child:not(.is-composing)){margin-top:-38px}
+    /* One pane: what the decision costs or opens on the left, the two buttons on the right. */
+    &.lg--review .lg-bar:not(.is-composing){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 22px;max-width:min(820px,100%);min-height:76px;padding:11px 12px 11px 20px}
+    &.lg--review .lg-bar:not(.is-composing)>*{grid-column:1;justify-content:flex-start;flex:none;margin:0;text-align:left}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-bar-row{grid-column:2;grid-row:1/span 8;align-self:center}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-bar-line{display:block;white-space:normal}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-bar-line .lg-icon{display:inline-block;vertical-align:-3px;margin-right:7px}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-bar-line .lg-link{display:inline;min-height:0;margin-left:8px;white-space:nowrap}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-bar-line b{margin-left:6px}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-bar-line:not(.is-care){font-size:15px;font-weight:650;color:var(--lg-ink)}
+    &.lg--review .lg-bar:not(.is-composing)>.lg-ticks{grid-column:1/-1}
+    &.lg--review .lg-bar:not(.is-composing):has(>.lg-ticks)>.lg-bar-row{grid-row:auto;grid-column:1/-1;justify-content:flex-end}
+  }
+
+  /* 10. PHONE -------------------------------------------------------------- */
+  @media (max-width:850px){
+    .lg-stage{background:transparent}
+    &.lg--review .lg-rail--bar .lg-rv-name{font:italic 500 20px/1.15 var(--lg-display);letter-spacing:0}
+    .lg-tile{flex:0 0 auto;width:150px}
+    .lg-tile-pic{height:52px}
+    .lg-seg{min-width:104px}
+  }
+
+  /* 11. FALLBACKS ---------------------------------------------------------- */
+  @media (forced-colors:active){
+    .lg-seg::before,.lg-seg::after,.lg-frame::before{forced-color-adjust:none;background:CanvasText;box-shadow:none}
+  }
+}
