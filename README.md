@@ -5,7 +5,7 @@ A self-hosted review app for AI-made commercials. Producers (people or AI coding
 We built it at TSD to run our own commercial work, and we use it every day.
 
 ![Screenshot of the review page](docs/screenshot.png)
-<!-- The demo commercial's script step on a fresh local copy. Replace with a sharper capture or a short GIF of a review. -->
+<!-- The demo commercial at its stills step on a local copy. The stills are TSD's own oil paintings, the ones on tsd-modernization.com. -->
 
 ## What it does
 

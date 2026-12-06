@@ -27,7 +27,7 @@ export const ONE_ANIMATIC_WORDS:OneAnimaticWords={his_words:'Put the scene and v
 export const DEMO_POLICY:Readonly<Record<string,ProjectPolicy>>={
   'demo':{ceiling:'review',default_stage:'review',validation:false,title:'Demo · Coffee shop · Morning Pour',one_animatic:ONE_ANIMATIC_WORDS,
    setup:{owner:'Demo producer',speech_required:true,his_words:'Yes to the shot list as listed.',said_at:'2026-11-07T12:00:00Z',shots:[
-    {id:'S1',title:'Wide, the shop opens'},{id:'S2',title:'Close, the pour'},{id:'S3',title:'The regular walks in'},{id:'S4',title:'End card'}]}},
+    {id:'S1',title:'Wide, main street before dawn'},{id:'S2',title:'The corner shop, lights on'},{id:'S3',title:'The block opens up'},{id:'S4',title:'End card'}]}},
 };
 // THE TEST SUITE'S COMMERCIALS. Synthetic records the suites under tests/ read, listed only where TSDPL_FIXTURE_COMMERCIALS=1 is set on a server that is not
 // on Vercel (npm test sets it). "pilot" is the commercial a link with no project_id opens, and keeps its review media in the shared assets table.
