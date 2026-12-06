@@ -1,0 +1,1635 @@
+{
+ "mode": "pilot",
+ "rollout": {
+  "project_id": "fixture-pilot",
+  "stage": "review",
+  "ceiling": "review",
+  "default_stage": "disabled",
+  "validation": false,
+  "revision": 4,
+  "updated_at": "2026-10-06T20:00:00.000Z",
+  "storage": "ready"
+ },
+ "line": {
+  "schema_version": 1,
+  "project_id": "fixture-pilot",
+  "revision": 42,
+  "plan_version": 2,
+  "owner": "Fixture Owner",
+  "speech_required": true,
+  "shots": [
+   {
+    "id": "p1",
+    "title": "Opening · wide"
+   },
+   {
+    "id": "p2",
+    "title": "Desk · close"
+   },
+   {
+    "id": "p3",
+    "title": "Door · handshake"
+   }
+  ],
+  "versions": [
+   {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "node_id": "script",
+    "number": 1,
+    "asset_id": "asset-0002",
+    "name": "script-v1.md",
+    "hash": "62f3793c79418eb56cd8d783b4b72ff803326ef3a5a5574ba0cf1a3c3051ad7b",
+    "size": 1003,
+    "mime": "text/markdown",
+    "duration_ms": null,
+    "input_versions": {},
+    "created_at": "2026-10-07T00:01:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "node_id": "script",
+    "number": 2,
+    "asset_id": "asset-0006",
+    "name": "script-v2.md",
+    "hash": "f7fe25e65c4814e1456c3fd4874758025b07bd32c155682ecf632f3333cfab12",
+    "size": 1007,
+    "mime": "text/markdown",
+    "duration_ms": null,
+    "input_versions": {},
+    "created_at": "2026-10-07T00:03:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "node_id": "scene",
+    "number": 1,
+    "asset_id": "asset-0010",
+    "name": "scene-v1.mp4",
+    "hash": "0592cf93b1664f21b065ea778fddab0b852c86eea9847c7be9a25bd6f975d023",
+    "size": 1011,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005",
+     "shot_plan": "plan-2"
+    },
+    "created_at": "2026-10-07T00:05:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "node_id": "voice",
+    "number": 1,
+    "asset_id": "asset-0014",
+    "name": "voice-v1.mp3",
+    "hash": "0368b65712681e77f8f1ba39aa5ecf766c2839007f42fa2d80b9e10404c6f3b3",
+    "size": 1015,
+    "mime": "audio/mpeg",
+    "duration_ms": 6000,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005"
+    },
+    "created_at": "2026-10-07T00:07:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000017",
+    "node_id": "animatic",
+    "number": 1,
+    "asset_id": "asset-0018",
+    "name": "animatic-v1.mp4",
+    "hash": "4897934b4e0c7403c960799eb769a3c51579221cbe9394e1a941ecc834e301f4",
+    "size": 1019,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005",
+     "scene": "00000000-0000-4000-8000-000000000009",
+     "voice": "00000000-0000-4000-8000-000000000013",
+     "shot_plan": "plan-2"
+    },
+    "created_at": "2026-10-07T00:09:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000024",
+    "node_id": "p1:reference",
+    "number": 1,
+    "asset_id": "asset-0025",
+    "name": "p1-reference-v1.png",
+    "hash": "700bc0f2dc075fece060a9706d8c8554150e50b5acce1f6d19c2f04161716722",
+    "size": 1026,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    },
+    "created_at": "2026-10-07T00:16:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000029",
+    "node_id": "p1:reference",
+    "number": 2,
+    "asset_id": "asset-0030",
+    "name": "p1-reference-v2.png",
+    "hash": "373ee62a1fd01198a1dbb33f41d1dd3954ffb0f53dca7f6298b8cd2573f051a6",
+    "size": 1031,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    },
+    "created_at": "2026-10-07T00:19:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000033",
+    "node_id": "p2:reference",
+    "number": 1,
+    "asset_id": "asset-0034",
+    "name": "p2-reference-v1.png",
+    "hash": "9d4a38f63741e3fe47b2bdc7d4b1724735e8dac1b76807b4b7fc06ac45a67ae0",
+    "size": 1035,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    },
+    "created_at": "2026-10-07T00:22:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000037",
+    "node_id": "p3:reference",
+    "number": 1,
+    "asset_id": "asset-0038",
+    "name": "p3-reference-v1.png",
+    "hash": "f1d72aa7b75e9f739aa25e7028d8a1179aa67f5f8e22b84f3f4c59e257a10a61",
+    "size": 1039,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    },
+    "created_at": "2026-10-07T00:24:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000040",
+    "node_id": "p3:reference",
+    "number": 2,
+    "asset_id": "asset-0041",
+    "name": "p3-reference-v2.png",
+    "hash": "def2a04c6eabc1575b62c10cebeee2c602ddc69180e37cbb4db136b8cb57f089",
+    "size": 1042,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    },
+    "created_at": "2026-10-07T00:26:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000046",
+    "node_id": "p1:clip",
+    "number": 1,
+    "asset_id": "asset-0047",
+    "name": "p1-clip-v1.mp4",
+    "hash": "f7f6f4c2b76a8c09905a74870023ef01a74e1c6b0544950aa37cf36204213576",
+    "size": 1048,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "p1:reference": "00000000-0000-4000-8000-000000000029",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    },
+    "created_at": "2026-10-07T00:31:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000050",
+    "node_id": "p1:clip",
+    "number": 2,
+    "asset_id": "asset-0051",
+    "name": "p1-clip-v2.mp4",
+    "hash": "8ab8291b81bef5a2c6e8f1d7701568f757a13ddf67edf42d9581299e8045848a",
+    "size": 1052,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "p1:reference": "00000000-0000-4000-8000-000000000029",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    },
+    "created_at": "2026-10-07T00:33:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000054",
+    "node_id": "p2:clip",
+    "number": 1,
+    "asset_id": "asset-0055",
+    "name": "p2-clip-v1.mp4",
+    "hash": "d9ee73551d07b562439551afc457daf7b337be5c01a4f181dce48e1cef5bff27",
+    "size": 1056,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "p2:reference": "00000000-0000-4000-8000-000000000033",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    },
+    "created_at": "2026-10-07T00:35:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000058",
+    "node_id": "p2:clip",
+    "number": 2,
+    "asset_id": "asset-0059",
+    "name": "p2-clip-v2.mp4",
+    "hash": "fe07ea4e891e6da29d09bd24a18fad5fe5b4fff0db6fb635c7dd63fbfa762673",
+    "size": 1060,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "p2:reference": "00000000-0000-4000-8000-000000000033",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    },
+    "created_at": "2026-10-07T00:37:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000062",
+    "node_id": "p3:clip",
+    "number": 1,
+    "asset_id": "asset-0063",
+    "name": "p3-clip-v1.mp4",
+    "hash": "2d2e36e553b3e062b95c8defb941dd1186dc5f2c8bf50850bb1f2e292b02be90",
+    "size": 1064,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "p3:reference": "00000000-0000-4000-8000-000000000040",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    },
+    "created_at": "2026-10-07T00:39:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000066",
+    "node_id": "music",
+    "number": 1,
+    "asset_id": "asset-0067",
+    "name": "music-v1.mp3",
+    "hash": "513f53512a497cbbafa8ed84c2c3b6faaa46f87db6210104c228dc5a8aa219e6",
+    "size": 1068,
+    "mime": "audio/mpeg",
+    "duration_ms": 6000,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005"
+    },
+    "created_at": "2026-10-07T00:41:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000070",
+    "node_id": "endcard",
+    "number": 1,
+    "asset_id": "asset-0071",
+    "name": "endcard-v1.png",
+    "hash": "553088fffd2fce50acd13348e4d1acd423cca4294dc778dff0e58bd191600d28",
+    "size": 1072,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005"
+    },
+    "created_at": "2026-10-07T00:43:00.000Z",
+    "created_by": "account-owner"
+   }
+  ],
+  "current": {
+   "script": "00000000-0000-4000-8000-000000000005",
+   "scene": "00000000-0000-4000-8000-000000000009",
+   "voice": "00000000-0000-4000-8000-000000000013",
+   "animatic": "00000000-0000-4000-8000-000000000017",
+   "p1:reference": "00000000-0000-4000-8000-000000000029",
+   "p2:reference": "00000000-0000-4000-8000-000000000033",
+   "p3:reference": "00000000-0000-4000-8000-000000000040",
+   "p1:clip": "00000000-0000-4000-8000-000000000050",
+   "p2:clip": "00000000-0000-4000-8000-000000000058",
+   "p3:clip": "00000000-0000-4000-8000-000000000062",
+   "music": "00000000-0000-4000-8000-000000000066",
+   "endcard": "00000000-0000-4000-8000-000000000070"
+  },
+  "decisions": [
+   {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "version_id": "00000000-0000-4000-8000-000000000001",
+    "hash": "62f3793c79418eb56cd8d783b4b72ff803326ef3a5a5574ba0cf1a3c3051ad7b",
+    "decision": "changes_requested",
+    "scopes": [
+     "story",
+     "exact_words"
+    ],
+    "note": "Second line is not what we agreed",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:02:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {}
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "version_id": "00000000-0000-4000-8000-000000000005",
+    "hash": "f7fe25e65c4814e1456c3fd4874758025b07bd32c155682ecf632f3333cfab12",
+    "decision": "approved",
+    "scopes": [
+     "story",
+     "exact_words"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:04:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {}
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "version_id": "00000000-0000-4000-8000-000000000009",
+    "hash": "0592cf93b1664f21b065ea778fddab0b852c86eea9847c7be9a25bd6f975d023",
+    "decision": "approved",
+    "scopes": [
+     "blocking",
+     "camera_paths"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:06:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005",
+     "shot_plan": "plan-2"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000016",
+    "version_id": "00000000-0000-4000-8000-000000000013",
+    "hash": "0368b65712681e77f8f1ba39aa5ecf766c2839007f42fa2d80b9e10404c6f3b3",
+    "decision": "approved",
+    "scopes": [
+     "voice",
+     "pronunciation",
+     "performance"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:08:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000021",
+    "version_id": "00000000-0000-4000-8000-000000000017",
+    "hash": "4897934b4e0c7403c960799eb769a3c51579221cbe9394e1a941ecc834e301f4",
+    "decision": "approved",
+    "scopes": [
+     "story",
+     "timing",
+     "blocking",
+     "camera_paths"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:12:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005",
+     "scene": "00000000-0000-4000-8000-000000000009",
+     "voice": "00000000-0000-4000-8000-000000000013",
+     "shot_plan": "plan-2"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000028",
+    "version_id": "00000000-0000-4000-8000-000000000024",
+    "hash": "700bc0f2dc075fece060a9706d8c8554150e50b5acce1f6d19c2f04161716722",
+    "decision": "changes_requested",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "Camera side is wrong",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:18:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000032",
+    "version_id": "00000000-0000-4000-8000-000000000029",
+    "hash": "373ee62a1fd01198a1dbb33f41d1dd3954ffb0f53dca7f6298b8cd2573f051a6",
+    "decision": "approved",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:21:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000036",
+    "version_id": "00000000-0000-4000-8000-000000000033",
+    "hash": "9d4a38f63741e3fe47b2bdc7d4b1724735e8dac1b76807b4b7fc06ac45a67ae0",
+    "decision": "approved",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:23:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000043",
+    "version_id": "00000000-0000-4000-8000-000000000040",
+    "hash": "def2a04c6eabc1575b62c10cebeee2c602ddc69180e37cbb4db136b8cb57f089",
+    "decision": "approved",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:27:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000044",
+    "version_id": "00000000-0000-4000-8000-000000000040",
+    "hash": "def2a04c6eabc1575b62c10cebeee2c602ddc69180e37cbb4db136b8cb57f089",
+    "decision": "withdrawn",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:28:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000045",
+    "version_id": "00000000-0000-4000-8000-000000000040",
+    "hash": "def2a04c6eabc1575b62c10cebeee2c602ddc69180e37cbb4db136b8cb57f089",
+    "decision": "approved",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:29:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "00000000-0000-4000-8000-000000000017"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000049",
+    "version_id": "00000000-0000-4000-8000-000000000046",
+    "hash": "f7f6f4c2b76a8c09905a74870023ef01a74e1c6b0544950aa37cf36204213576",
+    "decision": "approved",
+    "scopes": [
+     "motion",
+     "continuity",
+     "audio",
+     "performance"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:32:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "p1:reference": "00000000-0000-4000-8000-000000000029",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000053",
+    "version_id": "00000000-0000-4000-8000-000000000050",
+    "hash": "8ab8291b81bef5a2c6e8f1d7701568f757a13ddf67edf42d9581299e8045848a",
+    "decision": "approved",
+    "scopes": [
+     "motion",
+     "continuity",
+     "audio",
+     "performance"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:34:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "p1:reference": "00000000-0000-4000-8000-000000000029",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000057",
+    "version_id": "00000000-0000-4000-8000-000000000054",
+    "hash": "d9ee73551d07b562439551afc457daf7b337be5c01a4f181dce48e1cef5bff27",
+    "decision": "approved",
+    "scopes": [
+     "motion",
+     "continuity",
+     "audio",
+     "performance"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:36:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "p2:reference": "00000000-0000-4000-8000-000000000033",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000061",
+    "version_id": "00000000-0000-4000-8000-000000000058",
+    "hash": "fe07ea4e891e6da29d09bd24a18fad5fe5b4fff0db6fb635c7dd63fbfa762673",
+    "decision": "approved",
+    "scopes": [
+     "motion",
+     "continuity",
+     "audio",
+     "performance"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:38:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "p2:reference": "00000000-0000-4000-8000-000000000033",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000065",
+    "version_id": "00000000-0000-4000-8000-000000000062",
+    "hash": "2d2e36e553b3e062b95c8defb941dd1186dc5f2c8bf50850bb1f2e292b02be90",
+    "decision": "approved",
+    "scopes": [
+     "motion",
+     "continuity",
+     "audio",
+     "performance"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:40:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "p3:reference": "00000000-0000-4000-8000-000000000040",
+     "voice": "00000000-0000-4000-8000-000000000013"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000069",
+    "version_id": "00000000-0000-4000-8000-000000000066",
+    "hash": "513f53512a497cbbafa8ed84c2c3b6faaa46f87db6210104c228dc5a8aa219e6",
+    "decision": "approved",
+    "scopes": [
+     "music",
+     "mix"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:42:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000073",
+    "version_id": "00000000-0000-4000-8000-000000000070",
+    "hash": "553088fffd2fce50acd13348e4d1acd423cca4294dc778dff0e58bd191600d28",
+    "decision": "approved",
+    "scopes": [
+     "copy",
+     "brand",
+     "call_to_action"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:44:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "script": "00000000-0000-4000-8000-000000000005"
+    }
+   }
+  ],
+  "notes": [
+   {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "node_id": "animatic",
+    "version_id": "00000000-0000-4000-8000-000000000017",
+    "text": "Hold this beat a little longer",
+    "blocking": false,
+    "start_ms": 1200,
+    "end_ms": 2400,
+    "x": null,
+    "y": null,
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:10:00.000Z",
+    "resolved_at": "2026-10-07T00:11:00.000Z",
+    "resolved_by": "account-owner",
+    "resolution": "Longer in the next pass"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000027",
+    "node_id": "p1:reference",
+    "version_id": "00000000-0000-4000-8000-000000000024",
+    "text": "Camera is on the wrong side of the desk",
+    "blocking": true,
+    "start_ms": null,
+    "end_ms": null,
+    "x": 0.42,
+    "y": 0.31,
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:17:00.000Z",
+    "resolved_at": "2026-10-07T00:20:00.000Z",
+    "resolved_by": "account-owner",
+    "resolution": "Retaken from the other side"
+   }
+  ],
+  "updated_at": "2026-10-07T00:44:00.000Z",
+  "source_timestamp": null,
+  "candidates": {
+   "00000000-0000-4000-8000-000000000001": {
+    "via": "owner",
+    "tier": null,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000005": {
+    "via": "owner",
+    "tier": null,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000009": {
+    "via": "owner",
+    "tier": null,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000013": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "elevenlabs",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-voice-1",
+     "model": "eleven v4",
+     "submitted_at": "2026-10-07T00:04:30.000Z",
+     "charge": {
+      "amount_minor": 1200,
+      "scale": 0,
+      "unit": "ELEVENLABS"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 6,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:06:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000017": {
+    "via": "owner",
+    "tier": null,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000024": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-still-p1-1",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:13:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "480p draft of this shot",
+      "quote": {
+       "amount_minor": 1200,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [
+     {
+      "name": "likeness panel",
+      "result": "7.7 from three reviewers",
+      "could_perceive": "the face in the frame",
+      "could_not_perceive": "whether the room is the right one",
+      "advisory": true
+     }
+    ],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 14,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:15:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000029": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-still-p1-2",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:16:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [
+     "00000000-0000-4000-8000-000000000027"
+    ],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 17,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:18:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000033": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-still-p2-1",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:19:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "480p draft of this shot",
+      "quote": {
+       "amount_minor": 1200,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [
+     {
+      "name": "likeness panel",
+      "result": "7.7 from three reviewers",
+      "could_perceive": "the face in the frame",
+      "could_not_perceive": "whether the room is the right one",
+      "advisory": true
+     }
+    ],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 20,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:21:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000037": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-still-p3-1",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:21:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "480p draft of this shot",
+      "quote": {
+       "amount_minor": 1200,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [
+     {
+      "name": "likeness panel",
+      "result": "7.7 from three reviewers",
+      "could_perceive": "the face in the frame",
+      "could_not_perceive": "whether the room is the right one",
+      "advisory": true
+     }
+    ],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 22,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:23:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": "2026-10-07T00:25:00.000Z"
+   },
+   "00000000-0000-4000-8000-000000000040": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-still-p3-2",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:23:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 24,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:25:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000046": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": "draft",
+    "inputs": [
+     {
+      "node_id": "p1:reference",
+      "sha256": "373ee62a1fd01198a1dbb33f41d1dd3954ffb0f53dca7f6298b8cd2573f051a6"
+     }
+    ],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-draft-p1",
+     "model": "seedance 2.5",
+     "submitted_at": "2026-10-07T00:28:30.000Z",
+     "charge": {
+      "amount_minor": 1200,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "1080p final of this shot",
+      "quote": {
+       "amount_minor": 4800,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 28,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:30:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000050": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": "final",
+    "inputs": [
+     {
+      "node_id": "p1:reference",
+      "sha256": "373ee62a1fd01198a1dbb33f41d1dd3954ffb0f53dca7f6298b8cd2573f051a6"
+     },
+     {
+      "node_id": "p1:clip",
+      "sha256": "f7f6f4c2b76a8c09905a74870023ef01a74e1c6b0544950aa37cf36204213576"
+     }
+    ],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-final-p1",
+     "model": "seedance 2.5",
+     "submitted_at": "2026-10-07T00:30:30.000Z",
+     "charge": {
+      "amount_minor": 4800,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 30,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:32:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000054": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": "draft",
+    "inputs": [
+     {
+      "node_id": "p2:reference",
+      "sha256": "9d4a38f63741e3fe47b2bdc7d4b1724735e8dac1b76807b4b7fc06ac45a67ae0"
+     }
+    ],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-draft-p2",
+     "model": "seedance 2.5",
+     "submitted_at": "2026-10-07T00:32:30.000Z",
+     "charge": {
+      "amount_minor": 1200,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "1080p final of this shot",
+      "quote": {
+       "amount_minor": 4800,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 32,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:34:30.000Z"
+    },
+    "bought_before_approval": true,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000058": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": "final",
+    "inputs": [
+     {
+      "node_id": "p2:reference",
+      "sha256": "9d4a38f63741e3fe47b2bdc7d4b1724735e8dac1b76807b4b7fc06ac45a67ae0"
+     },
+     {
+      "node_id": "p2:clip",
+      "sha256": "d9ee73551d07b562439551afc457daf7b337be5c01a4f181dce48e1cef5bff27"
+     }
+    ],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-final-p2",
+     "model": "seedance 2.5",
+     "submitted_at": "2026-10-07T00:34:30.000Z",
+     "charge": {
+      "amount_minor": 4800,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 34,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:36:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000062": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": "draft",
+    "inputs": [
+     {
+      "node_id": "p3:reference",
+      "sha256": "def2a04c6eabc1575b62c10cebeee2c602ddc69180e37cbb4db136b8cb57f089"
+     }
+    ],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-draft-p3",
+     "model": "seedance 2.5",
+     "submitted_at": "2026-10-07T00:36:30.000Z",
+     "charge": {
+      "amount_minor": 1200,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "1080p final of this shot",
+      "quote": {
+       "amount_minor": 4800,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 36,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:38:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000066": {
+    "via": "owner",
+    "tier": null,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000070": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-endcard-old",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-06T00:00:00.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": true
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 40,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:42:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   }
+  },
+  "holds": [
+   {
+    "id": "00000000-0000-4000-8000-000000000022",
+    "steps": [
+     "p2:reference",
+     "p2:clip"
+    ],
+    "reason": "Waiting on the client photo",
+    "set_at": "2026-10-07T00:13:00.000Z",
+    "set_by": "account-owner",
+    "lifted_at": "2026-10-07T00:14:00.000Z",
+    "lifted_by": "account-owner",
+    "lifted_reason": "Photo arrived"
+   }
+  ],
+  "allocations": [
+   {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "steps": "all",
+    "cap": {
+     "amount_minor": 6000,
+     "scale": 2,
+     "unit": "HF"
+    },
+    "attempts": 20,
+    "words": "Sixty credits for the pilot stills and drafts",
+    "set_at": "2026-10-07T00:15:00.000Z",
+    "set_by": "account-owner",
+    "ended_at": "2026-10-07T00:30:00.000Z",
+    "ended_by": "account-owner",
+    "ended_reason": "Stills are done"
+   }
+  ],
+  "evidence": {
+   "records": [],
+   "claims": [],
+   "provider_observations": [
+    {
+     "id": "obs-1",
+     "external_id": "obs-1",
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "pilot-draft-p1",
+     "what": "480p draft",
+     "state": "completed",
+     "charge": {
+      "amount_minor": 1250,
+      "scale": 2,
+      "unit": "HF",
+      "confirmed": true
+     },
+     "held": null,
+     "uncertainty": null,
+     "observed_at": "2026-10-07T00:44:00.000Z",
+     "receipt_id": "receipt-1",
+     "receipt_hash": "896a195d6ebb267bc8fde8b624d04508cd3bd0d076c4cfeb5f0c489f6aafb5fa",
+     "output_source_id": null,
+     "created_at": "2026-10-07T00:44:00.000Z",
+     "recorded_by": "account-owner"
+    }
+   ]
+  }
+ },
+ "steps": [
+  {
+   "id": "script",
+   "title": "Script",
+   "role": "script",
+   "depends_on": [],
+   "scopes": [
+    "story",
+    "exact_words"
+   ],
+   "instruction": "Save the exact script and acceptance criteria agreed in chat. Check every spoken word, scene and intended action before approving.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "story",
+    "exact_words"
+   ]
+  },
+  {
+   "id": "scene",
+   "title": "3D scene & camera paths",
+   "role": "scene",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "blocking",
+    "camera_paths"
+   ],
+   "instruction": "Review every scene, person position and camera move. Upload the complete scene/camera review export; a still cannot demonstrate a camera path.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "blocking",
+    "camera_paths"
+   ]
+  },
+  {
+   "id": "voice",
+   "title": "Early voice proof",
+   "role": "voice",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "voice",
+    "pronunciation",
+    "performance"
+   ],
+   "instruction": "Listen to the exact voice, pronunciations and delivery before generating native speaking clips.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "voice",
+    "pronunciation",
+    "performance"
+   ]
+  },
+  {
+   "id": "animatic",
+   "title": "Full animatic",
+   "role": "animatic",
+   "depends_on": [
+    "script",
+    "scene",
+    "voice"
+   ],
+   "scopes": [
+    "story",
+    "timing",
+    "blocking",
+    "camera_paths"
+   ],
+   "instruction": "Watch the whole film in rough form. Leave timecoded notes and revise until the complete sequence is approved. No photographic shot reference is unlocked before this approval.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "story",
+    "timing",
+    "blocking",
+    "camera_paths"
+   ]
+  },
+  {
+   "id": "p1:reference",
+   "title": "Opening · wide · photographic reference",
+   "role": "reference",
+   "shot_id": "p1",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ]
+  },
+  {
+   "id": "p1:clip",
+   "title": "Opening · wide · native clip",
+   "role": "clip",
+   "shot_id": "p1",
+   "depends_on": [
+    "p1:reference",
+    "voice"
+   ],
+   "scopes": [
+    "motion",
+    "continuity",
+    "audio",
+    "performance"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "motion",
+    "continuity",
+    "audio",
+    "performance"
+   ]
+  },
+  {
+   "id": "p2:reference",
+   "title": "Desk · close · photographic reference",
+   "role": "reference",
+   "shot_id": "p2",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ]
+  },
+  {
+   "id": "p2:clip",
+   "title": "Desk · close · native clip",
+   "role": "clip",
+   "shot_id": "p2",
+   "depends_on": [
+    "p2:reference",
+    "voice"
+   ],
+   "scopes": [
+    "motion",
+    "continuity",
+    "audio",
+    "performance"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "motion",
+    "continuity",
+    "audio",
+    "performance"
+   ]
+  },
+  {
+   "id": "p3:reference",
+   "title": "Door · handshake · photographic reference",
+   "role": "reference",
+   "shot_id": "p3",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ]
+  },
+  {
+   "id": "p3:clip",
+   "title": "Door · handshake · native clip",
+   "role": "clip",
+   "shot_id": "p3",
+   "depends_on": [
+    "p3:reference",
+    "voice"
+   ],
+   "scopes": [
+    "motion",
+    "continuity",
+    "audio",
+    "performance"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "motion",
+    "continuity",
+    "audio",
+    "performance"
+   ]
+  },
+  {
+   "id": "music",
+   "title": "Music & mix proof",
+   "role": "music",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "music",
+    "mix"
+   ],
+   "instruction": "Hear the exact music and representative mix. Check tone, spoken-word clarity and permitted use before final assembly.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "music",
+    "mix"
+   ]
+  },
+  {
+   "id": "endcard",
+   "title": "End card",
+   "role": "endcard",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "copy",
+    "brand",
+    "call_to_action"
+   ],
+   "instruction": "Check exact wording, logo, readable contact details and the intended call to action.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "copy",
+    "brand",
+    "call_to_action"
+   ]
+  },
+  {
+   "id": "final",
+   "title": "Full cut · final review",
+   "role": "final",
+   "depends_on": [
+    "animatic",
+    "p1:clip",
+    "p2:clip",
+    "p3:clip",
+    "music",
+    "endcard"
+   ],
+   "scopes": [
+    "full_picture",
+    "full_sound",
+    "delivery_spec"
+   ],
+   "instruction": "Watch the entire exact export with sound, including all transitions and the end card. Internal approval does not approve client delivery or publication.",
+   "state": "ready",
+   "reasons": [],
+   "approved_scopes": []
+  }
+ ],
+ "assets": [
+  {
+   "id": "asset-0002",
+   "available": true
+  },
+  {
+   "id": "asset-0006",
+   "available": true
+  },
+  {
+   "id": "asset-0010",
+   "available": true
+  },
+  {
+   "id": "asset-0014",
+   "available": true
+  },
+  {
+   "id": "asset-0018",
+   "available": true
+  },
+  {
+   "id": "asset-0025",
+   "available": true
+  },
+  {
+   "id": "asset-0030",
+   "available": true
+  },
+  {
+   "id": "asset-0034",
+   "available": true
+  },
+  {
+   "id": "asset-0038",
+   "available": true
+  },
+  {
+   "id": "asset-0041",
+   "available": true
+  },
+  {
+   "id": "asset-0047",
+   "available": true
+  },
+  {
+   "id": "asset-0051",
+   "available": true
+  },
+  {
+   "id": "asset-0055",
+   "available": true
+  },
+  {
+   "id": "asset-0059",
+   "available": true
+  },
+  {
+   "id": "asset-0063",
+   "available": true
+  },
+  {
+   "id": "asset-0067",
+   "available": true
+  },
+  {
+   "id": "asset-0071",
+   "available": true
+  }
+ ],
+ "server_time": "2026-10-08T12:00:00.000Z"
+}

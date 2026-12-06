@@ -1,0 +1,188 @@
+import {nodes,activeSkip,type Line,type Node,type Version} from './model';
+import {unsafeText} from './evidence';
+import {shownAmount,microOf} from './spend';
+import {gateFor,standingOf,awaitsDecision,approvedDraftOf,approvedDraftVersionOf,holdOn,unprintable,HELD,STATES,STEP_ID,EARLY_STEPS,type Tier} from './gate';
+// What a producing session attaches when it offers one finished file for one step, and the reasons the server will
+// refuse to place it. A candidate is a description of work. Nothing in this file writes a decision, resolves a note
+// or approves a step; every function here only reads the line it is given.
+export const CANDIDATE_LIMITS={inputs:12,unlocks:3,checks:6,addresses:20,questions:6} as const;
+export type CandidateAmount={amount_minor:number;scale:number;unit:string};
+// A charge is what the session reports. It is never a confirmed charge; only a provider receipt confirms one.
+export type CandidateJob={provider:string;account_ref:string;job_id:string;model:string;submitted_at:string;charge:CandidateAmount;historic:boolean};
+// An agent check says what it could and could not perceive. It is advisory and can never tick a criterion.
+export type CandidateCheck={name:string;result:string;could_perceive:string;could_not_perceive:string;advisory:true};
+export type Candidate={via:'relay';produced_by:string;tier:Tier;inputs:{node_id:string;sha256:string}[];job:CandidateJob|null;unlocks:{label:string;quote:CandidateAmount}[];checks:CandidateCheck[];addresses_note_ids:string[];open_questions:string[];gate_seen:{line_revision:number;plan_version:number;checked_at:string}|null};
+// What the server keeps beside a version it placed for a session, keyed by version id. Only the server sets the last two fields.
+export type StoredCandidate=Candidate&{bought_before_approval:boolean;withdrawn_at:string|null};
+// Where the bytes of a version the owner placed came from: a source file or another version this commercial already stores, with the SHA-256 they share.
+export type PlacedFrom={source_id:string;sha256:string}|{version_id:string;sha256:string};
+// What it keeps beside a version the owner put up himself, uploaded or placed from stored bytes. Every version has one record or the other, written when the
+// version is registered, because the tier of a clip is read from here: a clip version with no record reads as unknown, never as a finished clip.
+// An upload carries no tier. A clip he places from stored bytes may say whether it is the draft or the final.
+export type OwnerUpload={via:'owner';tier:Tier;withdrawn_at:null;placed_from?:PlacedFrom};
+export const OWNER_UPLOAD:Readonly<OwnerUpload>=Object.freeze({via:'owner',tier:null,withdrawn_at:null});
+export type CandidateRegistry=Record<string,StoredCandidate|OwnerUpload>;
+export type CandidateLine=Line&{candidates?:CandidateRegistry};
+
+type Obj=Record<string,unknown>;
+const KEYS=['via','produced_by','tier','inputs','job','unlocks','checks','addresses_note_ids','open_questions','gate_seen'];
+const SHA=/^[a-f0-9]{64}$/,UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ISO=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
+const isObj=(v:unknown):v is Obj=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const has=(o:Obj,key:string)=>Object.prototype.hasOwnProperty.call(o,key);
+const UNSAFE='use plain words without URLs, local paths or access credentials';
+
+// Strict shape, bounded text. Every text field passes the same rule as stored evidence descriptions, and the result is
+// rebuilt field by field, so nothing the caller added can ride along.
+// What a session describes is shown as plain words. Markup is refused where it is written, so the tool, the relay and the server agree.
+export const MARKUP=/<[\/!?]?[A-Za-z][^<>]{0,400}>|<!--|&#x?[0-9a-f]{1,7};|&(?:lt|gt|quot|amp|apos);/i;
+export function validateCandidate(raw:unknown):{candidate:Candidate|null;errors:string[]}{
+ const errors:string[]=[],bad=(path:string,why:string)=>{if(errors.length<40)errors.push(path+': '+why);};
+ const shape=(v:unknown,path:string,keys:string[]):Obj|null=>{
+  if(!isObj(v)){bad(path,'use an object');return null;}
+  const extra=Object.keys(v).filter(k=>!keys.includes(k)),missing=keys.filter(k=>!has(v,k));
+  if(extra.length)bad(path,extra.length===1?'one field is not part of a candidate':extra.length+' fields are not part of a candidate');if(missing.length)bad(path,'missing '+missing.join(', '));
+  return extra.length||missing.length?null:v;
+ };
+ const words=(v:unknown,path:string,max:number):string=>{
+  if(typeof v!=='string'||!v.length||v.length>max||v!==v.trim()||unprintable(v)){bad(path,`use 1 to ${max} characters on one line, with no space at either end`);return '';}
+  if(unsafeText(v,max)){bad(path,UNSAFE);return '';}if(MARKUP.test(v)){bad(path,'use plain words with no markup');return '';}return v;
+ };
+ const token=(v:unknown,path:string,pattern:RegExp,what:string):string=>{if(typeof v!=='string'||!pattern.test(v)){bad(path,'use '+what);return '';}if(unsafeText(v,v.length)){bad(path,UNSAFE);return '';}return v;};
+ const list=(v:unknown,path:string,max:number):unknown[]=>{if(!Array.isArray(v)){bad(path,'use a list');return [];}if(v.length>max){bad(path,'list at most '+max);return [];}return v;};
+ const whole=(v:unknown,path:string,max:number):number=>{if(typeof v!=='number'||!Number.isSafeInteger(v)||v<0||v>max){bad(path,'use a whole number from 0 to '+max);return 0;}return v;};
+ const time=(v:unknown,path:string):string=>{if(typeof v!=='string'||!ISO.test(v)||!Number.isFinite(Date.parse(v))){bad(path,'use an ISO time with its zone');return '';}return v;};
+ const amount=(v:unknown,path:string):CandidateAmount=>{const a=shape(v,path,['amount_minor','scale','unit']);return a?{amount_minor:whole(a.amount_minor,path+'.amount_minor',1e12),scale:whole(a.scale,path+'.scale',6),unit:token(a.unit,path+'.unit',/^[A-Z][A-Z0-9_]{1,19}$/,'a unit such as HF')}:{amount_minor:0,scale:0,unit:''};};
+ const c=shape(raw,'candidate',KEYS);if(!c)return {candidate:null,errors};
+ if(c.via!=='relay')bad('via','use relay');
+ if(!(c.tier===null||c.tier==='draft'||c.tier==='final'))bad('tier','use draft, final or null');
+ const inputs=list(c.inputs,'inputs',CANDIDATE_LIMITS.inputs).map((item,i)=>{const input=shape(item,`inputs.${i}`,['node_id','sha256']);return input?{node_id:token(input.node_id,`inputs.${i}.node_id`,STEP_ID,'a step id'),sha256:token(input.sha256,`inputs.${i}.sha256`,SHA,'the SHA-256 of the exact file')}:{node_id:'',sha256:''};});
+ if(new Set(inputs.map(i=>i.node_id)).size!==inputs.length)bad('inputs','name each step once');
+ let job:CandidateJob|null=null;
+ if(c.job!==null){const j=shape(c.job,'job',['provider','account_ref','job_id','model','submitted_at','charge','historic']);if(j){if(typeof j.historic!=='boolean')bad('job.historic','use true or false');job={provider:token(j.provider,'job.provider',/^[a-z0-9][a-z0-9._-]{1,59}$/,'a lowercase provider name'),account_ref:words(j.account_ref,'job.account_ref',160),job_id:token(j.job_id,'job.job_id',/^[A-Za-z0-9._:-]{1,160}$/,'the provider\'s job id'),model:words(j.model,'job.model',120),submitted_at:time(j.submitted_at,'job.submitted_at'),charge:amount(j.charge,'job.charge'),historic:j.historic===true};}}
+ const unlocks=list(c.unlocks,'unlocks',CANDIDATE_LIMITS.unlocks).map((item,i)=>{const u=shape(item,`unlocks.${i}`,['label','quote']);return u?{label:words(u.label,`unlocks.${i}.label`,120),quote:amount(u.quote,`unlocks.${i}.quote`)}:{label:'',quote:{amount_minor:0,scale:0,unit:''}};});
+ const checks=list(c.checks,'checks',CANDIDATE_LIMITS.checks).map((item,i):CandidateCheck=>{const k=shape(item,`checks.${i}`,['name','result','could_perceive','could_not_perceive','advisory']),path=`checks.${i}`;if(!k)return {name:'',result:'',could_perceive:'',could_not_perceive:'',advisory:true};if(k.advisory!==true)bad(path+'.advisory','a check is always advisory');return {name:words(k.name,path+'.name',80),result:words(k.result,path+'.result',200),could_perceive:words(k.could_perceive,path+'.could_perceive',300),could_not_perceive:words(k.could_not_perceive,path+'.could_not_perceive',300),advisory:true};});
+ const addresses_note_ids=list(c.addresses_note_ids,'addresses_note_ids',CANDIDATE_LIMITS.addresses).map((id,i)=>token(id,`addresses_note_ids.${i}`,UUID,'a note id from the gate file'));
+ if(new Set(addresses_note_ids).size!==addresses_note_ids.length)bad('addresses_note_ids','name each note once');
+ const open_questions=list(c.open_questions,'open_questions',CANDIDATE_LIMITS.questions).map((q,i)=>words(q,`open_questions.${i}`,300));
+ let gate_seen:Candidate['gate_seen']=null;
+ if(c.gate_seen!==null){const g=shape(c.gate_seen,'gate_seen',['line_revision','plan_version','checked_at']);if(g)gate_seen={line_revision:whole(g.line_revision,'gate_seen.line_revision',Number.MAX_SAFE_INTEGER),plan_version:whole(g.plan_version,'gate_seen.plan_version',Number.MAX_SAFE_INTEGER),checked_at:time(g.checked_at,'gate_seen.checked_at')};}
+ const produced_by=words(c.produced_by,'produced_by',60);
+ return errors.length?{candidate:null,errors}:{candidate:{via:'relay',produced_by,tier:c.tier as Tier,inputs,job,unlocks,checks,addresses_note_ids,open_questions,gate_seen},errors};
+}
+
+// The reasons the server refuses to place a candidate at a step, in plain words; an empty list means it may be placed.
+// `statuses` is the result of statusFor for every step, worked out by the caller from verified storage. `offered` is what
+// the server itself knows of this offer: the SHA-256 of the exact file, and the time this commercial entered review (its
+// rollout row's updated_at while the stage is review; null when that is not on record). Placing a candidate creates a
+// version for the owner to judge. It never judges one.
+export type Offered={sha256:string;review_since:string|null};
+type Statuses=Record<string,{state:string;reasons?:string[]}>;
+// What a session's candidate and the owner's own placement both stand on: how each step reads, and the reasons this step is locked.
+function footing(line:CandidateLine,nodeId:string,statuses:Statuses){
+ const all=nodes(line),node=all.find(n=>n.id===nodeId);if(!node)return null;
+ const state=(id:string)=>has(statuses,id)&&typeof statuses[id]?.state==='string'?statuses[id].state:'unknown',title=(id:string)=>all.find(n=>n.id===id)?.title||id;
+ const versionAt=(id:string):Version|undefined=>has(line.current,id)?line.versions.find(v=>v.id===line.current[id]&&v.node_id===id):undefined;
+ const standing=(id:string)=>{const n=all.find(x=>x.id===id),v=versionAt(id);return n&&v?standingOf(line,n,v.id):null;};
+ const locked:string[]=[],mine=state(nodeId),settled=(id:string)=>state(id)==='approved'||state(id)==='skipped';
+ // A locked step: a prerequisite that is neither approved nor marked, or a clip that is approved as a draft only. The tier of a clip
+ // is read from the record beside its version, so a clip with no record is relied on for nothing.
+ for(const dep of node.depends_on){
+  const clip=all.find(n=>n.id===dep)?.role==='clip',at=clip?standing(dep):null;
+  if(!settled(dep))locked.push('Approve '+title(dep)+' first');
+  else if(state(dep)==='approved'&&clip&&!at?.tagged)locked.push('The tier of '+title(dep)+' is not on record, so it cannot be relied on');
+  else if(state(dep)==='approved'&&clip&&at?.tier==='draft')locked.push(title(dep)+' is approved as a 480p draft only, and its 1080p final has to be approved first');
+ }
+ // The full cut also waits on every early step, each approved here or marked by the owner, whether or not it is a direct prerequisite.
+ if(node.role==='final')for(const n of all)if(EARLY_STEPS.includes(n.id)&&!node.depends_on.includes(n.id)&&!settled(n.id))locked.push('Approve '+title(n.id)+' here or mark it as not reviewed here first');
+ // The application's own reading of the step is never overruled: a step it reads as locked takes no version, whatever its prerequisites show.
+ if(mine==='locked'&&!locked.length){const why=statuses[nodeId].reasons,said=Array.isArray(why)?why.filter(reason=>typeof reason==='string'&&reason.length>0):[];locked.push('This step is locked'+(said.length?': '+said.join('; '):''));}
+ return {all,node,state,title,versionAt,mine,now:standing(nodeId),locked};
+}
+const UNREAD='The state of this step could not be read, so nothing is placed',NO_STEP='This commercial has no step with that id';
+export function candidateRefusals(line:CandidateLine,nodeId:string,candidate:Candidate,statuses:Statuses,offered:Offered):string[]{
+ const f=footing(line,nodeId,statuses);if(!f)return [NO_STEP];
+ const {all,node,state,title,versionAt,mine,now}=f;
+ // The owner's hold is the whole answer: nothing a session offers is placed at a held step, whatever else is true of it.
+ const hold=holdOn(line,nodeId);if(hold)return [HELD+hold.reason];
+ // A step whose own state is missing or unknown is never treated as open.
+ if(!STATES.includes(mine))return [UNREAD];
+ const out=[...f.locked];
+ if(node.role==='clip'&&now&&!now.tagged)out.push('The tier of the version now at this step is not on record, so nothing is placed over it');
+ if(candidate.tier&&node.role!=='clip')out.push('Only a clip can be offered as a draft or a final');
+ if(!candidate.tier&&node.role==='clip'&&!candidate.job?.historic)out.push('Tag a new clip as the 480p draft or the 1080p final');
+ // "Made before the loop" is the session's own word, so it is held to the server's record of when this commercial entered review.
+ const since=typeof offered?.review_since==='string'?Date.parse(offered.review_since):NaN;
+ if(candidate.job?.historic&&!(Date.parse(candidate.job.submitted_at)<=since))out.push('Only a job submitted before this commercial entered review is offered as made before the loop');
+ // A version placed at a marked step would sit unseen: the step reads as not reviewed here whatever arrives. The mark itself is the test, so this holds
+ // for a marked step he sent back too: a session's file there would return it to "not reviewed here" and lift his request with no decision from him.
+ if(mine==='skipped'||activeSkip(line,nodeId))out.push('This step is marked as not reviewed here. The owner withdraws the mark before a version is offered for it');
+ if(awaitsDecision(mine,now))out.push('This step already holds a version waiting for the owner\'s decision. Withdraw it before offering another');
+ // An approved version is never replaced. The single exception is the 1080p final of a clip over its approved 480p draft, named by that draft's hash.
+ const self=candidate.inputs.find(i=>i.node_id===nodeId),draft=approvedDraftOf(line,node,mine);
+ if(candidate.tier==='final'&&node.role==='clip'){
+  if(mine==='approved'&&now?.tier!=='draft')out.push('This step is approved. A new version would replace an approved one');
+  else if(!draft)out.push('A 1080p final needs the 480p draft of this clip approved first');
+  else if(self?.sha256!==draft)out.push('Name the approved draft this final was made from, by its exact hash');
+ }else{
+  if(mine==='approved')out.push('This step is approved. A new version would replace an approved one');
+  if(self)out.push('A step is named as its own input only when a final names its approved draft');
+ }
+ for(const input of candidate.inputs){
+  if(input.node_id===nodeId)continue;
+  if(!node.depends_on.includes(input.node_id)){out.push(title(input.node_id)+' is not a prerequisite of this step, so it cannot be named as an input');continue;}
+  if(state(input.node_id)==='skipped'){out.push(title(input.node_id)+' is marked as not reviewed here, so it cannot be named as an input');continue;}
+  if(state(input.node_id)==='approved'&&versionAt(input.node_id)?.hash!==input.sha256)out.push('The input named for '+title(input.node_id)+' differs from the version the owner approved');
+ }
+ const reference=node.role==='clip'?node.depends_on.find(id=>all.find(n=>n.id===id)?.role==='reference'):undefined;
+ if(reference&&!candidate.inputs.some(i=>i.node_id===reference))out.push('Name the approved reference this clip was made from');
+ // A draft and a final are different files, and no input is its own output: the bytes offered are never the bytes they were made from.
+ const file=typeof offered?.sha256==='string'&&SHA.test(offered.sha256)?offered.sha256:null;
+ if(!file)out.push('Name the SHA-256 of the exact file offered');
+ else if(candidate.inputs.some(i=>i.sha256===file)||draft===file)out.push('The file offered is the same file as one of its inputs');
+ return out;
+}
+// Stamped once, when the file is placed, and never worked out again: the session reported its job as submitted before the owner had approved
+// everything this step rests on. The time a step opened is the newest approval or mark above it: every approved step on the way up, and a mark
+// wherever one is met. A mark stands on its own, so nothing above it is asked for. A 1080p final also rests on the approval of its draft.
+// A direct prerequisite whose time cannot be read counts as early; further up, a time that cannot be read is passed over.
+// It reads the approval times that stand today, so an approval given again after an honest job stamps that job too: the stamp errs toward flagging.
+// Work made before the loop is counted under its own heading and carries no stamp.
+export function boughtBeforeApproval(snapshot:{line:Line;steps:{id:string;state:string}[]},node:Node,candidate:Pick<Candidate,'job'|'tier'>,now:string):boolean{
+ const job=candidate.job;if(!job||job.historic)return false;
+ const line=snapshot.line,gate=gateFor(snapshot,now),by=new Map(gate.steps.map(s=>[s.id,s])),times:(string|null)[]=[],seen=new Set<string>();
+ const climb=(ids:string[],direct:boolean)=>{for(const id of ids){
+  if(seen.has(id))continue;seen.add(id);const step=by.get(id);
+  if(step?.state==='approved'){if(step.approved_at||direct)times.push(step.approved_at);climb(step.depends_on,false);}
+  else if(step?.state==='skipped'){const since=gate.marks.find(m=>m.step===id)?.since||null;if(since||direct)times.push(since);}
+  else if(direct)times.push(null);
+ }};
+ climb(node.depends_on,true);
+ if(candidate.tier==='final'){const draft=approvedDraftVersionOf(line,node,snapshot.steps.find(s=>s.id===node.id)?.state||'');times.push(draft?standingOf(line,node,draft.version_id)?.approved_at??null:null);}
+ const opened=times.map(time=>time?Date.parse(time):NaN);
+ return opened.some(time=>!Number.isFinite(time))||Date.parse(job.submitted_at)<Math.max(...opened);
+}
+// When a version began to wait on the owner: when it was placed, or when he last took his approval of it back if that came later.
+export function waitingSince(line:Line,version:Version):string{
+ const taken=line.decisions.flatMap(d=>d.version_id===version.id&&d.hash===version.hash&&d.decision==='withdrawn'&&Number.isFinite(Date.parse(d.created_at))?[d.created_at]:[]).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1);
+ return taken&&Date.parse(taken)>Date.parse(version.created_at)?taken:version.created_at;
+}
+// What a session reported about one file it placed, in words for a list: the charge of its job and, when it names exactly one job that approving would
+// open, that job's quote. Each is the figure on record with its own unit. Nothing is added up or converted, and a figure that cannot be read is left out.
+export function reportedFigures(record:unknown):{cost?:string;opens?:string}{
+ if(!isObj(record)||record.via!=='relay')return {};
+ const words=(raw:unknown)=>isObj(raw)&&typeof raw.unit==='string'&&/^[A-Z][A-Z0-9_]{1,19}$/.test(raw.unit)&&microOf(raw)!==null?shownAmount(raw)+' '+raw.unit:null;
+ const cost=isObj(record.job)?words(record.job.charge):null,unlocks=Array.isArray(record.unlocks)?record.unlocks:[],opens=unlocks.length===1&&isObj(unlocks[0])?words(unlocks[0].quote):null;
+ return {...(cost?{cost}:{}),...(opens?{opens}:{})};
+}
+// The reasons the server refuses to put bytes this commercial already stores at a step for the owner; an empty list means they may be placed.
+// He may place over his own upload and over a version he has already decided, as with a file he uploads. A locked step takes nothing, and a
+// file a session placed that still waits on him is decided or withdrawn before another replaces it. Placing a file never judges one.
+export function placementRefusals(line:CandidateLine,nodeId:string,statuses:Statuses):string[]{
+ const f=footing(line,nodeId,statuses);if(!f)return [NO_STEP];
+ if(!STATES.includes(f.mine))return [UNREAD];
+ const out=[...f.locked],at=f.versionAt(nodeId),record=at&&line.candidates&&has(line.candidates,at.id)?line.candidates[at.id]:null;
+ // A version he has approved does not wait on him, also while its stored bytes read as missing: he places over it as he uploads over it.
+ if(awaitsDecision(f.mine,f.now)&&!f.now?.approved&&record?.via!=='owner')out.push('A file the session placed at this step is still waiting for your decision. Decide on it, or have it withdrawn, before placing another');
+ return out;
+}

@@ -1,0 +1,99 @@
+/* The home page. The look comes from glass.css; these rules place the few things only this page has. Every rule sits under .inbox-page. */
+/* The page behind the app is the glass system's own near black while this page is open. */
+html:has(.inbox-page),body:has(.inbox-page){background:#070c15}
+.line-app.line-refined.inbox-page .lg-banner{margin-bottom:16px}
+/* A commercial's name opens it, so one with nothing waiting can still be reached in one tap. */
+.line-app.line-refined.inbox-page .inbox-open{position:relative;display:inline-block;max-width:100%;color:inherit;text-decoration:none;overflow-wrap:anywhere;border-radius:3px}
+/* The name is one line of text; the place a thumb can press is a full 44px, without moving anything around it. */
+.line-app.line-refined.inbox-page .inbox-open::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+.line-app.line-refined.inbox-page .inbox-open:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lg-line)}
+.line-app.line-refined.inbox-page .inbox-open:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
+/* Each account tile is a button that opens the accounts sheet. */
+.line-app.line-refined.inbox-page .lg-meter{cursor:pointer}
+.line-app.line-refined.inbox-page .lg-meter-n{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+.line-app.line-refined.inbox-page .lg-meter-s{white-space:normal;overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .lg-meter-checked{font-size:11px;line-height:1.4;color:var(--lg-ink-3);overflow-wrap:anywhere}
+@media(max-width:700px){.line-app.line-refined.inbox-page .lg-meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0 0 16px;padding:0}.line-app.line-refined.inbox-page .lg-meter{width:auto;min-width:0}}
+@media(max-width:380px){.line-app.line-refined.inbox-page .lg-meters{grid-template-columns:minmax(0,1fr)}}
+/* A hand-off that is ready sits beside the heading on a desk and under it on a phone, before anything else. */
+.line-app.line-refined.inbox-page .inbox-handoffs{flex:0 1 400px;display:grid;gap:8px;min-width:0;margin:0 0 20px}
+.line-app.line-refined.inbox-page .inbox-handoffs .lg-rowlink{margin-top:0}
+.line-app.line-refined.inbox-page .inbox-handoffs .lg-rowlink>.lg-icon{color:var(--lg-ink-2)}
+.line-app.line-refined.inbox-page .inbox-handoffs .lg-rowlink :is(b,small){overflow-wrap:anywhere}
+/* The compact rail is the bar in small: one column per shot, its reference over its clip. The early steps, the shots and the finish
+   each stay in one piece, so a long line breaks between them first. */
+.line-app.line-refined.inbox-page .inbox-group{display:inline-flex;align-items:center;flex-wrap:wrap;gap:3px;min-width:0}
+.line-app.line-refined.inbox-page .inbox-shot{display:inline-flex;flex-direction:column;gap:3px}
+.line-app.line-refined.inbox-page .inbox-group>i{height:24px}
+/* The link to the relay window and a hold sit under the shot count, on one line where there is room. */
+.line-app.line-refined.inbox-page .inbox-line{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin:0;padding:0 6px 6px}
+.line-app.line-refined.inbox-page .inbox-line .lg-relay{padding:0;white-space:normal}
+.line-app.line-refined.inbox-page .inbox-relay{display:inline-flex;align-items:center;min-height:32px;border-radius:3px}
+.line-app.line-refined.inbox-page .lg-link.inbox-relay{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined.inbox-page a.lg-relay.inbox-relay:hover{text-decoration:underline;text-underline-offset:3px}
+/* The figures the bar of the review page shows, in one line under the shot count. Beside the relay link, where the newest decision has got to: quiet while it is
+   on its way or has arrived, a caution when nothing is carrying it. */
+.line-app.line-refined.inbox-page .inbox-figs{margin:0;padding:0 6px 8px;font-size:var(--lg-t-sub);line-height:1.4;color:var(--lg-ink-2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .inbox-delivery{font-size:var(--lg-t-sub);line-height:1.4;color:var(--lg-ink-2);overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .inbox-delivery.is-care{color:var(--lg-care);font-weight:600}
+/* The relay runs on the Mac, beside the session's folder. Where the pointer is a finger, the bare link to open one is left out. What was last heard from a relay is still said. */
+@media (hover:none) and (pointer:coarse){.line-app.line-refined.inbox-page .lg-link.inbox-relay[target]{display:none}}
+/* Words a session or an import wrote wrap wherever they must and are never cut. */
+.line-app.line-refined.inbox-page .lg-wrow-n,.line-app.line-refined.inbox-page .lg-wrow-s{overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.inbox-page .lg-wcard .lg-empty{padding:10px 8px 12px}
+/* A commercial that could not be read: the line under its name is a caution, and one row opens it so he can check for himself.
+   One whose set-up is not finished has the same row, in the ink of his own move. */
+.line-app.line-refined.inbox-page .lg-wcard-s.is-care{color:var(--lg-care);font-weight:600}
+.line-app.line-refined.inbox-page .inbox-check>.lg-icon:first-child{justify-self:center;color:var(--lg-ink)}
+.line-app.line-refined.inbox-page .inbox-check.is-care>.lg-icon:first-child{color:var(--lg-care)}
+/* Commercials that are closed or at evidence intake: one quiet row each, under the ones in review, saying what he can do there. */
+.line-app.line-refined.inbox-page .inbox-quiet-item{min-width:0}
+.line-app.line-refined.inbox-page .inbox-quiet-item .inbox-line{padding:2px 16px 0}
+.line-app.line-refined.inbox-page .inbox-quiet .lg-rowlink small{overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .inbox-quiet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin-top:28px}
+.line-app.line-refined.inbox-page .inbox-quiet-k{grid-column:1/-1;margin:0;padding:0 6px;font-size:var(--lg-t-sub);font-weight:500;color:var(--lg-ink-3)}
+.line-app.line-refined.inbox-page .inbox-quiet .lg-rowlink{margin-top:0;--lg-bg:transparent;background:transparent;box-shadow:inset 0 0 0 1px var(--lg-hair)}
+.line-app.line-refined.inbox-page .inbox-quiet .lg-rowlink b{font-weight:600;overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .inbox-quiet .lg-rowlink .lg-icon{color:var(--lg-ink-3)}
+.line-app.line-refined.inbox-page .inbox-foot{margin:20px 0 0;padding:0 6px;font-size:var(--lg-t-sub);color:var(--lg-ink-3)}
+/* Room under the last row, whether or not the bar is there to take it. */
+.line-app.line-refined.inbox-page .lg-main{padding-bottom:24px}
+.line-app.line-refined.inbox-page .lg-main>.lg-bottom{margin-bottom:-24px}
+/* The accounts sheet: one row per account, then the form for typing a balance. Its fields are a thumb high and stop a phone zooming in. */
+.line-app.line-refined.inbox-page .inbox-accounts .lg-sheet-body{padding-bottom:16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-acct-s{overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .inbox-acct-note{display:block;font-size:var(--lg-t-sub);font-weight:400;color:var(--lg-ink-2)}
+.line-app.line-refined.inbox-page .inbox-sheet-note{padding:10px 8px 0;font-size:var(--lg-t-sub);line-height:1.45;color:var(--lg-ink-2)}
+.line-app.line-refined.inbox-page .inbox-sheet-note.is-care{color:var(--lg-care);font-weight:600}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-banner{margin:12px 0 0}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading{margin:14px 0 0}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-rv-readingrow{grid-template-columns:minmax(0,1fr)}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading :is(input,select){height:44px;font-size:16px}
+.line-app.line-refined.inbox-page .inbox-accounts .lg-rv-reading .lg-btn:disabled{color:var(--lg-ink-3);--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+@media (max-width:1100px){.line-app.line-refined.inbox-page .inbox-quiet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:850px){
+  .line-app.line-refined.inbox-page .inbox-quiet{grid-template-columns:minmax(0,1fr);margin-top:20px}
+  .line-app.line-refined.inbox-page .inbox-line{padding:2px 6px 0}
+  .line-app.line-refined.inbox-page .inbox-figs{padding:6px 6px 0}
+  .line-app.line-refined.inbox-page .inbox-relay{min-height:44px}
+  .line-app.line-refined.inbox-page .lg-headrow>.inbox-handoffs{order:0;flex:none;margin:0 0 16px}
+}
+
+.line-app.line-refined.inbox-page .mobile-review{margin:12px 0 20px;padding:6px 20px;border-radius:var(--lg-r-card);background:var(--lg-surface);box-shadow:var(--lg-edge),var(--lg-lift);font-size:14px;line-height:1.5;color:var(--lg-ink-2)}
+.line-app.line-refined.inbox-page .mobile-review[open]{padding-bottom:16px}
+.line-app.line-refined.inbox-page .mobile-review summary{min-height:56px;font-size:var(--lg-t-body)}
+.line-app.line-refined.inbox-page .mobile-review summary::before{content:"";flex:none;width:20px;height:20px;background:var(--lg-brand-text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/%3E%3Cpath d='M10.3 21a1.94 1.94 0 0 0 3.4 0'/%3E%3C/svg%3E") center/contain no-repeat}
+.line-app.line-refined.inbox-page .mobile-review p{max-width:65ch;margin:10px 0;overflow-wrap:anywhere}
+.line-app.line-refined.inbox-page .mobile-review a{color:var(--lg-brand-text);text-decoration:underline;text-decoration-color:var(--lg-brand);text-underline-offset:3px}
+.line-app.line-refined.inbox-page .mobile-review button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin:6px 8px 4px 0;padding:0 18px;border:0;border-radius:var(--lg-r-cap);background:rgba(214,232,246,.06);box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-ink);font:600 var(--lg-t-body)/1.2 var(--lg-font);cursor:pointer}
+.line-app.line-refined.inbox-page .mobile-review button:not(:disabled):hover{background:rgba(75,156,211,.20)}
+.line-app.line-refined.inbox-page .mobile-review button:disabled{opacity:.45;cursor:default}
+.line-app.line-refined.inbox-page .mobile-review button:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
+/* KEEP APPROVALS: the tile's button and the link to the commercial on one row, wrapping on a phone. */
+.line-app.line-refined .inbox-keep .lg-card-k{display:flex;align-items:center;gap:6px}
+.line-app.line-refined .inbox-keep-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px}
+/* Space between the page's own blocks, so no two cards ever touch. */
+.line-app.line-refined.inbox-page :is(.inbox-frames,.inbox-keep){margin-bottom:20px}
+.line-app.line-refined.inbox-page .inbox-frames .lg-btn{margin-top:14px}
+.line-app.line-refined.inbox-page .account-summary{margin-top:32px}
+.line-app.line-refined.inbox-page .inbox-quiet-k{font-size:var(--lg-t-cap);font-weight:600;letter-spacing:.07em;text-transform:uppercase}

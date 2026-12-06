@@ -1,0 +1,181 @@
+/* Import page. The look comes from glass.css: its rail, cards, buttons, tags, tally, table, progress and bar. These rules place the
+   few things only this page has, and every colour here is one of that system's tokens. Every rule sits under .import-page. */
+/* The page behind the app is the glass system's own near black while this page is open. */
+html:has(.import-page),body:has(.import-page){background:#070c15}
+/* The global input rule sets display:block, which would reveal the pickers' hidden inputs. */
+.line-app.line-refined.import-page input[hidden]{display:none}
+.line-app.line-refined.import-page code{font-family:var(--lg-mono);font-size:var(--lg-t-sub);overflow-wrap:anywhere}
+.line-app.line-refined.import-page .lg-switch .lg-icon{width:16px;height:16px}
+/* The way back in the top bar is drawn 36px high on a phone. The place a thumb can press is a full 44px, without moving anything around it. */
+.line-app.line-refined.import-page .lg-rail .lg-switch{position:relative}
+.line-app.line-refined.import-page .lg-rail .lg-switch::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.line-app.line-refined.import-page .lg-hand{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.line-app.line-refined.import-page .lg-pagehead{padding-bottom:8px}
+.line-app.line-refined.import-page .lg-card{min-width:0}
+.line-app.line-refined.import-page .lg-tag .lg-icon,.line-app.line-refined.import-page .lg-btn .lg-icon{width:15px;height:15px}
+.line-app.line-refined.import-page .lg-tag.is-bad{color:var(--lg-back);background:transparent;box-shadow:inset 0 0 0 1.5px var(--lg-back)}
+/* The few things that take the keyboard without being one of the system's controls get the same white ring. */
+.line-app.line-refined.import-page :is(summary,.import-names):focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px;box-shadow:0 0 0 7px rgba(0,0,0,.6)}
+/* A button that cannot be pressed looks it, and its reason is always written beside it. */
+.line-app.line-refined.import-page .lg-btn:not(.lg-btn--primary):disabled{color:var(--lg-ink-3);--lg-bg:transparent;--lg-bg-h:transparent;--lg-sh:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.line-app.line-refined.import-page .lg-btn.lg-btn--quiet:not(.lg-btn--primary):disabled{--lg-sh:0 0 rgba(0,0,0,0)}
+.line-app.line-refined.import-page .lg-link:disabled{color:var(--lg-ink-3);text-decoration-color:var(--lg-hair)}
+/* A notice inside a card keeps a little air above it, so two in a row never touch. */
+.line-app.line-refined.import-page .lg-card>.lg-banner,.line-app.line-refined.import-page .import-byhand-body>.lg-banner{margin-top:10px}
+/* The one white button keeps its own fill inside a notice, where the system gives every other button a faint one. */
+.line-app.line-refined.import-page .lg-banner .lg-btn--primary{--lg-bg:linear-gradient(#fff,#e7ebee)}
+.line-app.line-refined.import-page .lg-banner>div{flex:1 1 200px;min-width:0}
+.line-app.line-refined.import-page .lg-banner ul{margin-top:6px;padding-left:18px;list-style:disc}.line-app.line-refined.import-page .lg-banner li{list-style:disc;padding:2px 0}
+.line-app.line-refined.import-page .lg-banner :is(span,div){overflow-wrap:anywhere}
+
+/* Under the heading: the commercial's ID and what is saved for it, in one quiet line. */
+.line-app.line-refined.import-page .import-status{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:10px;font-size:var(--lg-t-sub);color:var(--lg-ink-3);font-variant-numeric:tabular-nums}
+.line-app.line-refined.import-page .import-status>:not(:last-child)::after{content:"·";margin:0 8px;color:var(--lg-ink-3)}
+.line-app.line-refined.import-page .import-status code{color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-status .is-care{color:var(--lg-care);font-weight:600}
+.line-app.line-refined.import-page .import-status .lg-link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--lg-t-sub)}
+
+/* A card's own heading and the line under it. */
+.line-app.line-refined.import-page .import-head{margin-bottom:12px}
+.line-app.line-refined.import-page .import-head h2{font-size:var(--lg-t-head);font-weight:650;line-height:1.25;color:var(--lg-ink)}
+.line-app.line-refined.import-page .import-head p{margin-top:4px;font-size:var(--lg-t-sub);line-height:1.45;color:var(--lg-ink-3)}
+.line-app.line-refined.import-page .import-head p code{color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.line-app.line-refined.import-page .import-file-name{font-size:var(--lg-t-sub);color:var(--lg-ink-2);overflow-wrap:anywhere}
+.line-app.line-refined.import-page :is(.import-why,.import-hint,.import-now,.import-totals,.import-records){font-size:var(--lg-t-sub);line-height:1.45;overflow-wrap:anywhere}
+.line-app.line-refined.import-page .import-why{margin-top:10px;color:var(--lg-care)}
+.line-app.line-refined.import-page :is(.import-hint,.import-now){margin-top:10px;color:var(--lg-ink-3)}
+.line-app.line-refined.import-page .import-now{display:flex;align-items:flex-start;gap:8px;color:var(--lg-ink-2)}.line-app.line-refined.import-page .import-now .lg-icon{width:15px;height:15px;margin-top:2px}
+.line-app.line-refined.import-page .import-totals{margin-top:12px;font-size:var(--lg-t-body);color:var(--lg-ink-2)}.line-app.line-refined.import-page .import-totals strong{font-weight:650;color:var(--lg-ink)}
+.line-app.line-refined.import-page .import-records{padding:0 4px;color:var(--lg-ink-3)}
+.line-app.line-refined.import-page .import-foot{padding:0 4px}
+.line-app.line-refined.import-page .import-none{color:var(--lg-ink-3)}
+
+/* Hand-off folder: the place to drop, the folder once connected, and the hand-offs found in it. */
+.line-app.line-refined.import-page .import-drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 18px 24px;border-radius:var(--lg-r-field);border:1.5px dashed rgba(255,255,255,.4);text-align:center}
+/* The words in the drop target change while something is dragged over them. They take no pointer events, so the drop always lands on the target itself and never on a line of text that has just been replaced. */
+.line-app.line-refined.import-page .import-drop>:is(strong,span,small,svg){pointer-events:none}
+.line-app.line-refined.import-page .import-drop>.lg-icon{width:24px;height:24px;margin-bottom:4px;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-drop strong{font-size:var(--lg-t-head);font-weight:650;line-height:1.3}
+.line-app.line-refined.import-page .import-drop>span{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-drop small{max-width:52ch;font-size:var(--lg-t-sub);color:var(--lg-ink-3)}
+.line-app.line-refined.import-page .import-drop .lg-btn{margin:10px 0 8px}
+.line-app.line-refined.import-page .import-narrow{display:none}
+.line-app.line-refined.import-page .import-folder{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.line-app.line-refined.import-page .import-folder>.lg-icon{width:22px;height:22px;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-folder-what{flex:1 1 240px;min-width:0}
+.line-app.line-refined.import-page .import-folder-what .lg-folder-p{white-space:normal;overflow-wrap:anywhere}.line-app.line-refined.import-page .import-folder-what .lg-folder-s{margin-top:2px;line-height:1.4}
+/* A folder held over the page: the card that will take it is ringed in white. */
+.line-app.line-refined.import-page .import-handoff.is-over{box-shadow:inset 0 0 0 1.5px var(--lg-you)}.line-app.line-refined.import-page .import-handoff.is-over .import-drop{border-color:var(--lg-you);border-style:solid}
+.line-app.line-refined.import-page .import-ask b{overflow-wrap:anywhere}
+.line-app.line-refined.import-page .import-queue-title{margin-top:18px;font-size:var(--lg-t-sub);font-weight:600;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-queue{display:grid;gap:8px;margin-top:10px}
+.line-app.line-refined.import-page .import-queue>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 12px 12px 14px;border-radius:var(--lg-r-field);background:var(--lg-card-2)}
+.line-app.line-refined.import-page .import-queue>li.is-open{box-shadow:inset 0 0 0 1.5px var(--lg-line)}
+.line-app.line-refined.import-page .import-queue>li:is(.is-look,.is-refused){box-shadow:inset 0 0 0 1.5px var(--lg-care)}
+.line-app.line-refined.import-page .import-code{padding:4px 9px;border-radius:4px;background:rgba(0,0,0,.34);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:var(--lg-ink);font-weight:500;white-space:nowrap}
+.line-app.line-refined.import-page .import-queue-what{min-width:0}
+.line-app.line-refined.import-page .import-queue-what strong{display:block;font-size:var(--lg-t-body);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.line-app.line-refined.import-page .import-queue-what>span{display:block;font-size:var(--lg-t-sub);color:var(--lg-ink-2);overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.import-page .import-queue-what q{quotes:'“' '”'}
+.line-app.line-refined.import-page .import-queue-why{display:flex;align-items:flex-start;gap:7px;margin-top:6px;font-size:var(--lg-t-sub);line-height:1.4;color:var(--lg-back)}
+.line-app.line-refined.import-page .import-queue-why .lg-icon{width:14px;height:14px;margin-top:2px}
+.line-app.line-refined.import-page .import-queue-why.is-warn{color:var(--lg-care)}.line-app.line-refined.import-page .import-queue-why.is-soft{color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-queue-act{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.line-app.line-refined.import-page .import-verified{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:var(--lg-t-sub);line-height:1.45;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-verified .lg-icon{width:15px;height:15px;margin-top:2px}.line-app.line-refined.import-page .import-verified code{color:var(--lg-ink)}
+.line-app.line-refined.import-page .import-progress{margin-top:12px}
+
+/* Folded lists: the by-hand route, earlier hand-offs, and the files a plan names. */
+.line-app.line-refined.import-page :is(.import-byhand,.import-fold)>summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-size:var(--lg-t-body);font-weight:600;color:var(--lg-ink)}
+.line-app.line-refined.import-page :is(.import-byhand,.import-fold)>summary::-webkit-details-marker{display:none}
+.line-app.line-refined.import-page :is(.import-byhand,.import-fold)>summary>.lg-icon:last-child{margin-left:auto;color:var(--lg-ink-2);transition:transform var(--lg-press) var(--lg-ease)}
+.line-app.line-refined.import-page :is(.import-byhand,.import-fold)[open]>summary>.lg-icon:last-child{transform:rotate(180deg)}
+.line-app.line-refined.import-page .import-byhand{padding-top:6px;padding-bottom:6px}
+.line-app.line-refined.import-page .import-byhand>summary>.lg-icon:first-child{color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-byhand-body{padding:10px 0 10px;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined.import-page .import-holds .import-head p{margin-top:0}
+.line-app.line-refined.import-page .import-byhand-next{margin-top:20px;padding-top:16px;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined.import-page .import-fold{margin-top:10px;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined.import-page .import-fold>summary{font-size:14px;font-weight:500;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-fold .import-hint{margin:0 0 10px}
+.line-app.line-refined.import-page :is(.import-tally,.import-meter){grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}.line-app.line-refined.import-page .import-tally{margin-top:14px}
+.line-app.line-refined.import-page :is(.import-tally,.import-meter) b{white-space:normal}
+.line-app.line-refined.import-page .import-names{max-height:300px;margin:0 0 8px;overflow:auto;border-radius:5px;background:var(--lg-card-2)}
+.line-app.line-refined.import-page .import-names li{display:flex;flex-wrap:wrap;gap:2px 14px;padding:9px 12px;border-top:1px solid var(--lg-hair);font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-names li:first-child{border-top:0}
+.line-app.line-refined.import-page .import-names strong{font-weight:600;color:var(--lg-ink);overflow-wrap:anywhere}
+.line-app.line-refined.import-page :is(.import-flag,.import-path){flex-basis:100%}.line-app.line-refined.import-page .import-flag{display:inline-flex;align-items:center;gap:5px;color:var(--lg-care)}.line-app.line-refined.import-page .import-flag .lg-icon{width:13px;height:13px}
+.line-app.line-refined.import-page .import-path{font-family:var(--lg-mono);font-size:var(--lg-t-cap);overflow-wrap:anywhere}
+
+/* What the plan itself says, as the producing session wrote it. */
+.line-app.line-refined.import-page .import-facts{font-size:14px}
+.line-app.line-refined.import-page .import-facts>div{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:2px 18px;padding:10px 0;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined.import-page .import-facts dt{color:var(--lg-ink-2)}.line-app.line-refined.import-page .import-facts dd{min-width:0;color:var(--lg-ink);overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.import-page dl.import-provided>div{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:2px 12px;padding:2px 0}
+.line-app.line-refined.import-page dl.import-provided dt{font-family:var(--lg-mono);font-size:var(--lg-t-cap)}
+.line-app.line-refined.import-page pre.import-provided{margin:0;font:400 var(--lg-t-cap)/1.6 var(--lg-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.line-app.line-refined.import-page .import-open{padding:12px 0 2px;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined.import-page .import-open h3{font-size:14px;font-weight:650;color:var(--lg-care)}
+.line-app.line-refined.import-page .import-open p{margin-top:2px;font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-open ul{margin-top:8px;padding-left:18px}
+.line-app.line-refined.import-page .import-open li{list-style:disc;padding:2px 0;font-size:14px;line-height:1.45;color:var(--lg-ink);overflow-wrap:anywhere;unicode-bidi:isolate}
+
+/* The dry run and the import: figures first, then one row per kind, then the items themselves. */
+.line-app.line-refined.import-page .lg-tally b{overflow-wrap:anywhere}
+.line-app.line-refined.import-page .lg-dry-note{margin-top:4px}
+.line-app.line-refined.import-page .import-summary caption{padding:12px 4px 8px;caption-side:top;text-align:left;font-size:var(--lg-t-sub);font-weight:500;color:var(--lg-ink-3)}
+.line-app.line-refined.import-page .import-summary .is-bad{color:var(--lg-back);font-weight:600}
+.line-app.line-refined.import-page .import-dryfoot{margin-top:4px;align-items:center}
+.line-app.line-refined.import-page .import-steps{margin-top:12px;border-radius:5px;background:var(--lg-card-2);overflow:hidden}
+.line-app.line-refined.import-page .import-steps>li{display:grid;grid-template-columns:28px minmax(0,1fr) auto minmax(0,1.15fr);gap:4px 12px;align-items:start;padding:11px 14px 11px 10px;border-top:1px solid var(--lg-hair);border-left:3px solid transparent;font-size:14px;line-height:1.4}
+.line-app.line-refined.import-page .import-steps>li:first-child{border-top:0}
+.line-app.line-refined.import-page .import-step-no{color:var(--lg-ink-3);text-align:right;font-variant-numeric:tabular-nums}
+.line-app.line-refined.import-page .import-step-item{min-width:0}
+.line-app.line-refined.import-page .import-step-item strong{display:block;font-weight:600;color:var(--lg-ink);overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.import-page .import-step-item :is(span,code){display:block;font-size:var(--lg-t-cap);color:var(--lg-ink-3);overflow-wrap:anywhere}
+.line-app.line-refined.import-page .import-step-effect{min-width:0;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-step-effect strong{display:block;font-weight:600;color:var(--lg-ink)}
+.line-app.line-refined.import-page .import-step-effect p{margin-top:2px;font-size:var(--lg-t-sub);overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.import-page .import-step-effect .import-step-note{color:var(--lg-care)}
+.line-app.line-refined.import-page .import-steps>li:is(.tone-idle,.tone-wait) .import-step-effect strong{font-weight:500;color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-steps>li.tone-warn{border-left-color:var(--lg-care)}.line-app.line-refined.import-page .import-steps>li.tone-warn .import-step-effect strong{color:var(--lg-care)}
+.line-app.line-refined.import-page .import-steps>li.tone-bad{border-left-color:var(--lg-back)}.line-app.line-refined.import-page .import-steps>li.tone-bad .import-step-effect strong{color:var(--lg-back)}
+.line-app.line-refined.import-page .import-running{margin-bottom:4px}
+.line-app.line-refined.import-page .import-report{margin-top:12px}
+.line-app.line-refined.import-page .import-report dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-bottom:14px}
+.line-app.line-refined.import-page .import-report dt{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined.import-page .import-report dd{font-size:var(--lg-t-title);font-weight:650;line-height:1.2;color:var(--lg-ink);font-variant-numeric:tabular-nums}
+.line-app.line-refined.import-page .import-report dd.is-kept{color:var(--lg-care)}.line-app.line-refined.import-page .import-report dd.is-failed{color:var(--lg-back)}
+.line-app.line-refined.import-page .import-result{display:grid;gap:8px}.line-app.line-refined.import-page .import-result>.import-totals{margin-top:0}
+
+/* The bar at the foot: the typed ID and Import, or where a run stands. Its words wrap; nothing in it is cut. */
+.line-app.line-refined.import-page .import-dock :is(.lg-bar-status,.lg-bar-line){min-width:0;white-space:normal}
+.line-app.line-refined.import-page .import-dock .lg-bar-status .lg-icon{width:16px;height:16px}
+.line-app.line-refined.import-page .import-dock .lg-match{flex:0 1 300px;min-width:0;white-space:normal;line-height:1.35}
+.line-app.line-refined.import-page .import-dock .lg-match.is-care{color:var(--lg-care)}
+.line-app.line-refined.import-page .import-dock.lg-bar--progress{padding-left:24px;column-gap:14px}
+.line-app.line-refined.import-page .import-dock.lg-bar--progress>.lg-btn{margin-left:auto}
+.line-app.line-refined.import-page .import-unavailable{margin-top:12vh;text-align:center}.line-app.line-refined.import-page .import-unavailable p{margin-top:14px}.line-app.line-refined.import-page .import-unavailable .lg-link{display:inline-flex;align-items:center;min-height:44px}
+
+@media (max-width:850px){
+  /* On a phone the page says "choose" where a wide screen says "drop", every row of buttons is a column of full-width ones, and the bar's words are centred. */
+  .line-app.line-refined.import-page .import-wide{display:none}.line-app.line-refined.import-page .import-narrow{display:inline}
+  /* Shot S2a under the heading wraps where it must, a few words to a row, with space between its parts in place of the dots. */
+  .line-app.line-refined.import-page .import-status{gap:0 14px}.line-app.line-refined.import-page .import-status>:not(:last-child)::after{content:none}
+  .line-app.line-refined.import-page .import-drop{padding:22px 12px 18px}
+  .line-app.line-refined.import-page :is(.import-actions,.import-drop)>.lg-btn{width:100%;white-space:normal;height:auto;min-height:44px;padding-top:8px;padding-bottom:8px}
+  .line-app.line-refined.import-page .import-folder .import-actions{flex:1 1 100%;flex-wrap:nowrap}.line-app.line-refined.import-page .import-folder .import-actions>.lg-btn{flex:1 1 0;width:auto;min-width:0;padding-left:10px;padding-right:10px}
+  .line-app.line-refined.import-page .import-queue>li{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  .line-app.line-refined.import-page .import-queue-act{grid-column:1/-1;justify-content:flex-start}
+  .line-app.line-refined.import-page .import-queue-act .lg-btn{flex:1 1 auto;white-space:normal;height:auto;min-height:44px}
+  .line-app.line-refined.import-page :is(.import-tally,.import-meter){grid-template-columns:minmax(0,1fr)}.line-app.line-refined.import-page .import-report dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .line-app.line-refined.import-page .import-facts>div,.line-app.line-refined.import-page dl.import-provided>div{grid-template-columns:minmax(0,1fr)}
+  .line-app.line-refined.import-page .import-steps>li{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"no item chip" "no effect effect"}
+  .line-app.line-refined.import-page .import-step-no{grid-area:no}.line-app.line-refined.import-page .import-step-item{grid-area:item}.line-app.line-refined.import-page .import-steps .lg-tag{grid-area:chip}.line-app.line-refined.import-page .import-step-effect{grid-area:effect}
+  .line-app.line-refined.import-page .import-dock :is(.lg-bar-status,.lg-bar-line,.lg-match){justify-content:center;text-align:center}
+  .line-app.line-refined.import-page .import-dock .lg-match{flex:none}
+  .line-app.line-refined.import-page .import-dock.lg-bar--progress{padding:12px}.line-app.line-refined.import-page .import-dock.lg-bar--progress>.lg-btn{margin-left:0}
+  .line-app.line-refined.import-page .import-dock>.lg-progress{flex:none;width:100%}
+  .line-app.line-refined.import-page .lg-banner>.lg-btn{flex:1 1 100%;white-space:normal;height:auto;min-height:44px}
+}

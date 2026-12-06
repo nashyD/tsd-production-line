@@ -1,0 +1,48 @@
+/* Producer Macs. The look comes from glass.css; these rules place what only this page has. Every rule sits under .links-page. */
+html:has(.links-page),body:has(.links-page){background:#070c15}
+.line-app.line-refined.links-page .links-wrap{display:grid;gap:16px;width:100%;max-width:760px;margin:0 auto;padding-bottom:48px}
+.line-app.line-refined.links-page .lg-pagehead{padding-bottom:12px}
+.line-app.line-refined.links-page .lg-lede code{padding:2px 7px;border-radius:3px;background:rgba(168,209,237,.10);color:var(--lg-ink);font-size:.9em}
+.line-app.line-refined.links-page .lg-banner>span{flex:1 1 200px}
+/* A Mac: its tile, its name and what it may send, then what can be done with it. */
+.line-app.line-refined.links-page .links-ask,.line-app.line-refined.links-page .links-token{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px 14px}
+.line-app.line-refined.links-page .links-ask+.links-ask{margin-top:12px;padding-top:12px;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined.links-page .links-mac{display:grid;place-items:center;width:44px;height:44px;border-radius:5px;background:linear-gradient(180deg,rgba(168,209,237,.16),rgba(75,156,211,.06));box-shadow:inset 0 0 0 1px rgba(168,209,237,.16);color:var(--lg-brand-text)}
+.line-app.line-refined.links-page .links-mac .lg-icon{width:22px;height:22px}
+.line-app.line-refined.links-page .links-ask-t{display:grid;gap:3px;min-width:0}
+.line-app.line-refined.links-page .links-name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:var(--lg-t-head);font-weight:650;letter-spacing:-.01em;color:var(--lg-ink);overflow-wrap:anywhere}
+.line-app.line-refined.links-page .links-meta{font-size:var(--lg-t-sub);line-height:1.45;color:var(--lg-ink-2);overflow-wrap:anywhere}
+.line-app.line-refined.links-page .links-meta .lg-tag{height:22px;font-size:var(--lg-t-cap);letter-spacing:.04em}
+.line-app.line-refined.links-page .links-ask-do{display:flex;gap:6px}
+.line-app.line-refined.links-page .links-note{margin-top:14px;font-size:var(--lg-t-sub);color:var(--lg-ink-3)}
+.line-app.line-refined.links-page .links-waiting{box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),var(--lg-lift)}
+/* Making a token: the Mac's name, the commercials as large ticks, then one button. */
+.line-app.line-refined.links-page .links-make{display:grid;gap:10px}
+.line-app.line-refined.links-page .links-make .lg-card-k{margin-bottom:0}
+.line-app.line-refined.links-page .links-pick-k{margin-top:6px}
+.line-app.line-refined.links-page .links-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.line-app.line-refined.links-page .links-pick{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px 8px 12px;border-radius:6px;background:rgba(214,232,246,.05);box-shadow:inset 0 0 0 1px rgba(168,209,237,.14);color:var(--lg-ink-2);font-size:var(--lg-t-sub);font-weight:500;line-height:1.3;cursor:pointer;transition:background-color var(--lg-press) linear,box-shadow var(--lg-press) linear}
+.line-app.line-refined.links-page .links-pick:hover{background:rgba(168,209,237,.09)}
+.line-app.line-refined.links-page .links-pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.line-app.line-refined.links-page .links-pick-box{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-you-ink)}
+.line-app.line-refined.links-page .links-pick-box svg{width:14px;height:14px;visibility:hidden}
+.line-app.line-refined.links-page .links-pick-t{min-width:0;overflow-wrap:anywhere}
+.line-app.line-refined.links-page .links-pick:has(input:checked){background:rgba(75,156,211,.16);box-shadow:inset 0 0 0 1.5px rgba(168,209,237,.55);color:var(--lg-ink)}
+.line-app.line-refined.links-page .links-pick input:checked+.links-pick-box{background:var(--lg-you);box-shadow:none}
+.line-app.line-refined.links-page .links-pick input:checked+.links-pick-box svg{visibility:visible}
+.line-app.line-refined.links-page .links-pick:has(input:focus-visible){outline:2px solid var(--lg-focus);outline-offset:3px}
+.line-app.line-refined.links-page .links-make-go{justify-self:start;margin-top:6px}
+.line-app.line-refined.links-page .links-code{margin:10px 0 14px;padding:14px 16px;border-radius:5px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(168,209,237,.12);color:var(--lg-ink);font:400 var(--lg-t-sub)/1.55 var(--lg-mono);white-space:pre-wrap;word-break:break-all}
+/* The tokens already made. */
+.line-app.line-refined.links-page .links-tokens{display:grid;gap:10px;margin-top:12px}
+.line-app.line-refined.links-page .links-head{display:flex;align-items:baseline;gap:10px;padding:0 4px;font-size:var(--lg-t-cap);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--lg-ink-3)}
+.line-app.line-refined.links-page .links-head span{letter-spacing:0;text-transform:none;font-weight:500}
+.line-app.line-refined.links-page .links-token.is-off .links-mac{color:var(--lg-ink-3);background:rgba(214,232,246,.05)}
+.line-app.line-refined.links-page .links-token.is-off .links-name{color:var(--lg-ink-2)}
+@media (max-width:640px){
+  .line-app.line-refined.links-page .links-ask,.line-app.line-refined.links-page .links-token{grid-template-columns:44px minmax(0,1fr)}
+  .line-app.line-refined.links-page .links-ask-do,.line-app.line-refined.links-page .links-token>.lg-btn{grid-column:1/-1}
+  .line-app.line-refined.links-page .links-ask-do .lg-btn{flex:1 1 0}
+  .line-app.line-refined.links-page .links-make-go{justify-self:stretch}
+  .line-app.line-refined.links-page .lg-rail-side .lg-btn{padding:0 12px}
+}

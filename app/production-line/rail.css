@@ -1,0 +1,190 @@
+/* ==========================================================================
+   TSD Production Line · rail.css · the progress bar of release 19
+   Imported by stage-rail.tsx, after glass.css. It adds to glass.css and
+   restyles nothing there: every rule needs lg-rail--bar or a class that only
+   the new bar draws, and each starts with the shell root (.line-app
+   .line-refined.lg) so it outweighs the resets in whatever order it loads.
+
+   Row 1   the stages, one labelled segment each: a count in words, a thin fill
+   Line    plain figures: what was spent and what became of it, how often a
+           stage passes first time, what the next approval opens, and where
+           his last decision has got to
+   Row 2   the shots of the stage he is in, one tile each, with the real frame
+
+   The colour law stands. Green is his approval and nothing else: the fill of
+   a segment and the tick on a tile. White is his move: one outline on a stage
+   that waits on him, one on the tile he is on. A stage he marked as not
+   reviewed here is quiet amber dashes and is never filled and never ticked.
+   ========================================================================== */
+
+
+/* 1. THE SURFACE ----------------------------------------------------------
+   One glass panel at every width: the commercial and what waits on the first
+   row with the accounts, the relay and Tools; then the stages beneath. */
+.line-app.line-refined.lg .lg-rail.lg-rail--bar{display:grid;grid-template-areas:"id side" "stages stages";align-items:center;gap:6px 8px;height:auto;padding:8px 12px 12px 10px;border-radius:var(--lg-r-panel)}
+.line-app.line-refined.lg .lg-rail--bar .lg-rail-id{grid-area:id;max-width:none}
+/* The id row has the whole first row of the panel, so the test tag is never cut and never caps the row: the commercial's name is what gives way. */
+.line-app.line-refined.lg .lg-rail--bar .lg-rail-id:has(>.lg-tag.is-care){max-width:none}
+.line-app.line-refined.lg .lg-rail--bar .lg-rail-id>.lg-tag{flex:none}
+.line-app.line-refined.lg .lg-rail--bar .lg-rail-side{grid-area:side;margin-left:0}
+.line-app.line-refined.lg .lg-stages{--lg-st-gap:8px;grid-area:stages;display:flex;flex-direction:column;gap:var(--lg-st-gap);min-width:0}
+/* The way to every step by name sits with the commercial and the waiting count. It is drawn as the accounts chip is, and folds to its icon in the two-row rail. */
+.line-app.line-refined.lg .lg-rail-map{flex:none;color:var(--lg-ink-2)}
+@container lg-rail (min-width:1011px){
+  .line-app.line-refined.lg .lg-rail.lg-rail--bar{grid-template-columns:minmax(0,1fr) auto}
+  .line-app.line-refined.lg .lg-rail--bar .lg-switch{height:44px}
+}
+
+
+/* 2. ROW 1, THE STAGES ----------------------------------------------------
+   Each segment is a button: its name, its count in words, a thin fill. They
+   share the row while it holds them and scroll sideways where it does not. */
+.line-app.line-refined.lg .lg-segs,.line-app.line-refined.lg .lg-tiles{position:relative;display:flex;min-width:0;margin:-5px;padding:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}
+.line-app.line-refined.lg .lg-segs::-webkit-scrollbar,.line-app.line-refined.lg .lg-tiles::-webkit-scrollbar{display:none}
+.line-app.line-refined.lg .lg-segs{gap:6px}
+.line-app.line-refined.lg .lg-seg{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;flex:1 0 auto;min-width:104px;height:60px;padding:8px 14px 0;border-radius:6px;text-align:left;white-space:nowrap;color:var(--lg-ink-2);--lg-bg-h:var(--lg-fill-1);scroll-snap-align:center;transition:background-color var(--lg-press) linear}
+.line-app.line-refined.lg .lg-seg-t{font-size:var(--lg-t-body);font-weight:650;line-height:1.3;color:var(--lg-ink)}
+.line-app.line-refined.lg .lg-seg-w{font-size:var(--lg-t-sub);font-weight:500;line-height:1.3;color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+.line-app.line-refined.lg .lg-seg-h{color:var(--lg-care)}
+/* Fades, set from the strip's own scroll position: l, r or lr while more lies past that edge. */
+.line-app.line-refined.lg :is(.lg-segs,.lg-tiles)[data-more="r"]{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 36px),transparent 100%)}
+.line-app.line-refined.lg :is(.lg-segs,.lg-tiles)[data-more="l"]{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 100%)}
+.line-app.line-refined.lg :is(.lg-segs,.lg-tiles)[data-more="lr"]{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 36px,#000 calc(100% - 36px),transparent 100%)}
+/* The fill. The track is always there; the green part is drawn only for what he has approved. */
+.line-app.line-refined.lg .lg-seg-fill{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.line-app.line-refined.lg .lg-seg-fill>i{display:block;height:100%;border-radius:2px;background:var(--lg-ok)}
+.line-app.line-refined.lg .lg-seg.is-locked .lg-seg-t{font-weight:600;color:var(--lg-ink-2)}
+/* A stage at rest is words over its track. The stage he is in carries the lens. A stage that waits on him is the one loud thing in the row: the white outline. */
+.line-app.line-refined.lg .lg-seg.is-viewed{--lg-bg:var(--lg-fill-2);--lg-bg-h:var(--lg-fill-2);--lg-sh:var(--lg-lens)}
+.line-app.line-refined.lg .lg-seg.is-yours{--lg-sh:inset 0 0 0 1.5px var(--lg-you)}
+.line-app.line-refined.lg .lg-seg:is(.is-viewed,.is-yours) :is(.lg-seg-t,.lg-seg-w){color:var(--lg-ink)}
+.line-app.line-refined.lg .lg-seg.is-yours .lg-seg-w{font-weight:600}
+/* Not reviewed here: quiet amber words over amber dashes. Never a fill, never a tick, whatever else the segment is. */
+.line-app.line-refined.lg .lg-seg.is-skipped .lg-seg-t{font-weight:600;color:var(--lg-ink-2)}
+.line-app.line-refined.lg .lg-seg.is-skipped .lg-seg-w{color:var(--lg-care)}
+.line-app.line-refined.lg .lg-seg.is-skipped .lg-seg-fill{background:repeating-linear-gradient(90deg,var(--lg-care) 0 5px,transparent 5px 10px);opacity:.8}
+/* On the lens every word is in the full ink, as the design system asks: the amber stays in the dashes, and in the words wherever the stage is at rest. */
+.line-app.line-refined.lg .lg-seg.is-viewed :is(.lg-seg-t,.lg-seg-w,.lg-seg-h){color:var(--lg-ink)}
+
+
+/* 3. THE FIGURES ----------------------------------------------------------
+   One line of plain figures. A figure that is not known is not drawn, so the
+   line can be short. With nothing to say at all it takes no room. */
+.line-app.line-refined.lg .lg-figs{--lg-fig-gap:24px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--lg-fig-gap);min-height:20px;padding:0 14px;font-size:var(--lg-t-sub);line-height:1.5;color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+/* What the next approval opens and where his decision has got to sit together at the far end of the line, and stay at that end when they take a line
+   of their own. The space between the two is the row's own gap, so the second starts flush when it wraps onto a line of its own. */
+.line-app.line-refined.lg .lg-figs-r{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:flex-end;min-width:0;gap:0 var(--lg-fig-gap);margin-left:auto}
+/* A figure stays on the line of its own words: where the line wraps, it wraps between two figures. */
+.line-app.line-refined.lg .lg-figs-p{white-space:nowrap}
+.line-app.line-refined.lg .lg-figs b{font-weight:650;color:var(--lg-ink)}
+.line-app.line-refined.lg .lg-figs-d{font-weight:500;color:var(--lg-ink)}
+.line-app.line-refined.lg .lg-figs.is-none{height:0;min-height:0;margin-top:calc(-1*var(--lg-st-gap));overflow:hidden}
+.line-app.line-refined.lg .lg-figs-d.is-care{font-weight:600;color:var(--lg-care)}
+
+
+/* 4. ROW 2, THE SHOTS -----------------------------------------------------
+   One tile per shot of the stage he is in: the real frame, the shot's own
+   name, its state in words. The tile he is on carries the white outline. */
+.line-app.line-refined.lg .lg-tiles{gap:8px}
+.line-app.line-refined.lg .lg-tile{display:grid;grid-template-columns:clamp(60px,34%,96px) minmax(0,1fr);align-items:center;gap:9px;flex:1 1 0;min-width:164px;max-width:320px;padding:5px 9px 5px 5px;border-radius:5px;text-align:left;color:var(--lg-ink-2);--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);scroll-snap-align:center;transition:background-color var(--lg-press) linear}
+.line-app.line-refined.lg .lg-tile-pic{position:relative;display:block;width:100%;height:46px;border-radius:4px;overflow:hidden;background:#000}
+.line-app.line-refined.lg .lg-tile-pic>img{display:block;width:100%;height:100%;object-fit:cover}
+/* No file, or one that will not load: a quiet empty frame, narrower than a picture. The state is in the words beside it. */
+.line-app.line-refined.lg .lg-tile-pic.is-none{background:rgba(0,0,0,.2);border:1px dashed rgba(255,255,255,.34)}
+.line-app.line-refined.lg .lg-tile.is-empty{grid-template-columns:46px minmax(0,1fr)}
+.line-app.line-refined.lg .lg-tile-no{position:absolute;left:3px;top:3px;display:grid;place-items:center;min-width:17px;height:17px;padding:0 4px;border-radius:3px;background:var(--lg-frost);color:var(--lg-ink);font-size:var(--lg-t-cap);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+/* A clip says so in the corner of its still, so the picture itself stays clear. */
+.line-app.line-refined.lg .lg-tile-play{position:absolute;left:3px;bottom:3px;width:17px;height:17px}
+.line-app.line-refined.lg .lg-tile-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+/* The shot's own name takes a second line before it is cut, and is whole in the tile's title and its spoken label. */
+.line-app.line-refined.lg .lg-tile-n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:var(--lg-t-sub);font-weight:600;line-height:1.2;color:var(--lg-ink)}
+.line-app.line-refined.lg .lg-tile-s{font-size:var(--lg-t-cap);font-weight:500;line-height:1.25;color:var(--lg-ink-2)}
+/* The state's own mark rides on the corner of the frame, so the words beside it keep the whole line. */
+.line-app.line-refined.lg .lg-tile-m{position:absolute;right:3px;bottom:3px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--lg-frost)}
+.line-app.line-refined.lg .lg-tile-m>svg{display:block;width:15px;height:15px}
+.line-app.line-refined.lg .lg-tile.is-yours .lg-tile-s{font-weight:650;color:var(--lg-ink)}
+.line-app.line-refined.lg .lg-tile.is-viewed{--lg-bg:var(--lg-fill-2);--lg-bg-h:var(--lg-fill-2);--lg-sh:inset 0 0 0 1.5px var(--lg-you)}
+/* A hold has a line of its own under the state, and the name gives it the room: a held tile is never taller than the one beside it. */
+.line-app.line-refined.lg .lg-tile-h{font-size:var(--lg-t-cap);font-weight:500;line-height:1.25;color:var(--lg-care)}
+.line-app.line-refined.lg .lg-tile.is-held .lg-tile-n{-webkit-line-clamp:1}
+.line-app.line-refined.lg .lg-tile.is-viewed :is(.lg-tile-s,.lg-tile-h){color:var(--lg-ink)}
+
+
+/* 5. WIDTHS AND HEIGHTS ---------------------------------------------------
+   The bar answers to the width of its own box, as the rail in glass.css does. */
+@container lg-rail (max-width:1250px){
+  .line-app.line-refined.lg .lg-seg{min-width:0;padding:8px 12px 0}
+  .line-app.line-refined.lg .lg-seg-fill{left:12px;right:12px}
+  .line-app.line-refined.lg .lg-seg-t{font-size:14px}
+  .line-app.line-refined.lg .lg-figs{--lg-fig-gap:18px;font-size:var(--lg-t-cap)}
+}
+/* Two rows of glass.css and under: every phone, and any narrow window. The stages and the shots are sideways strips that fade at the far edge,
+   each opened on where he is, and the figures sit beneath the shots. */
+@container lg-rail (max-width:1010px){
+  .line-app.line-refined.lg .lg-rail.lg-rail--bar{gap:4px 8px;padding:6px 8px 10px}
+  .line-app.line-refined.lg .lg-stages{--lg-st-gap:6px}
+  .line-app.line-refined.lg .lg-rail-map-w{display:none}
+  .line-app.line-refined.lg .lg-seg{flex:0 0 auto;min-width:116px;height:58px;padding:8px 13px 0;border-radius:6px}
+  .line-app.line-refined.lg .lg-seg-fill{left:13px;right:13px;bottom:7px}
+  .line-app.line-refined.lg .lg-tile{flex:0 0 auto;width:208px;max-width:none}
+  .line-app.line-refined.lg .lg-figs{order:3;padding:0 13px}
+}
+@container lg-rail (max-width:520px){
+  .line-app.line-refined.lg .lg-seg{min-width:108px;height:54px;padding:7px 12px 0}
+  .line-app.line-refined.lg .lg-seg-fill{left:12px;right:12px;bottom:6px}
+  .line-app.line-refined.lg .lg-seg-w{font-size:var(--lg-t-cap)}
+  .line-app.line-refined.lg .lg-tile{width:196px;grid-template-columns:64px minmax(0,1fr)}
+  .line-app.line-refined.lg .lg-tile.is-empty{width:172px;grid-template-columns:46px minmax(0,1fr)}
+  /* On a phone the film needs the room, so the figures are one line: the credits. How often a stage passed first time is in the Credits panel, and what an
+     approval opens is in the decision bar, beside Approve. A figure that has no room on the line is left out whole and is never cut. */
+  .line-app.line-refined.lg .lg-figs{--lg-fig-gap:14px;min-height:0}
+  .line-app.line-refined.lg .lg-figs>.lg-figs-i{max-height:1.5em;overflow:hidden}
+  .line-app.line-refined.lg :is(.lg-figs-f,.lg-figs-n){display:none}
+  .line-app.line-refined.lg .lg-figs-r{justify-content:flex-start;margin-left:0}
+  /* Where his decision has got to is said once on a phone. While the decision bar carries the same words the shell says so, and the copy up here is not
+     drawn. While it does not, the words are drawn here whole, on a line of their own, and a caution takes the place of the credits until it is settled. */
+  .line-app.line-refined.lg[data-lg-said] .lg-figs-d{display:none}
+  .line-app.line-refined.lg:not([data-lg-said]) .lg-figs:has(.lg-figs-d.is-care)>.lg-figs-i{display:none}
+  /* The tightest row there is: a phone, with the relay down and written out in words. On the review screen the decision bar carries the line map under
+     the thumb, so the copy of it up here gives its room to the commercial's name. */
+  .line-app.line-refined.lg.lg--review .lg-rail--bar:has(.lg-relay.is-down) .lg-rail-map{display:none}
+}
+/* A short phone gives the row of tiles back to the film. The stages above and the line map still lead to every step. */
+@media (max-width:850px) and (max-height:620px){
+  .line-app.line-refined.lg .lg-tiles{display:none}
+}
+/* A desk window of ordinary laptop height gives every pixel it can back to the film: the same rows, drawn closer. */
+@media (max-height:860px) and (min-width:851px){
+  .line-app.line-refined.lg .lg-rail.lg-rail--bar{row-gap:4px;padding-top:6px;padding-bottom:9px}
+  .line-app.line-refined.lg .lg-stages{--lg-st-gap:6px}
+  .line-app.line-refined.lg .lg-seg{height:52px;padding-top:6px;border-radius:6px}
+  .line-app.line-refined.lg .lg-seg-t{font-size:14px}
+  .line-app.line-refined.lg .lg-seg-fill{bottom:6px}
+  .line-app.line-refined.lg .lg-figs{min-height:18px;line-height:1.4}
+  .line-app.line-refined.lg .lg-tile{padding:4px 9px 4px 4px;border-radius:5px}
+  .line-app.line-refined.lg .lg-tile-pic{height:40px;border-radius:4px}
+}
+/* A tall desk has the room for bigger pictures. */
+@media (min-height:1000px) and (min-width:1200px){
+  .line-app.line-refined.lg .lg-tile{grid-template-columns:clamp(72px,42%,132px) minmax(0,1fr);gap:11px}
+  .line-app.line-refined.lg .lg-tile.is-empty{grid-template-columns:56px minmax(0,1fr)}
+  .line-app.line-refined.lg .lg-tile-pic{height:62px}
+}
+
+
+/* 6. FALLBACKS ------------------------------------------------------------ */
+@media (forced-colors:active){
+  .line-app.line-refined.lg :is(.lg-seg,.lg-tile){border:1px solid ButtonText}
+  .line-app.line-refined.lg :is(.lg-seg.is-yours,.lg-seg.is-viewed,.lg-tile.is-viewed){outline:2px solid Highlight;outline-offset:-2px}
+  .line-app.line-refined.lg .lg-seg-fill{border:1px solid CanvasText;height:5px}
+  .line-app.line-refined.lg .lg-seg-fill>i{background:Highlight;forced-color-adjust:none}
+  .line-app.line-refined.lg :is(.lg-tile-no,.lg-tile-m){background:Canvas;color:CanvasText;forced-color-adjust:none}
+  .line-app.line-refined.lg .lg-seg.is-skipped .lg-seg-fill{background:none;border-style:dashed}
+}
+
+/* FRAMES: at the Frames stage each shot's 3D frame and its still stand together, the 3D frame first and marked 3D. */
+.line-app.line-refined.lg .lg-pair{display:flex;flex:0 0 auto;gap:4px;padding:3px;border-radius:6px;background:var(--lg-fill-1);scroll-snap-align:center}
+.line-app.line-refined.lg .lg-pair>.lg-tile{flex:0 0 auto;min-width:150px;max-width:220px}
+.line-app.line-refined.lg .lg-tile-kind{position:absolute;left:4px;top:4px;z-index:1;padding:0 5px;border-radius:3px;background:var(--lg-frost);color:var(--lg-ink);font-size:12px;font-weight:700;letter-spacing:.04em}
+.line-app.line-refined.lg .lg-pair-board{flex:0 0 auto;min-width:150px}
+.line-app.line-refined.lg .lg-pair-board>.lg-icon{width:22px;height:22px;justify-self:center}
