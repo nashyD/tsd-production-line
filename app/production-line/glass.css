@@ -1,0 +1,771 @@
+/* ==========================================================================
+   TSD Production Line · glass.css · liquid glass design system
+   Add to the app as app/production-line/glass.css, imported after review.css.
+
+   How it is scoped
+   - Every rule starts with the Production Line root (.line-app.line-refined),
+     so it outweighs review.css and globals.css and never reaches the legacy
+     workspace or Thread Trails.
+   - Every class is prefixed "lg-". Nothing here restyles an existing class.
+   - Tokens live on the root. Components work anywhere under it, so the
+     restyle can go region by region.
+   - Add the class "lg" to the root to switch the page shell (background,
+     type, layout) to the new system. Add "lg--review" on the review page.
+
+   Three rules the material keeps
+   - Controls are glass. Content (the film frame, a script, a list) is never
+     glass and no glass rests on the film frame.
+   - Two blurred layers per screen: the rail and the bar. A sheet takes the
+     bar's place, so the count stays at two on a phone.
+   - Every glass surface carries its own tint floor, measured against pure
+     white, so text holds 4.5:1 over any frame.
+   ========================================================================== */
+
+
+/* 1. TOKENS ---------------------------------------------------------------
+   Change the look here. Fallbacks further down only override tokens. */
+.line-app.line-refined{
+  /* Material. The backdrop is blurred, squeezed toward mid grey, dimmed, then
+     re-saturated: bright frames are capped, dark pages are lifted, colour
+     survives. The tint goes on top. Over pure white this lands near #464647. */
+  --lg-blur:26px;
+  --lg-filter:blur(var(--lg-blur)) contrast(.5) brightness(.49) saturate(2.2);
+  --lg-filter-sheet:blur(30px) contrast(.5) brightness(.42) saturate(1.6);
+  --lg-tint:rgba(11,26,46,.35);       /* TSD ink, as dark over white as before */
+  --lg-tint-sheet:rgba(11,26,46,.54);
+  --lg-sheen:linear-gradient(180deg,rgba(255,255,255,.045) 0,rgba(255,255,255,.01) 38%,rgba(255,255,255,0) 64%,rgba(255,255,255,.015) 100%);
+  --lg-solid:#101a22;                 /* glass with transparency reduced */
+  --lg-solid-sheet:#0f151f;
+  --lg-solid-line:rgba(255,255,255,.28);
+  --lg-still:rgba(9,16,28,.84);       /* glass beside a playing video: no blur */
+  --lg-frost:rgba(8,14,25,.84);       /* a mark that sits on film: never blurred */
+  --lg-scrim:rgba(3,6,12,.5);         /* behind a sheet: flat, never blurred */
+
+  /* What a glass surface resolves to. The fallbacks swap these five. */
+  --lg-g-bg:var(--lg-sheen),var(--lg-tint);
+  --lg-g-bg-sheet:var(--lg-sheen),var(--lg-tint-sheet);
+  --lg-g-filter:var(--lg-filter);
+  --lg-g-filter-sheet:var(--lg-filter-sheet);
+  --lg-g-edge:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.05);
+  --lg-g-rim:linear-gradient(140deg,rgba(255,255,255,.36) 0,rgba(255,255,255,.12) 26%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.18) 100%);
+  --lg-drop:0 1px 2px rgba(0,0,0,.35),0 16px 36px -12px rgba(0,0,0,.6);
+
+  /* Controls that rest on glass. They never blur again. */
+  --lg-fill-1:rgba(190,220,245,.075); /* a resting control */
+  --lg-fill-2:rgba(75,156,211,.20);   /* the lens: the cell or row you are on, in Carolina blue */
+  --lg-lens:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(128,189,230,.28);
+  --lg-line:rgba(214,232,246,.42);    /* control outline, 1.5px: 3:1 on the page, quieter than white */
+  --lg-hair:rgba(168,209,237,.11);    /* divider only, never a control edge */
+
+  /* Colour. TSD navy glass. Carolina blue is the one brand hue: the mark, links,
+     focus and the lens. It never means approval and never means your move. */
+  --lg-page:#070c15;                  /* behind everything, and beside the film */
+  --lg-card:#0c1420;                  /* matte content card */
+  --lg-card-2:#132030;                /* a control or tile on a card */
+  /* A card is lit from above: a faint Carolina wash over the matte, a hairline edge, a top highlight and a long soft shadow.
+     Still matte (no blur), so content stays content. */
+  --lg-surface:linear-gradient(180deg,rgba(168,209,237,.06) 0,rgba(168,209,237,.02) 140px,rgba(168,209,237,0) 100%),var(--lg-card);
+  --lg-surface-h:linear-gradient(180deg,rgba(168,209,237,.09) 0,rgba(168,209,237,.035) 140px,rgba(168,209,237,.01) 100%),var(--lg-card);
+  --lg-edge:inset 0 0 0 1px rgba(168,209,237,.09),inset 0 1px 0 rgba(255,255,255,.05);
+  --lg-edge-h:inset 0 0 0 1px rgba(168,209,237,.24),inset 0 1px 0 rgba(255,255,255,.08);
+  --lg-lift:0 1px 1px rgba(0,0,0,.35),0 20px 44px -26px rgba(0,0,0,.9);
+  --lg-lift-h:0 1px 1px rgba(0,0,0,.35),0 26px 52px -24px rgba(0,0,0,.95),0 0 0 1px rgba(75,156,211,.06);
+  --lg-ink:#f6f7f8;                   /* text */
+  --lg-ink-2:#d2d9e1;                 /* secondary text, the dimmest allowed on glass */
+  --lg-ink-3:#a8b2be;                 /* tertiary text, matte page only */
+  --lg-you:#ffffff;                   /* your move: waiting marks, the one primary button */
+  --lg-you-ink:#0b0d0e;
+  --lg-ok:#63e6a4;                    /* your approval and nothing else */
+  --lg-ok-ink:#04281a;
+  --lg-back:#ffab9b;                  /* you sent it back */
+  --lg-care:#f8dca3;                  /* a record or a caution: not reviewed here, low, old, no relay, test */
+  --lg-quiet:#d1d8e0;                 /* with the producer, locked */
+  --lg-wait:#96a2b3;                  /* the primary button while it is not ready */
+
+  /* Ambient wash behind the rail and the bar. Set per page from the frame. */
+  --lg-amb-1:#1f4a76;
+  --lg-amb-2:#13294b;
+  --lg-amb-3:rgba(123,184,224,.14);   /* the light slab, a faint haze top right */
+
+  /* TSD brand. Carolina #4b9cd3; its text tint #bfdff4, as light as ink-2 so a
+     link holds wherever secondary text holds; the pale slab #a8d1ed for focus;
+     and the official four-slab mark. */
+  --lg-brand:#4b9cd3;
+  --lg-brand-text:#bfdff4;
+  --lg-focus:#a8d1ed;
+  --lg-tsd-mark:var(--tsdpl-logo,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-34.01 0 338.01 160'%3E%3Cg transform='skewX(-12)'%3E%3Crect x='0' y='0' width='76' height='160' rx='4' fill='%23a8d1ed'/%3E%3Crect x='76' y='0' width='76' height='160' rx='4' fill='%237BB8E0'/%3E%3Crect x='152' y='0' width='76' height='160' rx='4' fill='%232c5f8a'/%3E%3Crect x='228' y='0' width='76' height='160' rx='4' fill='%2313294B'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Cpath transform='translate(30 110) scale(0.0322266 -0.0322266)' d='M75 1237V1490H1292V1237H837V0H531V1237Z'/%3E%3Cpath transform='translate(106 110) scale(0.0322266 -0.0322266)' d='M681 -22Q502 -22 369.5 33.0Q237 88 163.0 196.0Q89 304 85 462H382Q388 387 427.0 336.5Q466 286 531.0 261.0Q596 236 678 236Q760 236 820.5 259.5Q881 283 915.0 326.0Q949 369 949 426Q949 477 918.5 511.5Q888 546 831.0 571.0Q774 596 692 615L528 656Q339 702 232.0 800.5Q125 899 125 1061Q125 1196 197.5 1297.0Q270 1398 396.5 1454.0Q523 1510 685 1510Q850 1510 973.0 1453.5Q1096 1397 1165.0 1296.5Q1234 1196 1236 1065H941Q933 1155 864.5 1204.0Q796 1253 682 1253Q605 1253 550.0 1231.0Q495 1209 466.5 1170.0Q438 1131 438 1081Q438 1026 471.0 989.5Q504 953 559.0 930.5Q614 908 676 893L811 860Q905 839 986.0 803.0Q1067 767 1128.0 714.5Q1189 662 1222.5 590.0Q1256 518 1256 424Q1256 289 1188.0 188.5Q1120 88 991.0 33.0Q862 -22 681 -22Z'/%3E%3Cpath transform='translate(182 110) scale(0.0322266 -0.0322266)' d='M659 0H273V263H644Q788 263 885.5 314.0Q983 365 1032.0 472.0Q1081 579 1081 746Q1081 912 1031.5 1018.5Q982 1125 885.5 1176.0Q789 1227 646 1227H266V1490H664Q888 1490 1049.5 1400.5Q1211 1311 1298.0 1144.5Q1385 978 1385 746Q1385 513 1298.0 346.0Q1211 179 1048.5 89.5Q886 0 659 0ZM440 1490V0H135V1490Z'/%3E%3C/g%3E%3C/svg%3E"));
+
+  /* Type. Seven sizes, nothing under 12px. */
+  --lg-font:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --lg-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --lg-t-cap:12px;                    /* captions, rail labels, chips */
+  --lg-t-sub:13px;                    /* secondary lines */
+  --lg-t-body:15px;                   /* body */
+  --lg-t-ctl:16px;                    /* buttons and inputs (16 stops iOS zoom) */
+  --lg-t-head:17px;                   /* card titles, balances */
+  --lg-t-title:24px;                  /* the step title */
+  --lg-t-page:34px;                   /* a page heading */
+
+  /* Shape. Sharp, like the slabs of the mark: small, even corners and no pills. */
+  --lg-r-cap:6px;                     /* every control: buttons, fields, chips, counts */
+  --lg-r-panel:10px;                  /* a glass bar or panel: the rail, the decision bar, a sheet */
+  --lg-r-card:8px;                    /* matte cards */
+  --lg-r-field:6px;                   /* tiles, thumbnails */
+  --lg-r-frame:0;                     /* the film frame keeps every pixel */
+
+  /* Space: 4 8 12 16 20 24 32. */
+  --lg-inset:16px;                    /* glass to screen edge */
+  --lg-gutter:24px;                   /* page padding */
+  --lg-rail-h:76px;
+  --lg-context-w:324px;
+  --lg-kb:0px;                        /* set from visualViewport when the keyboard is up */
+
+  /* Motion. */
+  --lg-ease:cubic-bezier(.32,.72,0,1);
+  --lg-press:140ms;
+  --lg-move:300ms;
+  --lg-rise:420ms;
+}
+@media (max-width:850px){
+  .line-app.line-refined{--lg-inset:8px;--lg-gutter:16px;--lg-t-title:21px;--lg-t-page:27px}
+}
+
+
+/* 2. SHELL AND RESETS -----------------------------------------------------
+   The page behind the glass, and resets that stop globals.css leaking into
+   new markup (bare button, label, input, main, h1 to h3, p, li). */
+.line-app.line-refined.lg{position:relative;isolation:isolate;min-height:100dvh;display:flex;flex-direction:column;background:var(--lg-page);color:var(--lg-ink);font:400 var(--lg-t-body)/1.45 var(--lg-font);font-feature-settings:"cv05","ss03";font-optical-sizing:auto;font-kerning:normal;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;overflow-x:clip}
+.line-app.line-refined :where([class*="lg-"]),.line-app.line-refined :where([class*="lg-"])::before,.line-app.line-refined :where([class*="lg-"])::after{box-sizing:border-box}
+.line-app.line-refined :where([class*="lg-"]) :where(h1,h2,h3,p,ul,ol,li,dl,dt,dd,figure,blockquote,small,table,th,td){margin:0;padding:0;border:0;font:inherit;letter-spacing:0;color:inherit;list-style:none;text-align:inherit}
+.line-app.line-refined :where(h1,h2,h3,p,ul,ol,li,dl,dt,dd,figure,blockquote,small,main,section,header,footer,nav,aside,table)[class*="lg-"]{margin:0;padding:0;border:0;max-width:none;width:auto;font:inherit;letter-spacing:0;color:inherit;list-style:none}
+.line-app.line-refined :where(button,a,input,textarea,select,label,summary)[class*="lg-"]{--lg-bg:initial;--lg-bg-h:initial;--lg-sh:initial;-webkit-appearance:none;appearance:none;margin:0;padding:0;border:0;border-radius:0;min-height:0;min-width:0;width:auto;background:var(--lg-bg,transparent);box-shadow:var(--lg-sh,0 0 rgba(0,0,0,0));color:inherit;font:inherit;letter-spacing:0;line-height:inherit;text-decoration:none;filter:none;opacity:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* Hover and disabled are restated at a weight that beats review.css. Components set --lg-bg, --lg-bg-h and --lg-sh
+   and never set background or box-shadow directly. The three are reset on every control so they cannot inherit from a parent control. */
+.line-app.line-refined :is(button,a,label,summary)[class*="lg-"]:not(:disabled):hover{background:var(--lg-bg-h,var(--lg-bg,transparent))}
+.line-app.line-refined button[class*="lg-"]:disabled{opacity:1;cursor:default}
+/* A control that cannot be used looks it. The primary button has its own not-ready look, further down. */
+.line-app.line-refined :is(.lg-btn:not(.lg-btn--primary),.lg-ibtn,.lg-follow,.lg-chip):disabled,.line-app.line-refined .lg-tick:has(input:disabled){opacity:.45}
+/* Focus: two tones, so it shows on glass, on film and on the white button. */
+.line-app.line-refined :is(button,a,input,textarea,select,summary)[class*="lg-"]:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px;box-shadow:var(--lg-sh,0 0 rgba(0,0,0,0)),0 0 0 7px rgba(0,0,0,.6)}
+.line-app.line-refined .lg-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.line-app.line-refined .lg-num{font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-mono{font-family:var(--lg-mono);font-size:var(--lg-t-sub)}
+.line-app.line-refined [class*="lg-"][hidden]{display:none}
+.line-app.line-refined .lg-icon{width:18px;height:18px;flex:none;display:block}
+@media (max-width:850px){.line-app.line-refined [class].lg-only-desk{display:none}}
+@media (min-width:851px){.line-app.line-refined [class].lg-only-phone{display:none}}
+
+/* Ambient wash. A fixed layer behind everything. On a review page it holds a
+   32px copy of the frame stretched across the screen (see SPEC), shown only in
+   the band behind the rail and the band behind the bar, faded out before it
+   reaches the film. With no copy it is two quiet centred glows. Never an edge band. */
+.line-app.line-refined .lg-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(70% 52% at 18% -14%,var(--lg-amb-1),transparent 68%),radial-gradient(52% 42% at 88% -10%,var(--lg-amb-3),transparent 66%),radial-gradient(90% 44% at 50% 112%,var(--lg-amb-2),transparent 70%)}
+.line-app.line-refined .lg-ambient::after{content:"";position:absolute;inset:0;opacity:.06;mix-blend-mode:soft-light;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px}
+.line-app.line-refined .lg-ambient-src{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:.62;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 64px,transparent 132px,transparent calc(100% - 150px),#000 calc(100% - 44px));mask-image:linear-gradient(180deg,#000 0,#000 64px,transparent 132px,transparent calc(100% - 150px),#000 calc(100% - 44px))}
+.line-app.line-refined[data-lg-ambient="off"] .lg-ambient{display:none}
+/* Content is positioned one step above the wash. The scrolling parent is left alone: Chrome will not blur
+   unpositioned content behind a sticky glass bar when the scroller is itself a stacking context. */
+.line-app.line-refined .lg-top,.line-app.line-refined .lg-main>*,.line-app.line-refined .lg-headrow>*,.line-app.line-refined .lg-stage,.line-app.line-refined .lg-context{position:relative;z-index:1}
+
+
+/* 3. GLASS PRIMITIVES -----------------------------------------------------
+   surface (.lg-glass), sheet weight (.lg-glass--sheet), shapes (.lg-capsule,
+   .lg-panel), and the rule for glass near video (.lg-over-media). */
+.line-app.line-refined .lg-glass{position:relative;isolation:isolate;color:var(--lg-ink);background:var(--lg-g-bg);-webkit-backdrop-filter:var(--lg-g-filter);backdrop-filter:var(--lg-g-filter);box-shadow:var(--lg-g-edge),var(--lg-drop)}
+.line-app.line-refined .lg-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--lg-g-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.line-app.line-refined .lg-glass--sheet{background:var(--lg-g-bg-sheet);-webkit-backdrop-filter:var(--lg-g-filter-sheet);backdrop-filter:var(--lg-g-filter-sheet)}
+.line-app.line-refined .lg-capsule{border-radius:var(--lg-r-cap)}
+.line-app.line-refined .lg-panel{border-radius:var(--lg-r-panel)}
+/* Any glass that can touch the film carries .lg-over-media. While a clip plays
+   (data-lg-playing on the root) it loses its blur. */
+.line-app.line-refined[data-lg-playing] .lg-over-media{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--lg-still)}
+/* Chip: a small fact. Outline only, so it can never read as a tick. */
+.line-app.line-refined .lg-chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 12px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-cap);font-weight:500;line-height:1.3;color:var(--lg-ink-2);background:var(--lg-fill-1);box-shadow:inset 0 0 0 1px rgba(168,209,237,.16)}
+.line-app.line-refined .lg-chip .lg-icon{width:13px;height:13px}
+/* Tag: version, tier, record labels. */
+.line-app.line-refined .lg-tag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-cap);font-weight:650;line-height:1;white-space:nowrap;color:var(--lg-ink);background:var(--lg-fill-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-variant-numeric:tabular-nums;vertical-align:middle}
+.line-app.line-refined .lg-tag.is-care{color:var(--lg-care);background:transparent;box-shadow:inset 0 0 0 1.5px var(--lg-care)}
+.line-app.line-refined .lg-tag.is-quiet{color:var(--lg-ink-2);background:transparent}
+/* A conflict, or anything else that was refused: the tone of something sent back, as an outline. */
+.line-app.line-refined .lg-tag.is-bad{color:var(--lg-back);background:transparent;box-shadow:inset 0 0 0 1.5px var(--lg-back)}
+
+
+/* 4. BUTTONS AND FIELDS ---------------------------------------------------
+   One primary per screen (white). Everything else is an outline on glass.
+   A button may carry a second line that says what pressing it does. */
+.line-app.line-refined .lg-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;height:56px;padding:0 22px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-ctl);font-weight:650;line-height:1.15;white-space:nowrap;color:var(--lg-ink);--lg-bg:rgba(214,232,246,.06);--lg-bg-h:rgba(75,156,211,.20);--lg-sh:inset 0 0 0 1.5px var(--lg-line);transition:transform var(--lg-press) var(--lg-ease),background-color var(--lg-press) linear,box-shadow var(--lg-move) var(--lg-ease)}
+.line-app.line-refined .lg-btn:active{transform:scale(.97)}
+.line-app.line-refined .lg-btn-t{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.line-app.line-refined .lg-btn-2{font-size:var(--lg-t-cap);font-weight:500;color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-btn--primary{color:var(--lg-you-ink);--lg-bg:linear-gradient(180deg,#fff,#eef2f6);--lg-bg-h:#fff;--lg-sh:inset 0 -1px 0 rgba(19,41,75,.16),0 1px 2px rgba(0,0,0,.45),0 8px 18px -10px rgba(0,0,0,.7)}
+.line-app.line-refined .lg-btn--primary .lg-btn-2{color:#2b3748}
+/* Not ready (ticks missing, file still loading, or the 0.8 s arming pause after
+   a new file appears). It keeps its place and shape and says why. */
+.line-app.line-refined .lg-btn--primary[aria-disabled="true"],.line-app.line-refined .lg-btn--primary:disabled,.line-app.line-refined .lg-btn--primary[data-armed="false"]{--lg-bg:var(--lg-wait);--lg-bg-h:var(--lg-wait);--lg-sh:inset 0 1px 0 rgba(255,255,255,.3);cursor:default}
+.line-app.line-refined .lg-btn--primary[aria-disabled="true"] .lg-btn-2,.line-app.line-refined .lg-btn--primary:disabled .lg-btn-2{color:var(--lg-you-ink)}
+.line-app.line-refined .lg-btn--primary[data-armed="false"]{pointer-events:none}
+.line-app.line-refined .lg-btn--quiet{--lg-sh:0 0 rgba(0,0,0,0);--lg-bg:transparent;--lg-bg-h:var(--lg-fill-1);font-weight:600;color:var(--lg-ink)}
+.line-app.line-refined .lg-btn--sm{height:44px;padding:0 16px;font-size:var(--lg-t-body)}
+.line-app.line-refined .lg-btn--wide{flex:1 1 auto}
+/* Icon button, 44px minimum. */
+.line-app.line-refined .lg-ibtn{display:inline-grid;place-items:center;position:relative;flex:none;width:44px;height:44px;border-radius:var(--lg-r-cap);color:var(--lg-ink);--lg-bg-h:var(--lg-fill-1)}
+.line-app.line-refined .lg-ibtn--ring{--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);--lg-sh:inset 0 0 0 1.5px var(--lg-line)}
+.line-app.line-refined .lg-ibtn--lg{width:56px;height:56px}
+.line-app.line-refined .lg-badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:4px;display:grid;place-items:center;background:var(--lg-you);color:var(--lg-you-ink);font-size:var(--lg-t-cap);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+/* Field: a capsule that holds one input. The ring is on the capsule. */
+.line-app.line-refined .lg-field{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0;height:56px;padding:0 8px 0 18px;border-radius:var(--lg-r-cap);background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-ink);font-size:var(--lg-t-ctl);font-weight:400;cursor:text}
+.line-app.line-refined .lg-field:focus-within{outline:2px solid #fff;outline-offset:3px;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 7px rgba(0,0,0,.6)}
+.line-app.line-refined .lg-field .lg-input{display:block;flex:1 1 auto;width:100%;min-width:0;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--lg-ink);font-size:var(--lg-t-ctl);cursor:text}
+.line-app.line-refined .lg-field .lg-input:focus-visible{outline:0;box-shadow:none}
+.line-app.line-refined .lg-field .lg-input::placeholder{color:var(--lg-ink-2);opacity:1}
+.line-app.line-refined .lg-field-l{flex:none;font-size:var(--lg-t-sub);font-weight:500;color:var(--lg-ink-2);white-space:nowrap}
+.line-app.line-refined .lg-textarea{display:block;width:100%;min-height:96px;margin:0;padding:14px 18px;border:0;border-radius:var(--lg-r-field);background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-ink);font-size:var(--lg-t-ctl);line-height:1.45;resize:vertical;cursor:text}
+.line-app.line-refined .lg-label{display:block;margin:0 0 6px;font-size:var(--lg-t-sub);font-weight:500;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-link{color:var(--lg-brand-text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--lg-brand);font-weight:500}
+
+
+/* 5. STATE MARKS ----------------------------------------------------------
+   Seven states. Each has its own shape as well as its own colour. The SVG for
+   each is in SPEC.md; it draws with these tokens. A filled green disc with a
+   tick is his approval and nothing else. */
+.line-app.line-refined .lg-mark{display:inline-grid;place-items:center;position:relative;flex:none;width:24px;height:24px;border-radius:50%;color:var(--lg-quiet)}
+.line-app.line-refined .lg-mark svg{display:block;width:22px;height:22px}
+.line-app.line-refined .lg-mark--sm,.line-app.line-refined .lg-mark--sm svg{width:16px;height:16px}
+.line-app.line-refined .lg-mark--lg,.line-app.line-refined .lg-mark--lg svg{width:30px;height:30px}
+
+
+/* 6. STAGE RAIL -----------------------------------------------------------
+   One glass capsule across the top of every commercial. Desk: name and
+   waiting count, the stages, one column per shot (Reference over Clip), the
+   accounts chip and the relay. Phone: two rows, shots folded into one cell,
+   and the whole stage row is one button that opens the line map. */
+.line-app.line-refined .lg-top{position:sticky;top:0;z-index:30;flex:none;padding:max(var(--lg-inset),env(safe-area-inset-top)) max(var(--lg-inset),env(safe-area-inset-right)) 0 max(var(--lg-inset),env(safe-area-inset-left));pointer-events:none}
+.line-app.line-refined .lg-top>*{pointer-events:auto}
+/* The rail answers to the width of its own box, so it can never overflow or overlap. */
+.line-app.line-refined .lg-top,.line-app.line-refined .lg-railbox{container-type:inline-size;container-name:lg-rail}
+.line-app.line-refined .lg-rail{display:flex;align-items:center;gap:8px;width:100%;height:var(--lg-rail-h);padding:0 12px 0 8px;border-radius:var(--lg-r-panel)}
+.line-app.line-refined .lg-rail-id{display:flex;align-items:center;gap:6px;flex:none;min-width:0;max-width:340px}
+.line-app.line-refined .lg-switch{display:inline-flex;align-items:center;gap:6px;min-width:0;height:48px;padding:0 10px 0 14px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-body);font-weight:650;white-space:nowrap;--lg-bg-h:var(--lg-fill-1)}
+.line-app.line-refined .lg-switch>span{overflow:hidden;text-overflow:ellipsis}
+.line-app.line-refined .lg-waitpill{display:inline-flex;align-items:center;flex:none;height:32px;padding:0 13px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-sub);font-weight:700;white-space:nowrap;color:var(--lg-you-ink);--lg-bg:var(--lg-you);--lg-bg-h:#fff;background:var(--lg-bg);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-switch--plain{cursor:default}
+.line-app.line-refined .lg-flip{transform:rotate(180deg)}
+.line-app.line-refined .lg-waitpill.is-zero{color:var(--lg-ink-2);--lg-bg:rgba(214,232,246,.07);--lg-bg-h:var(--lg-fill-1);box-shadow:inset 0 0 0 1px rgba(168,209,237,.12);font-weight:500}
+.line-app.line-refined .lg-rail-line{display:flex;align-items:center;justify-content:center;gap:2px;flex:1 1 0;min-width:0}
+.line-app.line-refined .lg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none;min-width:60px;height:62px;padding:0 6px;border-radius:8px;font-size:var(--lg-t-cap);font-weight:500;line-height:1.2;white-space:nowrap;color:var(--lg-ink-2);--lg-bg-h:var(--lg-fill-1)}
+.line-app.line-refined .lg-cell.is-waiting{color:var(--lg-ink);font-weight:650}
+.line-app.line-refined .lg-cell.is-viewed{color:var(--lg-ink);font-weight:650;--lg-bg:var(--lg-fill-2);--lg-bg-h:var(--lg-fill-2);--lg-sh:var(--lg-lens)}
+.line-app.line-refined .lg-sep{flex:none;width:1px;height:36px;margin:0 8px;background:var(--lg-hair)}
+.line-app.line-refined .lg-lanes{display:grid;grid-template-rows:24px 24px 16px;align-items:center;flex:none;margin-right:2px;font-size:var(--lg-t-cap);line-height:1;color:var(--lg-ink-2);text-align:right}
+.line-app.line-refined .lg-shots{display:flex;flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px 0}
+.line-app.line-refined .lg-shots::-webkit-scrollbar{display:none}
+.line-app.line-refined .lg-shot{display:grid;grid-template-rows:24px 24px 16px;justify-items:center;align-items:center;flex:none;width:30px;padding:2px 0;border-radius:5px;scroll-snap-align:center}
+.line-app.line-refined .lg-shot.is-viewed{background:var(--lg-fill-2);box-shadow:var(--lg-lens)}
+.line-app.line-refined .lg-shot .lg-mark{width:30px;height:24px;border-radius:4px;--lg-bg-h:var(--lg-fill-2)}
+.line-app.line-refined .lg-shot .lg-mark svg{width:18px;height:18px}
+.line-app.line-refined .lg-shot .lg-mark.is-viewed::after{content:"";position:absolute;top:0;bottom:0;left:3px;right:3px;border-radius:50%;box-shadow:0 0 0 1.5px #fff}
+.line-app.line-refined .lg-shot-n{font-size:var(--lg-t-cap);line-height:16px;color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-shot.is-viewed .lg-shot-n{color:var(--lg-ink);font-weight:700}
+/* A long line (more than 12 shots): the strip scrolls inside the capsule, fades at both ends, and a count says how many are out of view. */
+.line-app.line-refined .lg-rail.is-long .lg-shots{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
+.line-app.line-refined .lg-rail.is-long .lg-shot,.line-app.line-refined .lg-rail.is-long .lg-shot .lg-mark{width:26px}
+.line-app.line-refined .lg-rail.is-long .lg-cell{min-width:52px;padding:0 3px}
+.line-app.line-refined .lg-rail.is-long .lg-meterchip .lg-word{display:none}
+.line-app.line-refined .lg-more{display:inline-flex;align-items:center;gap:2px;flex:none;height:44px;padding:0 10px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-cap);font-weight:600;color:var(--lg-ink);white-space:nowrap;--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);font-variant-numeric:tabular-nums}
+/* The folded shots cell (phone, small desk): built like a stage cell, with the count beside its mark. */
+.line-app.line-refined .lg-cell-l{display:block}
+.line-app.line-refined .lg-shotcell{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none;height:62px;padding:0 10px;border-radius:8px;font-size:var(--lg-t-cap);font-weight:500;line-height:1.2;color:var(--lg-ink-2);white-space:nowrap;--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);--lg-sh:inset 0 0 0 1px rgba(255,255,255,.16)}
+.line-app.line-refined .lg-shotcell-t{display:flex;align-items:center;gap:6px}
+.line-app.line-refined .lg-shotcell b{font-size:var(--lg-t-sub);font-weight:700;color:var(--lg-ink);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-shotcell.is-viewed{color:var(--lg-ink);--lg-bg:var(--lg-fill-2);--lg-sh:var(--lg-lens)}
+.line-app.line-refined .lg-rail-side{display:flex;align-items:center;gap:2px;flex:none;margin-left:auto}
+.line-app.line-refined .lg-meterchip{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-sub);font-weight:600;white-space:nowrap;color:var(--lg-ink);--lg-bg-h:var(--lg-fill-1)}
+.line-app.line-refined .lg-meterchip .lg-flag{color:var(--lg-care);font-weight:600}
+.line-app.line-refined .lg-rail-open{display:none}
+/* Relay status line. Live is a white dot. Down is amber and always in words. */
+.line-app.line-refined .lg-relay{display:inline-flex;align-items:center;gap:8px;min-height:24px;padding:0 10px;font-size:var(--lg-t-sub);font-weight:500;color:var(--lg-ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-relay::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--lg-brand)}
+.line-app.line-refined .lg-relay.is-down{color:var(--lg-care);font-weight:600}
+.line-app.line-refined .lg-relay.is-down::before{background:transparent;box-shadow:inset 0 0 0 2px var(--lg-care)}
+
+@container lg-rail (max-width:1310px){
+  .line-app.line-refined .lg-meterchip .lg-word{display:none}
+  .line-app.line-refined .lg-cell{min-width:54px;padding:0 4px}
+}
+@container lg-rail (max-width:1150px){
+  .line-app.line-refined .lg-lanes,.line-app.line-refined .lg-shots,.line-app.line-refined .lg-more{display:none}
+  .line-app.line-refined .lg-shotcell{display:flex}
+}
+/* Compact: two rows. Every phone, and any window too narrow for one row. */
+@container lg-rail (max-width:1010px){
+  .line-app.line-refined .lg-rail{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id side" "line line";row-gap:2px;height:auto;padding:6px 8px 6px;border-radius:var(--lg-r-panel)}
+  .line-app.line-refined .lg-rail-id{grid-area:id;max-width:none}
+  .line-app.line-refined .lg-rail-side{grid-area:side}
+  .line-app.line-refined .lg-rail-line{grid-area:line;justify-content:space-between;gap:2px}
+  /* The name is 36px tall in this rail. Its target reaches 4px past it above and below, so it is 44px to the thumb and the rail is no taller. */
+  .line-app.line-refined .lg-switch{position:relative;height:36px;padding:0 6px 0 8px}
+  .line-app.line-refined .lg-switch::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+  .line-app.line-refined .lg-waitpill{height:28px;padding:0 11px}
+  .line-app.line-refined .lg-meterchip{height:36px;padding:0 8px}
+  .line-app.line-refined .lg-lanes,.line-app.line-refined .lg-shots,.line-app.line-refined .lg-sep,.line-app.line-refined .lg-more{display:none}
+  .line-app.line-refined .lg-cell{min-width:0;height:48px;padding:0 2px;gap:4px;border-radius:5px}
+  .line-app.line-refined .lg-cell .lg-mark,.line-app.line-refined .lg-cell .lg-mark svg{width:20px;height:20px}
+  .line-app.line-refined .lg-shotcell{display:flex;height:48px;padding:0 7px;gap:4px;border-radius:5px}
+  .line-app.line-refined .lg-shotcell-t{gap:4px}
+  /* One control for the whole stage row. Set inert on .lg-rail-line at this width. */
+  .line-app.line-refined .lg-rail-open{display:block;position:absolute;left:0;right:0;bottom:0;height:58px;border-radius:0 0 var(--lg-r-panel) var(--lg-r-panel);z-index:2}
+  .line-app.line-refined .lg-rail-open:focus-visible{outline-offset:-4px}
+}
+@container lg-rail (max-width:520px){
+  .line-app.line-refined .lg-cell-x,.line-app.line-refined .lg-switch-c,.line-app.line-refined .lg-rail-tools{display:none}
+  .line-app.line-refined .lg-meterchip .lg-word,.line-app.line-refined .lg-relay .lg-word{display:none}
+  .line-app.line-refined .lg-relay{padding:0 6px}
+  .line-app.line-refined .lg-rail .lg-relay:not(.is-down) .lg-relay-t{display:none}
+  .line-app.line-refined .lg-rail.lg-rail--home .lg-relay .lg-relay-t{display:inline}
+}
+@container lg-rail (max-width:343px){
+  .line-app.line-refined .lg-cell-l{display:none}
+  .line-app.line-refined .lg-cell{height:40px}
+  .line-app.line-refined .lg-rail-open{height:50px}
+}
+
+
+/* 7. REVIEW LAYOUT --------------------------------------------------------
+   Desk: the frame fits between the rail and the bar, facts sit beside it on
+   the matte page, the bar sits in its own row. Phone: the frame is pinned
+   under the rail, the facts scroll, the bar floats over them under the thumb. */
+.line-app.line-refined.lg--review{height:calc(100dvh - var(--lg-kb));min-height:0;overflow:hidden}
+.line-app.line-refined .lg-main{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;padding:var(--lg-gutter) max(var(--lg-gutter),env(safe-area-inset-right)) 0 max(var(--lg-gutter),env(safe-area-inset-left))}
+.line-app.line-refined .lg-review{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1fr) var(--lg-context-w);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"stage context" "bar bar";column-gap:24px;min-height:0;padding:16px max(var(--lg-inset),env(safe-area-inset-right)) 0 max(var(--lg-inset),env(safe-area-inset-left))}
+.line-app.line-refined .lg-stage{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0}
+.line-app.line-refined .lg-fit{flex:1 1 auto;min-height:0;display:grid;place-items:start center;container-type:size}
+/* The frame: the exact file, square corners, no padding, nothing on it at rest
+   but his own pins. --lg-ar is the file's width over its height. */
+.line-app.line-refined .lg-fitbox{width:min(100cqw,calc((100cqh - 40px)*var(--lg-ar,1.7778)))}
+.line-app.line-refined .lg-frame{position:relative;display:block;width:100%;aspect-ratio:var(--lg-ar,1.7778);border-radius:var(--lg-r-frame);background:#000;overflow:visible}
+.line-app.line-refined .lg-frame>:where(img,video,svg,.lg-media){display:block;width:100%;height:100%;object-fit:contain}
+.line-app.line-refined .lg-caption{display:flex;align-items:center;gap:12px;height:40px;padding:6px 2px 0;font-size:var(--lg-t-cap);color:var(--lg-ink-3)}
+.line-app.line-refined .lg-caption .lg-mono{font-size:var(--lg-t-cap)}
+.line-app.line-refined .lg-context{grid-area:context;display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto;padding:2px 2px 16px;scrollbar-width:none}
+.line-app.line-refined .lg-context::-webkit-scrollbar{display:none}
+.line-app.line-refined .lg-bottom{grid-area:bar;position:relative;z-index:30;display:flex;justify-content:center;padding:12px 0 max(var(--lg-inset),env(safe-area-inset-bottom));pointer-events:none}
+.line-app.line-refined .lg-bottom>*{pointer-events:auto}
+/* On a list page the bar floats at the foot of the page. */
+.line-app.line-refined .lg-main>.lg-bottom{position:sticky;bottom:0;margin-top:auto;padding-top:20px}
+@media (max-width:1180px) and (min-width:851px){.line-app.line-refined{--lg-context-w:300px}}
+@media (max-width:850px){
+  .line-app.line-refined .lg-review{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:8px 0 0;scrollbar-width:none}
+  .line-app.line-refined .lg-stage{position:sticky;top:0;z-index:5;flex:none;background:var(--lg-page)}
+  .line-app.line-refined .lg-fit{display:block;container-type:inline-size}
+  .line-app.line-refined .lg-fitbox{width:min(100cqw,calc((100dvh - 330px - var(--lg-kb))*var(--lg-ar,1.7778)));margin:0 auto}
+  .line-app.line-refined[data-lg-kb] .lg-fitbox{width:min(100cqw,calc((100dvh - 304px - var(--lg-kb))*var(--lg-ar,1.7778)))}
+  .line-app.line-refined .lg-caption{display:none}
+  .line-app.line-refined .lg-context{flex:none;overflow:visible;padding:16px var(--lg-gutter) 20px}
+  .line-app.line-refined .lg-bottom{position:sticky;bottom:0;margin-top:auto;padding:8px max(var(--lg-inset),env(safe-area-inset-right)) max(var(--lg-inset),env(safe-area-inset-bottom)) max(var(--lg-inset),env(safe-area-inset-left))}
+}
+/* Optional "fill" view on a desk (hold to see the frame as large as the
+   window allows). The rail then rests on the frame, so it loses its blur the
+   moment a clip plays. */
+@media (min-width:851px){
+  .line-app.line-refined[data-lg-view="fill"] .lg-top{position:absolute;left:0;right:0}
+  .line-app.line-refined[data-lg-view="fill"] .lg-review{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "bar";padding:0}
+  .line-app.line-refined[data-lg-view="fill"] .lg-context,.line-app.line-refined[data-lg-view="fill"] .lg-caption{display:none}
+  .line-app.line-refined[data-lg-view="fill"] .lg-fitbox{width:min(100cqw,calc(100cqh*var(--lg-ar,1.7778)))}
+  .line-app.line-refined[data-lg-view="fill"][data-lg-playing] .lg-top{opacity:0;transform:translateY(-8px);transition:opacity var(--lg-move) var(--lg-ease),transform var(--lg-move) var(--lg-ease)}
+  .line-app.line-refined[data-lg-view="fill"][data-lg-playing] .lg-top:hover,.line-app.line-refined[data-lg-view="fill"][data-lg-playing] .lg-top:focus-within{opacity:1;transform:none}
+}
+
+
+/* 8. CANDIDATE CONTEXT ----------------------------------------------------
+   Plain matte content beside (desk) or beneath (phone) the frame: which step,
+   which version, who placed it, agent checks, the previous version with his
+   last note, and his earlier words as a quoted card. No glass, no rims. */
+.line-app.line-refined .lg-titleline{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+.line-app.line-refined .lg-title{font-size:var(--lg-t-title);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:var(--lg-ink);text-wrap:balance}
+.line-app.line-refined .lg-sub{font-size:var(--lg-t-body);color:var(--lg-ink-2);margin-top:2px}
+.line-app.line-refined .lg-placed{font-size:var(--lg-t-sub);color:var(--lg-ink-3);margin-top:6px}
+.line-app.line-refined .lg-card{display:block;padding:18px;border-radius:var(--lg-r-card);background:var(--lg-surface);box-shadow:var(--lg-edge),var(--lg-lift);color:var(--lg-ink)}
+.line-app.line-refined .lg-card-k{display:flex;align-items:center;gap:8px;font-size:var(--lg-t-sub);font-weight:650;line-height:1.3;color:var(--lg-ink-2);margin-bottom:10px}
+.line-app.line-refined .lg-card-k .lg-icon{width:15px;height:15px;color:var(--lg-brand)}
+.line-app.line-refined .lg-checks{display:flex;flex-direction:column;gap:8px}
+.line-app.line-refined .lg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.line-app.line-refined .lg-prev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.line-app.line-refined .lg-thumb{display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(168,209,237,.08)}
+.line-app.line-refined .lg-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);pointer-events:none}
+.line-app.line-refined .lg-thumb>*{display:block;width:100%;height:100%;object-fit:cover}
+.line-app.line-refined .lg-thumb--none{display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(168,209,237,.035) 0 10px,transparent 10px 20px),radial-gradient(120% 90% at 50% 0,#16253a,#0b121d 72%);color:var(--lg-ink-3);font-size:var(--lg-t-sub);font-weight:500;letter-spacing:.01em}
+.line-app.line-refined .lg-thumb--none>span{width:auto;height:auto}
+.line-app.line-refined .lg-prev-k{display:flex;align-items:center;gap:8px;font-size:var(--lg-t-sub);font-weight:600;color:var(--lg-ink)}
+.line-app.line-refined .lg-prev-q{margin-top:4px;font-size:var(--lg-t-sub);line-height:1.4;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-prev .lg-btn{grid-column:1/-1;width:100%;margin-top:2px;--lg-bg:var(--lg-card-2);--lg-bg-h:#192734;--lg-sh:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.line-app.line-refined .lg-quote blockquote{padding-left:12px;border-left:2px solid var(--lg-ink-3);font-size:var(--lg-t-body);line-height:1.4;color:var(--lg-ink)}
+.line-app.line-refined .lg-quote-n{margin-top:8px;font-size:var(--lg-t-cap);color:var(--lg-ink-3)}
+/* A script is read in place as text. Content, so never glass. */
+.line-app.line-refined .lg-script{max-width:68ch;margin:0 auto;padding:8px var(--lg-gutter) 32px;font-size:18px;line-height:1.7;color:var(--lg-ink);white-space:pre-wrap}
+/* Not reviewed here: its own quiet card. Dashed amber outline, a minus, no fill, never a tick. */
+.line-app.line-refined .lg-skip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:14px 16px;border-radius:var(--lg-r-card);border:1.5px dashed var(--lg-care);color:var(--lg-ink)}
+.line-app.line-refined .lg-skip b{font-weight:650;color:var(--lg-care)}
+.line-app.line-refined .lg-skip p{grid-column:2;font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+
+/* On hold: the owner has stopped sessions placing files at a step. A small amber pause sits over the step's own mark, in the rail and in the line map.
+   The mark beneath it is unchanged, because a hold never changes whether a step is approved. Always said in words as well. */
+.line-app.line-refined :is(.lg-cell.is-held>.lg-mark,.lg-map-row.is-held>.lg-mark,.lg-shotcell.is-held .lg-mark)::after,.line-app.line-refined :is(.lg-shot,.lg-map-shot) .lg-mark.is-held::before{content:"";position:absolute;top:-3px;right:-3px;width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,transparent 3.5px,var(--lg-care) 3.5px,var(--lg-care) 5.25px,transparent 5.25px,transparent 6.75px,var(--lg-care) 6.75px,var(--lg-care) 8.5px,transparent 8.5px) center/100% 6px no-repeat var(--lg-frost);box-shadow:0 0 0 1.5px var(--lg-care)}
+.line-app.line-refined .lg-shot .lg-mark.is-held::before{top:0;right:2px;width:10px;height:10px;background-size:100% 5px}
+.line-app.line-refined .lg-map-shot .lg-mark.is-held::before{top:6px;right:6px}
+
+
+/* 9. PINS -----------------------------------------------------------------
+   A teardrop whose tip is the exact spot, so the pin never covers what it
+   points at. left and top are fractions of the frame, set inline. Pins from an
+   earlier version stay hidden until he holds compare. */
+.line-app.line-refined .lg-pin{position:absolute;z-index:2;display:grid;place-items:center;width:30px;height:38px;padding:0 0 9px;transform:translate(-50%,-100%);font-size:var(--lg-t-sub);font-weight:700;line-height:1;color:var(--lg-you-ink);font-variant-numeric:tabular-nums;--lg-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M15 37C15 37 2 24.3 2 14.6a13 13 0 0 1 26 0C28 24.3 15 37 15 37z' fill='%23fff' stroke='%230b0d0e' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.line-app.line-refined button.lg-pin:hover{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.line-app.line-refined .lg-pin::after{content:"";position:absolute;left:-7px;right:-7px;top:-6px;bottom:0}
+.line-app.line-refined .lg-pin.is-set{color:var(--lg-ink);--lg-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M15 37C15 37 2 24.3 2 14.6a13 13 0 0 1 26 0C28 24.3 15 37 15 37z' fill='%232a2f34' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.line-app.line-refined .lg-pin.is-old{color:var(--lg-ink);--lg-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 38'%3E%3Cpath d='M15 37C15 37 2 24.3 2 14.6a13 13 0 0 1 26 0C28 24.3 15 37 15 37z' fill='%230b0d0f' stroke='%23fff' stroke-width='1.6' fill-opacity='.84' stroke-dasharray='3 2.4'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.line-app.line-refined .lg-pin.is-below{transform:translate(-50%,0) rotate(180deg)}
+.line-app.line-refined .lg-pin.is-below>span{transform:rotate(180deg)}
+.line-app.line-refined .lg-frame.is-pinning{cursor:crosshair}
+
+
+/* 10. DECISION BAR --------------------------------------------------------
+   One glass bar, one primary. It changes what it holds (decide, tick, take
+   back, compose, import) and never opens a second layer.
+   Order inside: the line that says what the decision costs or opens, the two
+   ticks for video, then the buttons. */
+.line-app.line-refined .lg-bar{display:flex;align-items:center;gap:12px;max-width:100%;min-height:72px;padding:8px 8px 8px 24px;border-radius:var(--lg-r-panel)}
+.line-app.line-refined .lg-bar-line{display:flex;align-items:center;gap:10px;margin-right:8px;font-size:var(--lg-t-sub);line-height:1.3;color:var(--lg-ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-bar-line b{font-weight:650;color:var(--lg-ink)}
+.line-app.line-refined .lg-bar-line .lg-icon{width:16px;height:16px;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-bar-status{display:flex;align-items:center;gap:8px;font-size:var(--lg-t-body);font-weight:650;color:var(--lg-ink);white-space:nowrap}
+.line-app.line-refined .lg-bar-row{display:flex;align-items:center;gap:8px;min-width:0}
+.line-app.line-refined .lg-ticks{display:flex;align-items:center;gap:8px}
+/* A tick is his own. It is a real checkbox, never pre-set, reset on every new version. */
+.line-app.line-refined .lg-tick{display:inline-flex;align-items:center;gap:10px;position:relative;flex:1 1 auto;min-width:0;height:52px;padding:0 18px 0 12px;border-radius:var(--lg-r-cap);font-size:14px;font-weight:500;line-height:1.2;color:var(--lg-ink);--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);--lg-sh:inset 0 0 0 1.5px var(--lg-line)}
+.line-app.line-refined .lg-tick input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.line-app.line-refined .lg-box{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--lg-you);color:var(--lg-ok-ink)}
+/* The tick glyph is removed from view until he ticks. Hidden by visibility so no colour mode can reveal it. */
+.line-app.line-refined .lg-box svg{display:block;width:16px;height:16px;visibility:hidden}
+.line-app.line-refined .lg-tick input:checked~.lg-box{background:var(--lg-ok);box-shadow:none}
+.line-app.line-refined .lg-tick input:checked~.lg-box svg{visibility:visible}
+.line-app.line-refined .lg-tick input:focus-visible~.lg-box{outline:2px solid var(--lg-focus);outline-offset:3px;box-shadow:inset 0 0 0 2px var(--lg-you),0 0 0 7px rgba(0,0,0,.6)}
+/* Take back: 30 seconds. The seconds count down in words; the ring steps once a second (--lg-left runs 1 to 0, set from the saved time). */
+.line-app.line-refined .lg-ring{flex:none;width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--lg-you) calc(var(--lg-left,1)*360deg),rgba(255,255,255,.22) 0);-webkit-mask:radial-gradient(circle,transparent 9.5px,#000 10px);mask:radial-gradient(circle,transparent 9.5px,#000 10px)}
+/* The small pill that follows him to the next item while Take back is live. */
+.line-app.line-refined .lg-follow{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 10px;border-radius:var(--lg-r-cap);font-size:var(--lg-t-sub);font-weight:600;color:var(--lg-ink);white-space:nowrap;--lg-bg:var(--lg-fill-1);--lg-bg-h:var(--lg-fill-2);--lg-sh:inset 0 0 0 1.5px var(--lg-line);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-follow .lg-ring{width:22px;height:22px;-webkit-mask:radial-gradient(circle,transparent 7px,#000 7.5px);mask:radial-gradient(circle,transparent 7px,#000 7.5px)}
+
+/* Composer: Request changes. The same bar, holding his pins as full lines and one line of text. */
+.line-app.line-refined .lg-bar.is-composing{flex-direction:column;align-items:stretch;gap:8px;width:min(720px,100%);padding:12px;border-radius:var(--lg-r-panel)}
+.line-app.line-refined .lg-pinlist{display:flex;flex-direction:column;max-height:132px;overflow-y:auto;scrollbar-width:none}
+.line-app.line-refined[data-lg-kb] .lg-pinlist{max-height:88px}
+.line-app.line-refined .lg-pinrow{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;align-items:center;gap:8px;min-height:38px;padding-left:6px;font-size:14px;line-height:1.3;color:var(--lg-ink)}
+.line-app.line-refined .lg-pinrow+.lg-pinrow{border-top:1px solid var(--lg-hair)}
+.line-app.line-refined .lg-pinrow>span:nth-child(2){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:4px 0}
+.line-app.line-refined .lg-pinno{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lg-you);color:var(--lg-you-ink);font-size:var(--lg-t-cap);font-weight:700;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-pinrow .lg-ibtn{width:44px;height:38px;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-bar.is-composing .lg-bar-line{justify-content:center;margin:0}
+
+@media (max-width:1240px) and (min-width:851px){
+  .line-app.line-refined .lg-bar{flex-wrap:wrap;justify-content:center;border-radius:var(--lg-r-panel);padding:12px 12px 10px}
+  .line-app.line-refined .lg-bar-line,.line-app.line-refined .lg-bar-status{flex:1 0 100%;justify-content:center;margin:0}
+}
+@media (max-width:850px){
+  .line-app.line-refined .lg-bar{flex-direction:column;align-items:stretch;gap:8px;width:100%;min-height:0;padding:11px 12px 12px;border-radius:var(--lg-r-panel)}
+  .line-app.line-refined .lg-bar-line{display:block;margin:0;white-space:normal;text-align:center;text-wrap:balance}
+  .line-app.line-refined .lg-bar-line .lg-icon{display:inline-block;vertical-align:-3px;margin:0 5px}
+  .line-app.line-refined .lg-bar-status{justify-content:center;margin:0}
+  .line-app.line-refined .lg-bar-row .lg-btn{padding:0 14px}
+  .line-app.line-refined .lg-btn--stack .lg-btn-t>span:first-child{width:min-content;white-space:normal;text-align:center}
+  .line-app.line-refined .lg-btn--stack .lg-btn-2{display:none}
+  .line-app.line-refined .lg-bar-row .lg-btn--primary,.line-app.line-refined .lg-bar-row .lg-btn--wide{flex:1 1 auto}
+  .line-app.line-refined .lg-tick{flex:1 1 0;padding:0 12px 0 10px;font-size:var(--lg-t-sub)}
+  .line-app.line-refined .lg-ticks{align-items:stretch}
+}
+@media (max-width:359px){
+  .line-app.line-refined .lg-bar-row{flex-wrap:wrap}
+  .line-app.line-refined .lg-bar-row .lg-btn{flex:1 1 auto}
+  .line-app.line-refined .lg-bar-row .lg-btn--primary{flex:1 0 100%;order:9}
+}
+
+
+/* 11. SHEET, DRAWER, LINE MAP ---------------------------------------------
+   One at a time. A real <dialog> opened with showModal(), so focus stays
+   inside, Escape closes it and the page behind is inert. Phone: it rises in
+   the bar's place. Desk: a drawer on the right. The scrim is flat. Open one
+   over a clip only after pausing it. */
+.line-app.line-refined dialog.lg-sheet{position:fixed;z-index:41;inset:auto;margin:0;border:0;padding:0;max-width:none;max-height:none;overflow:hidden;color:var(--lg-ink);display:none;flex-direction:column;top:max(var(--lg-inset),env(safe-area-inset-top));right:max(var(--lg-inset),env(safe-area-inset-right));bottom:max(var(--lg-inset),env(safe-area-inset-bottom));width:min(420px,calc(100vw - 2*var(--lg-inset)));height:auto;border-radius:var(--lg-r-panel)}
+@media (min-width:851px){.line-app.line-refined dialog.lg-sheet{bottom:auto;max-height:calc(100dvh - 2*var(--lg-inset))}}
+.line-app.line-refined dialog.lg-sheet[open]{display:flex;animation:lg-rise var(--lg-rise) var(--lg-ease)}
+.line-app.line-refined dialog.lg-sheet::backdrop{background:var(--lg-scrim)}
+.line-app.line-refined .lg-scrim{position:fixed;inset:0;z-index:40;background:var(--lg-scrim)}
+@keyframes lg-rise{from{transform:translateY(20px);opacity:0}}
+.line-app.line-refined .lg-sheet-head{flex:none;display:flex;align-items:center;gap:10px;padding:18px 12px 10px 22px}
+.line-app.line-refined .lg-sheet-title{flex:1 1 auto;min-width:0;font-size:var(--lg-t-head);font-weight:650;line-height:1.25}
+.line-app.line-refined .lg-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 8px;scrollbar-width:none}
+.line-app.line-refined .lg-sheet-foot{flex:none;display:flex;gap:8px;padding:10px 12px 12px}
+.line-app.line-refined .lg-sheet-foot .lg-btn{flex:1 1 0;padding:0 12px}
+/* Line map: every step named, with its state in words. */
+.line-app.line-refined .lg-map-k{display:flex;align-items:center;gap:8px;padding:14px 8px 6px;font-size:var(--lg-t-sub);font-weight:600;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-map-k span:first-child{flex:1 1 auto}
+.line-app.line-refined .lg-map-k span+span{width:44px;text-align:center;font-weight:500}
+.line-app.line-refined .lg-map-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;padding:4px 8px;border-radius:6px;text-align:left;color:var(--lg-ink);--lg-bg-h:var(--lg-fill-1)}
+.line-app.line-refined .lg-map-row+.lg-map-row{box-shadow:0 -1px 0 var(--lg-hair)}
+.line-app.line-refined .lg-map-row.is-viewed{--lg-bg:var(--lg-fill-2);--lg-bg-h:var(--lg-fill-2);box-shadow:var(--lg-lens)}
+.line-app.line-refined .lg-map-row.is-viewed+.lg-map-row{box-shadow:none}
+.line-app.line-refined .lg-map-n,.line-app.line-refined .lg-map-s{display:block}
+.line-app.line-refined .lg-map-n{font-size:var(--lg-t-body);font-weight:600;line-height:1.25}
+.line-app.line-refined .lg-map-s{font-size:var(--lg-t-sub);color:var(--lg-ink-2);line-height:1.3}
+.line-app.line-refined .lg-map-row.is-viewed .lg-map-s,.line-app.line-refined .lg-map-s.is-yours{color:var(--lg-ink);font-weight:600}
+.line-app.line-refined .lg-map-no{font-size:var(--lg-t-body);font-weight:600;text-align:center;color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-map-row>.lg-icon{justify-self:center;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-map-shot{grid-template-columns:28px minmax(0,1fr) 44px 44px;gap:8px;min-height:52px}
+.line-app.line-refined .lg-map-shot .lg-mark{width:44px;height:44px;border-radius:5px;--lg-bg-h:var(--lg-fill-2)}
+.line-app.line-refined .lg-map-shot .lg-mark.is-viewed{box-shadow:inset 0 0 0 1.5px #fff}
+@media (max-width:850px){
+  .line-app.line-refined dialog.lg-sheet{top:auto;left:max(var(--lg-inset),env(safe-area-inset-left));width:auto;max-height:calc(100dvh - 2*var(--lg-inset) - env(safe-area-inset-top))}
+}
+
+
+/* 12. WAITING ON YOU ------------------------------------------------------
+   What needs him, across commercials. Matte cards with real thumbnails. */
+.line-app.line-refined .lg-headrow{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.line-app.line-refined .lg-headrow>.lg-rowlink{flex:0 1 380px;margin:0 0 20px}
+.line-app.line-refined .lg-pagehead{padding:20px 0 28px}
+.line-app.line-refined .lg-h1{font-size:var(--lg-t-page);font-weight:700;line-height:1.08;letter-spacing:-.032em;color:var(--lg-ink);text-wrap:balance}
+.line-app.line-refined .lg-lede{margin-top:10px;font-size:var(--lg-t-ctl);line-height:1.45;color:var(--lg-ink-2);text-wrap:pretty}
+.line-app.line-refined .lg-wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.line-app.line-refined .lg-wcard{display:flex;flex-direction:column;padding:10px;border-radius:var(--lg-r-card);background:var(--lg-surface);box-shadow:var(--lg-edge),var(--lg-lift);transition:box-shadow var(--lg-move) var(--lg-ease),transform var(--lg-move) var(--lg-ease)}
+@media (hover:hover){.line-app.line-refined .lg-wcard:hover{box-shadow:var(--lg-edge-h),var(--lg-lift-h);transform:translateY(-2px)}}
+.line-app.line-refined .lg-wcard>.lg-thumb{border-radius:5px;aspect-ratio:2.4/1}
+.line-app.line-refined .lg-wcard>.lg-thumb>:where(img,video){transition:transform 600ms var(--lg-ease)}
+@media (hover:hover){.line-app.line-refined .lg-wcard:hover>.lg-thumb>:where(img,video){transform:scale(1.03)}}
+.line-app.line-refined .lg-wcard-head{display:flex;align-items:center;gap:10px;padding:16px 8px 2px}
+.line-app.line-refined .lg-wcard-name{flex:1 1 auto;min-width:0;font-size:18px;font-weight:700;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
+.line-app.line-refined .lg-wcard-s{padding:2px 8px 10px;font-size:var(--lg-t-sub);color:var(--lg-ink-3)}
+.line-app.line-refined .lg-minirail{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:4px 2px 8px;padding:10px 6px;border-radius:5px;background:rgba(3,7,13,.32);box-shadow:inset 0 0 0 1px rgba(168,209,237,.06)}
+.line-app.line-refined .lg-minirail i{flex:none;width:1px;height:14px;margin:0 4px;background:var(--lg-hair)}
+.line-app.line-refined .lg-wrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto 18px;align-items:center;gap:10px;min-height:56px;padding:6px 6px 6px 8px;border-radius:5px;color:var(--lg-ink);--lg-bg-h:rgba(168,209,237,.08);transition:background-color var(--lg-press) linear}
+.line-app.line-refined .lg-wrow>.lg-icon:last-child{transition:transform var(--lg-move) var(--lg-ease)}
+@media (hover:hover){.line-app.line-refined .lg-wrow:hover>.lg-icon:last-child{transform:translateX(3px);color:var(--lg-ink)}}
+.line-app.line-refined .lg-wrow{position:relative}
+/* Rows are divided by a hairline that starts after the mark, so the line never follows a row's rounded corner. */
+.line-app.line-refined .lg-wrow+.lg-wrow::before{content:"";position:absolute;left:42px;right:8px;top:0;height:1px;background:var(--lg-hair);pointer-events:none}
+.line-app.line-refined .lg-wrow:hover::before,.line-app.line-refined .lg-wrow:hover+.lg-wrow::before{opacity:0}
+.line-app.line-refined .lg-wrow-n{display:block;font-size:var(--lg-t-body);font-weight:600;line-height:1.25}
+.line-app.line-refined .lg-wrow-s{display:block;font-size:var(--lg-t-sub);color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-wrow-age{font-size:var(--lg-t-sub);color:var(--lg-ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-wrow .lg-icon{color:var(--lg-ink-3)}
+.line-app.line-refined .lg-empty{padding:16px 8px 12px;font-size:var(--lg-t-sub);line-height:1.45;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-empty b{display:block;margin-bottom:2px;font-size:var(--lg-t-body);font-weight:650;color:var(--lg-ink)}
+/* A one-line row that leads somewhere (a hand-off is ready). */
+.line-app.line-refined .lg-rowlink{display:flex;align-items:center;gap:12px;min-height:60px;margin-top:16px;padding:10px 16px;border-radius:var(--lg-r-card);color:var(--lg-ink);--lg-bg:var(--lg-surface);--lg-bg-h:var(--lg-surface-h);--lg-sh:var(--lg-edge),var(--lg-lift);transition:box-shadow var(--lg-move) var(--lg-ease)}
+@media (hover:hover){.line-app.line-refined .lg-rowlink:hover{--lg-sh:var(--lg-edge-h),var(--lg-lift-h)}}
+.line-app.line-refined .lg-rowlink>span{flex:1 1 auto;min-width:0;font-size:var(--lg-t-body)}
+.line-app.line-refined .lg-rowlink b{font-weight:650}
+.line-app.line-refined .lg-rowlink small{display:block;font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+@media (max-width:1100px){.line-app.line-refined .lg-wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:850px){
+  .line-app.line-refined .lg-wgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .line-app.line-refined .lg-headrow{display:contents}
+  .line-app.line-refined .lg-headrow>.lg-rowlink{order:5;flex:none;margin:12px 0 0}
+  .line-app.line-refined .lg-wcard{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:4px;align-items:center}
+  .line-app.line-refined .lg-wcard>.lg-thumb{grid-column:1;grid-row:1/span 2;aspect-ratio:16/9}
+  .line-app.line-refined .lg-wcard .lg-waitpill{height:26px;min-width:26px;padding:0 8px;justify-content:center}
+  .line-app.line-refined .lg-wcard-head{grid-column:2;padding:2px 6px 0}
+  .line-app.line-refined .lg-wcard-s{grid-column:2;padding:0 6px}
+  .line-app.line-refined .lg-wcard>:not(.lg-thumb):not(.lg-wcard-head):not(.lg-wcard-s){grid-column:1/-1}
+  .line-app.line-refined .lg-minirail{padding:10px 6px 6px}
+}
+
+
+/* 13. ACCOUNT METER -------------------------------------------------------
+   Five Higgsfield accounts. Compact: a row of chips with full names. Full: a
+   drawer with one row each. A missing reading is words inside a dashed
+   outline. It is never a number and never zero. */
+.line-app.line-refined .lg-meters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.line-app.line-refined .lg-meter{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:13px 16px 14px;border-radius:var(--lg-r-field);text-align:left;color:var(--lg-ink);--lg-bg:var(--lg-surface);--lg-bg-h:var(--lg-surface-h);--lg-sh:var(--lg-edge),var(--lg-lift)}
+.line-app.line-refined .lg-meter-n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--lg-t-sub);font-weight:500;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-meter-v{font-size:var(--lg-t-head);font-weight:650;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-meter-v small{font-size:var(--lg-t-cap);font-weight:500;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-meter-s{display:inline-flex;align-items:center;gap:5px;font-size:var(--lg-t-cap);color:var(--lg-ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-meter-s.is-care{color:var(--lg-care);font-weight:600}
+.line-app.line-refined .lg-meter-s .lg-icon{width:13px;height:13px}
+.line-app.line-refined .lg-meter.is-missing{--lg-bg:rgba(12,20,32,.45);--lg-bg-h:var(--lg-surface);--lg-sh:inset 0 0 0 0 transparent;border:1.5px dashed rgba(214,232,246,.32);padding:11.5px 14.5px 12.5px}
+.line-app.line-refined .lg-meter.is-missing .lg-meter-v{font-size:var(--lg-t-body);font-weight:500;color:var(--lg-ink-2)}
+/* Full view rows (inside a sheet). */
+.line-app.line-refined .lg-acct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:14px 8px}
+.line-app.line-refined .lg-acct+.lg-acct{border-top:1px solid var(--lg-hair)}
+.line-app.line-refined .lg-acct-n{font-size:var(--lg-t-body);font-weight:600}
+.line-app.line-refined .lg-acct-v{font-size:var(--lg-t-head);font-weight:650;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-acct-v.is-missing{font-size:var(--lg-t-body);font-weight:500;color:var(--lg-ink-2);padding:3px 10px;border:1.5px dashed rgba(255,255,255,.5);border-radius:var(--lg-r-cap)}
+.line-app.line-refined .lg-acct-s{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined .lg-acct-r{font-size:var(--lg-t-sub);color:var(--lg-ink-2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-acct-f{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:var(--lg-t-sub);font-weight:600;color:var(--lg-care)}
+.line-app.line-refined .lg-acct-f .lg-icon{width:14px;height:14px}
+@media (max-width:850px){
+  .line-app.line-refined .lg-meters{display:flex;gap:8px;margin:0 calc(-1*var(--lg-gutter)) 16px;padding:0 var(--lg-gutter);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .line-app.line-refined .lg-meters::-webkit-scrollbar{display:none}
+  .line-app.line-refined .lg-meter{flex:none;width:148px;scroll-snap-align:start}
+}
+
+
+/* 14. BRINGING FILES IN ---------------------------------------------------
+   The remembered folder, the dry run already on screen, the typed ID and one
+   Import. Take 1s the driver script reads stay on the same elements
+   (.import-tally > div, #import-confirm, table tr, main). */
+.line-app.line-refined .lg-hand{width:100%;max-width:760px;margin:0 auto}
+.line-app.line-refined .lg-folder{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 14px;margin-bottom:12px}
+.line-app.line-refined .lg-folder .lg-icon{width:22px;height:22px;color:var(--lg-ink-2);grid-row:1/span 2}
+.line-app.line-refined .lg-folder-p{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--lg-mono);font-size:14px;color:var(--lg-ink)}
+.line-app.line-refined .lg-folder-s{grid-column:2;font-size:var(--lg-t-sub);color:var(--lg-ink-3)}
+.line-app.line-refined .lg-folder .lg-btn{grid-column:3;grid-row:1/span 2;--lg-bg:var(--lg-card-2);--lg-bg-h:#192734;--lg-sh:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+/* Dry run summary: five figures. A zero is dimmed, it is still a figure. */
+.line-app.line-refined .lg-tally{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0}
+.line-app.line-refined .lg-tally>div{display:flex;flex-direction:column;gap:2px;padding:4px 4px 10px;border:0;border-radius:0;background:none}
+.line-app.line-refined .lg-tally b{font-size:var(--lg-t-page);font-weight:650;line-height:1.1;letter-spacing:-.02em;color:var(--lg-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-tally b small{font-size:var(--lg-t-body);font-weight:600;letter-spacing:0}
+.line-app.line-refined .lg-tally span{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined .lg-tally>.is-zero b{color:var(--lg-ink-3)}
+.line-app.line-refined .lg-tally>.is-bad b{color:var(--lg-back)}
+.line-app.line-refined .lg-dry-note{padding:10px 4px 12px;border-top:1px solid var(--lg-hair);font-size:var(--lg-t-sub);color:var(--lg-ink-2);font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-table{width:100%;border-collapse:collapse;font-size:14px}
+.line-app.line-refined .lg-table :where(th,td){padding:10px 4px;border-top:1px solid var(--lg-hair);text-align:left;vertical-align:baseline;font-weight:400;color:var(--lg-ink-2)}
+.line-app.line-refined .lg-table th{font-weight:600;color:var(--lg-ink);white-space:nowrap}
+.line-app.line-refined .lg-table td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line-app.line-refined .lg-card-foot{display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px 4px 0;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined .lg-card-foot .lg-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+/* Progress. White, because nothing the system does is green. */
+.line-app.line-refined .lg-progress{display:block;flex:1 1 auto;min-width:120px;height:8px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.line-app.line-refined .lg-progress>i{display:block;height:100%;width:calc(var(--lg-done,0)*100%);border-radius:2px;background:var(--lg-you)}
+.line-app.line-refined .lg-bar--import .lg-field{flex:1 1 300px}
+.line-app.line-refined .lg-bar--progress{flex-wrap:wrap}
+.line-app.line-refined .lg-match{font-size:var(--lg-t-sub);color:var(--lg-ink-2);white-space:nowrap}
+@media (max-width:850px){
+  .line-app.line-refined .lg-tally{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .line-app.line-refined .lg-tally b{font-size:var(--lg-t-title)}
+  .line-app.line-refined .lg-bar--import .lg-field{flex:none;width:100%}
+  .line-app.line-refined .lg-folder-p{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+  .line-app.line-refined .lg-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 0;border-top:1px solid var(--lg-hair)}
+  .line-app.line-refined .lg-table :where(th,td){padding:0 4px;border:0}
+  .line-app.line-refined .lg-table td:nth-child(2){grid-column:1/-1;grid-row:2;font-size:var(--lg-t-sub)}
+  /* A reason that is a whole sentence takes the lines it needs on a phone. */
+  .line-app.line-refined .lg-match{white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:center}
+}
+@media (max-width:359px){.line-app.line-refined .lg-folder{grid-template-columns:auto minmax(0,1fr)}.line-app.line-refined .lg-folder .lg-btn{grid-column:1/-1;grid-row:auto;width:100%;margin-top:8px}}
+
+
+/* 15. BANNER --------------------------------------------------------------
+   A notice that must be seen on every layout: a save still unconfirmed, a
+   newer version arrived, offline, the test workspace. Matte, amber edge. */
+.line-app.line-refined .lg-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 12px 12px 16px;border-radius:var(--lg-r-field);background:linear-gradient(180deg,rgba(248,220,163,.12),rgba(248,220,163,.05)),#0e1219;box-shadow:inset 0 0 0 1px rgba(248,220,163,.55),0 14px 30px -22px rgba(0,0,0,.9);font-size:14px;line-height:1.35;color:var(--lg-ink)}
+.line-app.line-refined .lg-banner>.lg-icon{color:var(--lg-care)}
+.line-app.line-refined .lg-banner>span{flex:1 1 200px;min-width:0}
+.line-app.line-refined .lg-banner b{font-weight:650;color:var(--lg-care)}
+.line-app.line-refined .lg-banner.is-info{background:var(--lg-surface);box-shadow:inset 0 0 0 1px rgba(214,232,246,.36),0 14px 30px -22px rgba(0,0,0,.9)}
+.line-app.line-refined .lg-banner.is-info b,.line-app.line-refined .lg-banner.is-info>.lg-icon{color:var(--lg-ink)}
+.line-app.line-refined .lg-banner .lg-btn:not(.lg-btn--primary){--lg-bg:rgba(255,255,255,.06)}
+
+
+/* 16. FALLBACKS -----------------------------------------------------------
+   Each one only swaps tokens, plus the few lines that cannot be tokens. */
+/* No backdrop-filter, or the owner asked for less transparency: solid glass, a plain line, no wash. */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .line-app.line-refined{--lg-g-bg:var(--lg-solid);--lg-g-bg-sheet:var(--lg-solid-sheet);--lg-g-filter:none;--lg-g-filter-sheet:none;--lg-g-edge:inset 0 0 0 1px var(--lg-solid-line);--lg-g-rim:none;--lg-fill-1:#1b2636;--lg-fill-2:#273242;--lg-frost:#0a0e14}
+}
+@media (prefers-reduced-transparency:reduce){
+  .line-app.line-refined{--lg-g-bg:var(--lg-solid);--lg-g-bg-sheet:var(--lg-solid-sheet);--lg-g-filter:none;--lg-g-filter-sheet:none;--lg-g-edge:inset 0 0 0 1px var(--lg-solid-line);--lg-g-rim:none;--lg-fill-1:#1b2636;--lg-fill-2:#273242;--lg-frost:#0a0e14;--lg-scrim:rgba(3,6,12,.72)}
+  .line-app.line-refined .lg-ambient{display:none}
+}
+.line-app.line-refined[data-lg-transparency="reduced"]{--lg-g-bg:var(--lg-solid);--lg-g-bg-sheet:var(--lg-solid-sheet);--lg-g-filter:none;--lg-g-filter-sheet:none;--lg-g-edge:inset 0 0 0 1px var(--lg-solid-line);--lg-g-rim:none;--lg-fill-1:#1b2636;--lg-fill-2:#273242;--lg-frost:#0a0e14;--lg-scrim:rgba(3,6,12,.72)}
+.line-app.line-refined[data-lg-transparency="reduced"] .lg-ambient{display:none}
+/* More contrast: opaque, brighter secondary text, white control lines. */
+@media (prefers-contrast:more){
+  .line-app.line-refined{--lg-g-bg:#090c12;--lg-g-bg-sheet:#090c12;--lg-g-filter:none;--lg-g-filter-sheet:none;--lg-g-edge:inset 0 0 0 1.5px #fff;--lg-g-rim:none;--lg-fill-1:#14202b;--lg-fill-2:#203142;--lg-line:#fff;--lg-hair:rgba(255,255,255,.4);--lg-ink-2:#fff;--lg-focus:#fff;--lg-brand-text:#cfe6f6;--lg-ink-3:#e6eaed;--lg-wait:#c0c9d6}
+  .line-app.line-refined .lg-ambient{display:none}
+}
+/* Less motion: nothing slides, scales or counts by animation. Seconds still count in words. */
+@media (prefers-reduced-motion:reduce){
+  .line-app.line-refined [class*="lg-"],.line-app.line-refined [class*="lg-"]::before,.line-app.line-refined [class*="lg-"]::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .line-app.line-refined .lg-btn:active{transform:none}
+}
+/* Forced colours (Windows high contrast): box-shadow outlines vanish, so every
+   control gets a real border and every mark draws in the system text colour.
+   Shapes still tell the seven states apart. */
+@media (forced-colors:active){
+  .line-app.line-refined{--lg-you:CanvasText;--lg-you-ink:Canvas;--lg-ok:CanvasText;--lg-ok-ink:Canvas;--lg-back:CanvasText;--lg-care:CanvasText;--lg-quiet:CanvasText;--lg-ink:CanvasText;--lg-ink-2:CanvasText;--lg-ink-3:CanvasText;--lg-g-filter:none;--lg-g-filter-sheet:none;--lg-g-rim:none}
+  .line-app.line-refined .lg-glass{background:Canvas;border:1px solid CanvasText}
+  .line-app.line-refined .lg-ambient{display:none}
+  .line-app.line-refined :is(.lg-btn,.lg-ibtn--ring,.lg-tick,.lg-field,.lg-textarea,.lg-chip,.lg-tag,.lg-shotcell,.lg-follow,.lg-more,.lg-banner,.lg-card,.lg-wcard,.lg-meter,.lg-rowlink){border:1px solid ButtonText}
+  .line-app.line-refined :is(.lg-waitpill,.lg-badge,.lg-pinno){background:CanvasText;color:Canvas;forced-color-adjust:none}
+  .line-app.line-refined .lg-waitpill.is-zero{background:Canvas;color:CanvasText;border:1px solid CanvasText}
+  .line-app.line-refined .lg-btn--primary{background:ButtonText;color:ButtonFace;forced-color-adjust:none}
+  .line-app.line-refined .lg-btn--primary .lg-btn-2{color:ButtonFace}
+  .line-app.line-refined .lg-btn--primary[aria-disabled="true"],.line-app.line-refined .lg-btn--primary:disabled{background:ButtonFace;color:GrayText;border:1px dashed GrayText}
+  .line-app.line-refined .lg-btn--primary[aria-disabled="true"] .lg-btn-2,.line-app.line-refined .lg-btn--primary:disabled .lg-btn-2{color:GrayText}
+  .line-app.line-refined :is(.lg-cell,.lg-shot,.lg-map-row).is-viewed{outline:2px solid Highlight;outline-offset:-2px}
+  .line-app.line-refined .lg-box{border:2px solid ButtonText}
+  .line-app.line-refined .lg-tick input:checked~.lg-box{background:Highlight;color:HighlightText;forced-color-adjust:none}
+  .line-app.line-refined .lg-pin::before{background:CanvasText;forced-color-adjust:none}
+  .line-app.line-refined .lg-pin{color:Canvas;forced-color-adjust:none}
+  .line-app.line-refined .lg-progress{border:1px solid CanvasText}
+  .line-app.line-refined .lg-progress>i{background:Highlight;forced-color-adjust:none}
+  .line-app.line-refined .lg-relay::before{background:CanvasText;forced-color-adjust:none}
+  .line-app.line-refined .lg-ring{background:conic-gradient(CanvasText calc(var(--lg-left,1)*360deg),GrayText 0);forced-color-adjust:none}
+}
+
+
+/* 17. TSD MARK ------------------------------------------------------------
+   The official four-slab TSD mark (TSD Marketing's master, letters outlined)
+   opens the top bar. CSS draws it, so a screen reader passes over it and the
+   bar's markup and words are unchanged. Home, relay, import and every plain
+   bar carry it at every width. The review bar carries it while its first row
+   has room and leaves it off on a phone, where that row is the commercial's name. */
+.line-app.line-refined .lg-rail .lg-rail-id::before{content:"";flex:none;width:59px;height:28px;margin:0 2px 0 8px;background:var(--lg-tsd-mark) left center/contain no-repeat}
+@container lg-rail (max-width:520px){
+  .line-app.line-refined .lg-rail.lg-rail--bar .lg-rail-id::before{content:none}
+}
+
+
+/* 18. TOUCH ---------------------------------------------------------------
+   On a touch screen every control reaches 44px to the thumb. The small ones
+   keep their drawn size; an invisible extension carries the rest. */
+@media (pointer:coarse){
+  .line-app.line-refined button.lg-waitpill,.line-app.line-refined .lg-ibtn--ring{position:relative}
+  .line-app.line-refined button.lg-waitpill::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:44px;transform:translateY(-50%)}
+  .line-app.line-refined .lg-ibtn--ring::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%}
+}
+
+
+/* 19. FINISH --------------------------------------------------------------
+   The older blocks the glass pages still carry (the balance summary, the
+   phone and notifications panel, a disclosure) drawn as the system's own
+   cards, and the top bar's name set beside the mark with a hairline. */
+.line-app.line-refined .lg-rail--home .lg-switch--plain{position:relative;padding-left:16px;font-size:var(--lg-t-ctl);font-weight:650;letter-spacing:-.01em}
+.line-app.line-refined .lg-rail--home .lg-switch--plain::before{content:"";position:absolute;left:2px;top:50%;width:1px;height:22px;transform:translateY(-50%);background:rgba(168,209,237,.22)}
+/* A disclosure opens with a chevron that turns, never the browser's triangle. */
+.line-app.line-refined :is(.account-summary,.mobile-review) summary{display:flex;align-items:center;gap:10px;min-height:44px;list-style:none;cursor:pointer;font-weight:600;color:var(--lg-ink);border-radius:5px}
+.line-app.line-refined :is(.account-summary,.mobile-review) summary::-webkit-details-marker{display:none}
+.line-app.line-refined :is(.account-summary,.mobile-review) summary::after{content:"";flex:none;width:18px;height:18px;margin-left:auto;background:currentColor;opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--lg-move) var(--lg-ease)}
+.line-app.line-refined :is(.account-summary,.mobile-review) details[open]>summary::after,.line-app.line-refined details.mobile-review[open]>summary::after{transform:rotate(180deg)}
+.line-app.line-refined :is(.account-summary,.mobile-review) summary:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
+@media (hover:hover){.line-app.line-refined :is(.account-summary,.mobile-review) summary:hover::after{opacity:1}}
+/* The balance summary: one card, the figure large, its facts quiet under it. */
+.line-app.line-refined .account-summary{margin:0 0 14px;padding:20px 20px 10px;border:0;border-radius:var(--lg-r-card);background:var(--lg-surface);box-shadow:var(--lg-edge),var(--lg-lift);color:var(--lg-ink);font:400 var(--lg-t-sub)/1.45 var(--lg-font)}
+.line-app.line-refined .account-summary-total{align-items:center}
+.line-app.line-refined .account-summary-total>span{font-size:var(--lg-t-cap);font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--lg-ink-3)}
+.line-app.line-refined .account-summary-total strong{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--lg-ink)}
+.line-app.line-refined .account-summary p{margin:6px 0;font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+.line-app.line-refined .account-summary .account-summary-care{color:var(--lg-care);font-weight:600}
+.line-app.line-refined .account-summary details{margin:6px 0 0;border-top:1px solid var(--lg-hair)}
+.line-app.line-refined .account-summary details+details{margin-top:0}
+.line-app.line-refined .account-summary details>:not(summary){margin-bottom:12px}
+.line-app.line-refined .account-summary-fields :is(select,input){min-height:48px;padding:0 14px;border:0;border-radius:5px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1.5px var(--lg-line);color:var(--lg-ink);font:400 16px var(--lg-font)}
+.line-app.line-refined .account-summary-fields :is(select,input):focus-visible{outline:2px solid var(--lg-focus);outline-offset:2px}
+.line-app.line-refined .account-summary-fields label{font-size:var(--lg-t-sub);color:var(--lg-ink-2)}
+/* A card title that names who relayed it: a short headline beside the icon, and the relay on a quiet line under it, so the card reads in one glance. */
+.line-app.line-refined .lg-card-k:has(.lg-card-by){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:2px;align-items:center}
+.line-app.line-refined .lg-card-k:has(.lg-card-by)>.lg-icon{align-self:start;margin-top:3px}
+.line-app.line-refined .lg-card-k .lg-card-h{font-size:var(--lg-t-body);font-weight:650;color:var(--lg-ink);overflow-wrap:anywhere}
+.line-app.line-refined .lg-card-k .lg-card-by{grid-column:2;font-size:var(--lg-t-cap);font-weight:500;color:var(--lg-ink-3);overflow-wrap:anywhere}
+.line-app.line-refined .lg-card-k .lg-card-by::first-letter{text-transform:uppercase}

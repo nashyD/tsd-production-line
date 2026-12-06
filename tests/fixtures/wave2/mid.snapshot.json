@@ -1,0 +1,890 @@
+{
+ "mode": "pilot",
+ "rollout": {
+  "project_id": "fixture-mid",
+  "stage": "review",
+  "ceiling": "review",
+  "default_stage": "disabled",
+  "validation": false,
+  "revision": 4,
+  "updated_at": "2026-10-06T20:00:00.000Z",
+  "storage": "ready"
+ },
+ "line": {
+  "schema_version": 1,
+  "project_id": "fixture-mid",
+  "revision": 16,
+  "plan_version": 2,
+  "owner": "Fixture Owner",
+  "speech_required": false,
+  "shots": [
+   {
+    "id": "m1",
+    "title": "Shot 1"
+   },
+   {
+    "id": "m2",
+    "title": "Shot 2"
+   },
+   {
+    "id": "m3",
+    "title": "Shot 3"
+   },
+   {
+    "id": "m4",
+    "title": "Shot 4"
+   },
+   {
+    "id": "m5",
+    "title": "Shot 5"
+   },
+   {
+    "id": "m6",
+    "title": "Shot 6"
+   }
+  ],
+  "versions": [
+   {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "node_id": "script",
+    "number": 1,
+    "asset_id": "asset-0002",
+    "name": "script-v1.md",
+    "hash": "e8ad21a0dda7517342cf97f25f9c404243596446309da810bd61980f0d78f171",
+    "size": 1003,
+    "mime": "text/markdown",
+    "duration_ms": null,
+    "input_versions": {},
+    "created_at": "2026-10-07T00:01:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "node_id": "m1:reference",
+    "number": 1,
+    "asset_id": "asset-0010",
+    "name": "m1-reference-v1.png",
+    "hash": "d22d5d9f4adc05a0a9e7c7427c8c63d4108de10c10f24ed71524819cda1b6e9c",
+    "size": 1011,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    },
+    "created_at": "2026-10-07T00:08:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "node_id": "m2:reference",
+    "number": 1,
+    "asset_id": "asset-0014",
+    "name": "m2-reference-v1.png",
+    "hash": "4396618829b4a52d0b24090f39470194434ed278321d87fe846091e88f37c170",
+    "size": 1015,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    },
+    "created_at": "2026-10-07T00:10:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000017",
+    "node_id": "m3:reference",
+    "number": 1,
+    "asset_id": "asset-0018",
+    "name": "m3-reference-v1.png",
+    "hash": "6a700e4cfea5f7ca1567186abbccf917fb317d3bbc5f181797a6e44de75dbc36",
+    "size": 1019,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    },
+    "created_at": "2026-10-07T00:12:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "node_id": "m4:reference",
+    "number": 1,
+    "asset_id": "asset-0021",
+    "name": "m4-reference-v1.png",
+    "hash": "6f5275de5d86de5e1068376b40ef9a2833e2b18558226392f33ea326bbd85736",
+    "size": 1022,
+    "mime": "image/png",
+    "duration_ms": null,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    },
+    "created_at": "2026-10-07T00:13:00.000Z",
+    "created_by": "account-owner"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000025",
+    "node_id": "m1:clip",
+    "number": 1,
+    "asset_id": "asset-0026",
+    "name": "m1-clip-v1.mp4",
+    "hash": "ad39dda4bffed159715fbb0f6ede8947abe0493bc7f2e49211f4a18343f67fb4",
+    "size": 1027,
+    "mime": "video/mp4",
+    "duration_ms": 6000,
+    "input_versions": {
+     "m1:reference": "00000000-0000-4000-8000-000000000009"
+    },
+    "created_at": "2026-10-07T00:16:00.000Z",
+    "created_by": "account-owner"
+   }
+  ],
+  "current": {
+   "script": "00000000-0000-4000-8000-000000000001",
+   "m1:reference": "00000000-0000-4000-8000-000000000009",
+   "m2:reference": "00000000-0000-4000-8000-000000000013",
+   "m3:reference": "00000000-0000-4000-8000-000000000017",
+   "m4:reference": "00000000-0000-4000-8000-000000000020",
+   "m1:clip": "00000000-0000-4000-8000-000000000025"
+  },
+  "decisions": [
+   {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "version_id": "00000000-0000-4000-8000-000000000001",
+    "hash": "e8ad21a0dda7517342cf97f25f9c404243596446309da810bd61980f0d78f171",
+    "decision": "approved",
+    "scopes": [
+     "story",
+     "exact_words"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:02:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {}
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "version_id": "00000000-0000-4000-8000-000000000009",
+    "hash": "d22d5d9f4adc05a0a9e7c7427c8c63d4108de10c10f24ed71524819cda1b6e9c",
+    "decision": "approved",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:09:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000016",
+    "version_id": "00000000-0000-4000-8000-000000000013",
+    "hash": "4396618829b4a52d0b24090f39470194434ed278321d87fe846091e88f37c170",
+    "decision": "approved",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:11:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000024",
+    "version_id": "00000000-0000-4000-8000-000000000020",
+    "hash": "6f5275de5d86de5e1068376b40ef9a2833e2b18558226392f33ea326bbd85736",
+    "decision": "changes_requested",
+    "scopes": [
+     "realism",
+     "likeness",
+     "composition"
+    ],
+    "note": "Wrong room",
+    "actor": "account-owner",
+    "created_at": "2026-10-07T00:15:00.000Z",
+    "watched_entire": true,
+    "heard_audio": true,
+    "input_versions": {
+     "animatic": "skip:00000000-0000-4000-8000-000000000006"
+    }
+   }
+  ],
+  "notes": [
+   {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "node_id": "m4:reference",
+    "version_id": "00000000-0000-4000-8000-000000000020",
+    "text": "This is not the room in the script",
+    "blocking": true,
+    "start_ms": null,
+    "end_ms": null,
+    "x": 0.6,
+    "y": 0.4,
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:14:00.000Z",
+    "resolved_at": null,
+    "resolved_by": null,
+    "resolution": null
+   }
+  ],
+  "updated_at": "2026-10-07T00:17:00.000Z",
+  "source_timestamp": null,
+  "candidates": {
+   "00000000-0000-4000-8000-000000000001": {
+    "via": "owner",
+    "tier": null,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000009": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "mid-still-m1",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:05:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "480p draft of this shot",
+      "quote": {
+       "amount_minor": 1200,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 6,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:07:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000013": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "mid-still-m2",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:07:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 8,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:09:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000017": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "mid-still-m3",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:09:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "480p draft of this shot",
+      "quote": {
+       "amount_minor": 1200,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [
+     "The second chair is hidden behind the plant. Keep it that way?"
+    ],
+    "gate_seen": {
+     "line_revision": 10,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:11:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000020": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": null,
+    "inputs": [],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "mid-still-m4",
+     "model": "gpt-image-2.5",
+     "submitted_at": "2026-10-07T00:10:30.000Z",
+     "charge": {
+      "amount_minor": 275,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 11,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:12:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   },
+   "00000000-0000-4000-8000-000000000025": {
+    "via": "relay",
+    "produced_by": "claude-code session",
+    "tier": "draft",
+    "inputs": [
+     {
+      "node_id": "m1:reference",
+      "sha256": "d22d5d9f4adc05a0a9e7c7427c8c63d4108de10c10f24ed71524819cda1b6e9c"
+     }
+    ],
+    "job": {
+     "provider": "higgsfield",
+     "account_ref": "main credits workspace",
+     "job_id": "mid-draft-m1",
+     "model": "seedance 2.5",
+     "submitted_at": "2026-10-07T00:13:30.000Z",
+     "charge": {
+      "amount_minor": 1200,
+      "scale": 2,
+      "unit": "HF"
+     },
+     "historic": false
+    },
+    "unlocks": [
+     {
+      "label": "1080p final of this shot",
+      "quote": {
+       "amount_minor": 4800,
+       "scale": 2,
+       "unit": "HF"
+      }
+     }
+    ],
+    "checks": [],
+    "addresses_note_ids": [],
+    "open_questions": [],
+    "gate_seen": {
+     "line_revision": 14,
+     "plan_version": 2,
+     "checked_at": "2026-10-07T00:15:30.000Z"
+    },
+    "bought_before_approval": false,
+    "withdrawn_at": null
+   }
+  },
+  "skips": [
+   {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "node_id": "scene",
+    "reason": "Blocked out in 3D before the loop",
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:03:00.000Z",
+    "withdrawn_at": null
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "node_id": "animatic",
+    "reason": "Blocked out in 3D before the loop",
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:04:00.000Z",
+    "withdrawn_at": null
+   }
+  ],
+  "allocations": [
+   {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "steps": [
+     "m1:reference"
+    ],
+    "cap": {
+     "amount_minor": 550,
+     "scale": 2,
+     "unit": "HF"
+    },
+    "attempts": null,
+    "words": "Two tries at the first still",
+    "set_at": "2026-10-07T00:05:00.000Z",
+    "set_by": "account-owner",
+    "ended_at": "2026-10-07T00:06:00.000Z",
+    "ended_by": "account-owner",
+    "ended_reason": "Replaced by one cap for the whole commercial"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "steps": "all",
+    "cap": {
+     "amount_minor": 12000,
+     "scale": 2,
+     "unit": "HF"
+    },
+    "attempts": 30,
+    "words": "One hundred and twenty credits for everything left",
+    "set_at": "2026-10-07T00:07:00.000Z",
+    "set_by": "account-owner",
+    "ended_at": null
+   }
+  ],
+  "holds": [
+   {
+    "id": "00000000-0000-4000-8000-000000000028",
+    "steps": [
+     "m5:reference",
+     "m5:clip"
+    ],
+    "reason": "Wait for the client call about shot 5",
+    "set_at": "2026-10-07T00:17:00.000Z",
+    "set_by": "account-owner",
+    "lifted_at": null
+   }
+  ]
+ },
+ "steps": [
+  {
+   "id": "script",
+   "title": "Script",
+   "role": "script",
+   "depends_on": [],
+   "scopes": [
+    "story",
+    "exact_words"
+   ],
+   "instruction": "Save the exact script and acceptance criteria agreed in chat. Check every spoken word, scene and intended action before approving.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "story",
+    "exact_words"
+   ]
+  },
+  {
+   "id": "scene",
+   "title": "3D scene & camera paths",
+   "role": "scene",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "blocking",
+    "camera_paths"
+   ],
+   "instruction": "Review every scene, person position and camera move. Upload the complete scene/camera review export; a still cannot demonstrate a camera path.",
+   "state": "skipped",
+   "reasons": [],
+   "approved_scopes": [],
+   "skip": {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "reason": "Blocked out in 3D before the loop",
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:03:00.000Z"
+   }
+  },
+  {
+   "id": "animatic",
+   "title": "Full animatic",
+   "role": "animatic",
+   "depends_on": [
+    "script",
+    "scene"
+   ],
+   "scopes": [
+    "story",
+    "timing",
+    "blocking",
+    "camera_paths"
+   ],
+   "instruction": "Watch the whole film in rough form. Leave timecoded notes and revise until the complete sequence is approved. No photographic shot reference is unlocked before this approval.",
+   "state": "skipped",
+   "reasons": [],
+   "approved_scopes": [],
+   "skip": {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "reason": "Blocked out in 3D before the loop",
+    "created_by": "account-owner",
+    "created_at": "2026-10-07T00:04:00.000Z"
+   }
+  },
+  {
+   "id": "m1:reference",
+   "title": "Shot 1 · photographic reference",
+   "role": "reference",
+   "shot_id": "m1",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ]
+  },
+  {
+   "id": "m1:clip",
+   "title": "Shot 1 · native clip",
+   "role": "clip",
+   "shot_id": "m1",
+   "depends_on": [
+    "m1:reference"
+   ],
+   "scopes": [
+    "motion",
+    "continuity"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "review",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "m2:reference",
+   "title": "Shot 2 · photographic reference",
+   "role": "reference",
+   "shot_id": "m2",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "approved",
+   "reasons": [],
+   "approved_scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ]
+  },
+  {
+   "id": "m2:clip",
+   "title": "Shot 2 · native clip",
+   "role": "clip",
+   "shot_id": "m2",
+   "depends_on": [
+    "m2:reference"
+   ],
+   "scopes": [
+    "motion",
+    "continuity"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "ready",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "m3:reference",
+   "title": "Shot 3 · photographic reference",
+   "role": "reference",
+   "shot_id": "m3",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "review",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "m3:clip",
+   "title": "Shot 3 · native clip",
+   "role": "clip",
+   "shot_id": "m3",
+   "depends_on": [
+    "m3:reference"
+   ],
+   "scopes": [
+    "motion",
+    "continuity"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "locked",
+   "reasons": [
+    "Approve Shot 3 · photographic reference"
+   ],
+   "approved_scopes": []
+  },
+  {
+   "id": "m4:reference",
+   "title": "Shot 4 · photographic reference",
+   "role": "reference",
+   "shot_id": "m4",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "blocked",
+   "reasons": [
+    "1 unresolved blocking note"
+   ],
+   "approved_scopes": []
+  },
+  {
+   "id": "m4:clip",
+   "title": "Shot 4 · native clip",
+   "role": "clip",
+   "shot_id": "m4",
+   "depends_on": [
+    "m4:reference"
+   ],
+   "scopes": [
+    "motion",
+    "continuity"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "locked",
+   "reasons": [
+    "Approve Shot 4 · photographic reference"
+   ],
+   "approved_scopes": []
+  },
+  {
+   "id": "m5:reference",
+   "title": "Shot 5 · photographic reference",
+   "role": "reference",
+   "shot_id": "m5",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "ready",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "m5:clip",
+   "title": "Shot 5 · native clip",
+   "role": "clip",
+   "shot_id": "m5",
+   "depends_on": [
+    "m5:reference"
+   ],
+   "scopes": [
+    "motion",
+    "continuity"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "locked",
+   "reasons": [
+    "Approve Shot 5 · photographic reference"
+   ],
+   "approved_scopes": []
+  },
+  {
+   "id": "m6:reference",
+   "title": "Shot 6 · photographic reference",
+   "role": "reference",
+   "shot_id": "m6",
+   "depends_on": [
+    "animatic"
+   ],
+   "scopes": [
+    "realism",
+    "likeness",
+    "composition"
+   ],
+   "instruction": "Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.",
+   "state": "ready",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "m6:clip",
+   "title": "Shot 6 · native clip",
+   "role": "clip",
+   "shot_id": "m6",
+   "depends_on": [
+    "m6:reference"
+   ],
+   "scopes": [
+    "motion",
+    "continuity"
+   ],
+   "instruction": "Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.",
+   "state": "locked",
+   "reasons": [
+    "Approve Shot 6 · photographic reference"
+   ],
+   "approved_scopes": []
+  },
+  {
+   "id": "music",
+   "title": "Music & mix proof",
+   "role": "music",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "music",
+    "mix"
+   ],
+   "instruction": "Hear the exact music and representative mix. Check tone, spoken-word clarity and permitted use before final assembly.",
+   "state": "ready",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "endcard",
+   "title": "End card",
+   "role": "endcard",
+   "depends_on": [
+    "script"
+   ],
+   "scopes": [
+    "copy",
+    "brand",
+    "call_to_action"
+   ],
+   "instruction": "Check exact wording, logo, readable contact details and the intended call to action.",
+   "state": "ready",
+   "reasons": [],
+   "approved_scopes": []
+  },
+  {
+   "id": "final",
+   "title": "Full cut · final review",
+   "role": "final",
+   "depends_on": [
+    "animatic",
+    "m1:clip",
+    "m2:clip",
+    "m3:clip",
+    "m4:clip",
+    "m5:clip",
+    "m6:clip",
+    "music",
+    "endcard"
+   ],
+   "scopes": [
+    "full_picture",
+    "full_sound",
+    "delivery_spec"
+   ],
+   "instruction": "Watch the entire exact export with sound, including all transitions and the end card. Internal approval does not approve client delivery or publication.",
+   "state": "locked",
+   "reasons": [
+    "Approve Shot 1 · native clip",
+    "Approve Shot 2 · native clip",
+    "Approve Shot 3 · native clip",
+    "Approve Shot 4 · native clip",
+    "Approve Shot 5 · native clip",
+    "Approve Shot 6 · native clip",
+    "Approve Music & mix proof",
+    "Approve End card"
+   ],
+   "approved_scopes": []
+  }
+ ],
+ "assets": [
+  {
+   "id": "asset-0002",
+   "available": true
+  },
+  {
+   "id": "asset-0010",
+   "available": true
+  },
+  {
+   "id": "asset-0014",
+   "available": true
+  },
+  {
+   "id": "asset-0018",
+   "available": true
+  },
+  {
+   "id": "asset-0021",
+   "available": true
+  },
+  {
+   "id": "asset-0026",
+   "available": true
+  }
+ ],
+ "server_time": "2026-10-08T12:00:00.000Z"
+}

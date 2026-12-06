@@ -1,0 +1,13 @@
+/* Sign-in and no-access: the mark, the page's name and one card, centred on the glass system's own page. Every rule sits under .auth-page. */
+html:has(.auth-page),body:has(.auth-page){background:#070c15}
+.line-app.line-refined.auth-page{min-height:100dvh}
+.line-app.line-refined.auth-page .auth-main{position:relative;z-index:1;flex:1 1 auto;display:grid;place-items:center;align-content:center;gap:28px;padding:max(32px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+.line-app.line-refined.auth-page .auth-brand{display:grid;justify-items:center;gap:14px;text-align:center}
+.line-app.line-refined.auth-page .auth-mark{display:block;width:118px;height:56px;background:var(--lg-tsd-mark) center/contain no-repeat;filter:drop-shadow(0 10px 24px rgba(75,156,211,.35))}
+.line-app.line-refined.auth-page .auth-name{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--lg-ink)}
+.line-app.line-refined.auth-page .auth-sub{margin-top:-8px!important;font-size:var(--lg-t-sub);color:var(--lg-ink-3)}
+.line-app.line-refined.auth-page .auth-card{display:grid;gap:8px;width:min(420px,100%);padding:24px;border-radius:8px;background:var(--lg-surface);box-shadow:var(--lg-edge),var(--lg-lift);text-align:left}
+.line-app.line-refined.auth-page :is(.auth-brand,.auth-card) :is(h1,p){margin:0;max-width:none}
+.line-app.line-refined.auth-page .auth-card h1{font-size:var(--lg-t-head);font-weight:650;letter-spacing:-.01em;line-height:1.3;color:var(--lg-ink)}
+.line-app.line-refined.auth-page .auth-card p{font-size:var(--lg-t-body);line-height:1.5;color:var(--lg-ink-2)}
+.line-app.line-refined.auth-page .auth-card .lg-btn{justify-self:start;margin-top:4px}

@@ -1,0 +1,8 @@
+# gitleaks settings for this repository: the default rules, plus the synthetic values the test suites use to check that secrets are
+# refused (a fake token and a fake URL signature) and the public RFC 8291 Appendix A test vector. None of them is a real credential.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures"
+regexes = ['''abcd1234efgh5678''', '''abcdef0123456789''', '''BTBZMqHH6r4Tts7J_aSIgg''']

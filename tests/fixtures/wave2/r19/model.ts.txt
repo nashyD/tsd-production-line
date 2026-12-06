@@ -1,0 +1,119 @@
+import {finalBinding,sameFinalBinding,sameFinalExport,finalCutReasons,releaseReasons,type FinalCuts,type FinalBinding} from './final-cut';
+import type {EvidenceRegistry} from './evidence';
+import type {Operations} from '../../server/production-line/operations';
+import type {CandidateRegistry} from './candidates';
+export const PILOT_PROJECT = 'pilot';
+export type Role = 'script'|'scene'|'voice'|'animatic'|'reference'|'clip'|'music'|'endcard'|'final';
+export type Node = {id:string; title:string; role:Role; shot_id?:string; depends_on:string[]; scopes:string[]; instruction:string};
+export type Version = {id:string; node_id:string; number:number; asset_id:string; name:string; hash:string; size:number; mime:string; duration_ms:number|null; input_versions:Record<string,string|null>; created_at:string; created_by:string};
+// "withdrawn" is the owner taking an approval back: it names the criteria it covers, so each of them reads undecided again.
+export type Decision = {id:string; version_id:string; hash:string; decision:'approved'|'changes_requested'|'withdrawn'; scopes:string[]; note:string; actor:string; created_at:string; watched_entire:boolean; heard_audio:boolean; input_versions:Record<string,string|null>;final_binding?:FinalBinding};
+// decision_id is set on a note saved as part of a request for changes: the ID of that decision.
+export type Note = {id:string; node_id:string; version_id:string; text:string; blocking:boolean; start_ms:number|null; end_ms:number|null; x:number|null; y:number|null; created_by:string; created_at:string; resolved_at:string|null; resolved_by:string|null; resolution:string|null; decision_id?:string};
+// The owner's mark that one early step was not reviewed here, so review can begin at the step a production is really at.
+// It is never an approval: it writes no decision and adds no approved criteria. A line that has none carries no skips key.
+export type Skip = {id:string; node_id:string; reason:string; created_by:string; created_at:string; withdrawn_at:string|null; withdrawn_by?:string; withdrawn_reason?:string};
+export const SKIPPABLE_ROLES:readonly Role[]=['script','scene','voice','animatic'];
+// The owner's stop on what sessions may make or offer at the steps it names, in his words. A hold stops sessions only: it is never read by the rules
+// below, so it never changes a step's state or what he may do himself. Nothing is deleted when one is lifted. A line that has none carries no holds key.
+export type Hold = {id:string; steps:string[]|'all'; reason:string; set_at:string; set_by:string; lifted_at:string|null; lifted_by?:string; lifted_reason?:string};
+// A spending cap in the owner's words over the steps it names: so many credits, and optionally so many paid attempts. It is a record. Nothing is
+// reserved, no job is opened by it, and it is never read by the rules below. Nothing is deleted when one is ended. A line that has none carries no allocations key.
+export type Allocation = {id:string; steps:string[]|'all'; cap:{amount_minor:number;scale:number;unit:'HF'}; attempts:number|null; words:string; set_at:string; set_by:string; ended_at:string|null; ended_by?:string; ended_reason?:string};
+export type Line = {schema_version:1; project_id:string; revision:number; plan_version:number; owner:string; speech_required:boolean; shots:{id:string;title:string}[]; versions:Version[]; current:Record<string,string>; decisions:Decision[]; notes:Note[]; updated_at:string; source_timestamp:string|null; operations?:Operations;evidence?:EvidenceRegistry;final_cuts?:FinalCuts;skips?:Skip[];candidates?:CandidateRegistry;holds?:Hold[];allocations?:Allocation[]};
+export type Availability = Record<string,boolean>;
+// What one commercial's record holds, in one place for the server and for the gate a session reads. A session's files stop at session_versions, so the
+// owner's own uploads always have room up to versions. What sessions attach to their files has candidate_bytes of the line_bytes the whole record may take.
+// placement_bytes is the most one session file can add: its version and the largest description that passes. The gate reads "full" while less room than that is left.
+export const LINE_LIMITS={versions:300,session_versions:250,candidate_bytes:600000,line_bytes:1500000,placement_bytes:32000} as const;
+export class RuleError extends Error {status:number; constructor(status:number,message:string){super(message);this.status=status;}}
+// The words for a request body that was refused. He reads them beside the control he used, so one problem said in the application's own sentence stands
+// alone. Anything else names its field, since the sentence would not say where to look.
+export function issueWords(issues:readonly {path:readonly PropertyKey[];message:string;code?:string}[]):string{return issues.length===1&&issues[0].code==='custom'?issues[0].message:issues.map(issue=>issue.path.map(String).join('.')+': '+issue.message).join('; ');}
+export function seedLine(project_id:string,owner='Owner assignment pending'):Line{return {schema_version:1,project_id,revision:0,plan_version:1,owner,speech_required:true,shots:[],versions:[],current:{},decisions:[],notes:[],updated_at:'',source_timestamp:null};}
+export function nodes(line:Line):Node[]{
+ const n:Node[]=[
+  {id:'script',title:'Script',role:'script',depends_on:[],scopes:['story','exact_words'],instruction:'Save the exact script and acceptance criteria agreed in chat. Check every spoken word, scene and intended action before approving.'},
+  {id:'scene',title:'3D scene & camera paths',role:'scene',depends_on:['script'],scopes:['blocking','camera_paths'],instruction:'Review every scene, person position and camera move. Upload the complete scene/camera review export; a still cannot demonstrate a camera path.'},
+  ...(line.speech_required?[{id:'voice',title:'Early voice proof',role:'voice' as Role,depends_on:['script'],scopes:['voice','pronunciation','performance'],instruction:'Listen to the exact voice, pronunciations and delivery before generating native speaking clips.'}]:[]),
+  {id:'animatic',title:'Full animatic',role:'animatic',depends_on:['script','scene',...(line.speech_required?['voice']:[])],scopes:['story','timing','blocking','camera_paths'],instruction:'Watch the whole film in rough form. Leave timecoded notes and revise until the complete sequence is approved. No photographic shot reference is unlocked before this approval.'},
+ ];
+ for(const shot of line.shots){n.push({id:shot.id+':reference',title:shot.title+' · photographic reference',role:'reference',shot_id:shot.id,depends_on:['animatic'],scopes:['realism','likeness','composition'],instruction:'Inspect the photographic appearance, face/body likeness and composition. A 3D mannequin or structural render is not a photographic approval.'});n.push({id:shot.id+':clip',title:shot.title+' · native clip',role:'clip',shot_id:shot.id,depends_on:[shot.id+':reference',...(line.speech_required?['voice']:[])],scopes:['motion','continuity',...(line.speech_required?['audio','performance']:[])],instruction:'Watch the entire native clip at normal speed with sound. Check face and body stability, plausible movement, continuity and every audible word.'});}
+ n.push({id:'music',title:'Music & mix proof',role:'music',depends_on:['script'],scopes:['music','mix'],instruction:'Hear the exact music and representative mix. Check tone, spoken-word clarity and permitted use before final assembly.'},{id:'endcard',title:'End card',role:'endcard',depends_on:['script'],scopes:['copy','brand','call_to_action'],instruction:'Check exact wording, logo, readable contact details and the intended call to action.'},{id:'final',title:'Full cut · final review',role:'final',depends_on:['animatic',...line.shots.map(s=>s.id+':clip'),'music','endcard'],scopes:['full_picture','full_sound','delivery_spec'],instruction:'Watch the entire exact export with sound, including all transitions and the end card. Internal approval does not approve client delivery or publication.'});return n;
+}
+export function nodeFor(line:Line,id:string){const n=nodes(line).find(n=>n.id===id);if(!n)throw new RuleError(400,'Unknown production step');return n;}
+export function versionFor(line:Line,id:string){const v=line.versions.find(v=>v.id===id);if(!v)throw new RuleError(404,'Version not found in this project');return v;}
+// Each of the four early steps has its role as its ID, so a mark stored against any other step is never honoured.
+export function activeSkip(line:Line,nodeId:string):Skip|undefined{return (SKIPPABLE_ROLES as readonly string[]).includes(nodeId)?line.skips?.find(s=>s.node_id===nodeId&&!s.withdrawn_at):undefined;}
+// While a step is marked as not reviewed here its input token is the mark itself, whatever versions exist or arrive at that step.
+// Withdrawing the mark changes the token, so work registered under it needs a new version.
+export function dependencies(line:Line,node:Node):Record<string,string|null>{return {...Object.fromEntries(node.depends_on.map(id=>{const skip=activeSkip(line,id);return [id,skip?'skip:'+skip.id:line.current[id]||null];})),...(['scene','animatic','final'].includes(node.role)?{shot_plan:'plan-'+line.plan_version}:{})};}
+export function sameInputs(a:Record<string,string|null>,b:Record<string,string|null>){return JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());}
+// A review that happened here and sent the step back: changes requested on its current version, or an open blocking note.
+// A mark never hides it. The step keeps its own state and holds back what waits on it, as at any other step, until a new version or a resolved note settles it.
+export function sentBack(line:Line,id:string){
+ const v=line.versions.find(v=>v.id===line.current[id]),latest=new Map<string,Decision>();for(const d of line.decisions)if(v&&d.version_id===v.id&&d.hash===v.hash)for(const scope of d.scopes)latest.set(scope,d);
+ return line.notes.some(n=>n.node_id===id&&n.blocking&&!n.resolved_at)||[...latest.values()].some(d=>d.decision==='changes_requested');
+}
+// A marked step reports "skipped" unless it is genuinely approved or was sent back here. Its reasons and approved criteria stay its own, so a real approval there follows the normal rules.
+export function statusFor(line:Line,id:string,available:Availability,seen=new Set<string>()):{state:string;reasons:string[];approved_scopes:string[]}{
+ const own=ownStatus(line,id,available,seen);return own.state!=='approved'&&activeSkip(line,id)&&!sentBack(line,id)?{...own,state:'skipped'}:own;
+}
+const orMark=(title:string)=>'Approve '+title+' here or mark it as not reviewed here';
+function ownStatus(line:Line,id:string,available:Availability,seen:Set<string>):{state:string;reasons:string[];approved_scopes:string[]}{
+ if(seen.has(id))throw new RuleError(422,'Production steps contain a dependency cycle');seen=new Set([...seen,id]);const node=nodeFor(line,id);const current=line.current[id];const reasons:string[]=[];
+ if(node.role==='final'&&!line.shots.length)reasons.push('Add the exact shot list before final review');
+ // A prerequisite is satisfied when it is approved or marked as not reviewed here. A mark stands on its own.
+ for(const dep of node.depends_on){if(!['approved','skipped'].includes(statusFor(line,dep,available,seen).state))reasons.push('Approve '+nodeFor(line,dep).title);}
+ // Once any early step is marked, the final waits until every early step is approved here or marked, so its release record names each step that was not reviewed here.
+ // Without a mark this adds nothing: an approved animatic already means the steps before it are approved.
+ if(node.role==='final'){const early=nodes(line).filter(n=>SKIPPABLE_ROLES.includes(n.role));if(early.some(n=>activeSkip(line,n.id)))for(const n of early)if(!node.depends_on.includes(n.id)&&!['approved','skipped'].includes(statusFor(line,n.id,available,seen).state))reasons.push(orMark(n.title));}
+ if(!current)return {state:reasons.length?'locked':'ready',reasons,approved_scopes:[]};
+ const v=versionFor(line,current);if(!available[v.asset_id])return {state:'upload_needed',reasons:['The complete original file has not been verified in private storage',...reasons],approved_scopes:[]};
+ if(!sameInputs(v.input_versions,dependencies(line,node)))reasons.push('Upstream inputs changed; create a version against the current inputs');
+ const open=line.notes.filter(n=>n.node_id===id&&n.blocking&&!n.resolved_at);if(open.length)reasons.push(`${open.length} unresolved blocking note${open.length===1?'':'s'}`);
+ if(node.role==='final')reasons.push(...finalCutReasons(line,v,available));
+ // On the final the latest decision on this exact export stands for each criterion. An approval counts only under the marks it was made with;
+ // a request for changes counts whatever marks were in place then or since, so adding or withdrawing a mark never sets it aside.
+ const binding=node.role==='final'?finalBinding(line,v.id):null;
+ const latest=new Map<string,Decision>();for(const d of line.decisions.filter(d=>d.version_id===v.id&&d.hash===v.hash&&(node.role!=='final'||(sameFinalExport(d.final_binding,binding)&&(d.decision==='changes_requested'||(d.watched_entire===true&&d.heard_audio===true))))))for(const scope of d.scopes)latest.set(scope,d);
+ const approved=node.scopes.filter(s=>{const d=latest.get(s);return d?.decision==='approved'&&(node.role!=='final'||sameFinalBinding(d.final_binding,binding));});const rejected=node.scopes.some(s=>latest.get(s)?.decision==='changes_requested');
+ return {state:reasons.length?'blocked':rejected?'changes_requested':approved.length===node.scopes.length?'approved':'review',reasons,approved_scopes:approved};
+}
+// What marking a step as not reviewed here, or withdrawing its mark, would change, found by trying it on a copy of the line.
+// The page says this before the owner confirms: what opens, what still waits, what waits again, which current versions will need a new version, and whether the final review or its private release ends.
+export function skipPreview(line:Line,nodeId:string,available:Availability){
+ const mark=activeSkip(line,nodeId),title=nodeFor(line,nodeId).title,mine=(r:string)=>r==='Approve '+title||r===orMark(title),waiting=(s:{reasons:string[]})=>s.reasons.some(r=>r.startsWith('Approve '));
+ const after:Line={...line,skips:mark?line.skips!.map(s=>s===mark?{...s,withdrawn_at:'preview'}:s):[...(line.skips||[]),{id:'preview',node_id:nodeId,reason:'',created_by:'',created_at:'',withdrawn_at:null}]};
+ const opens:string[]=[],held:string[]=[],waits:string[]=[],renew:string[]=[];
+ for(const n of nodes(line)){
+  if(n.id===nodeId)continue;const was=statusFor(line,n.id,available),now=statusFor(after,n.id,available),v=line.versions.find(v=>v.id===line.current[n.id]),on=n.depends_on.includes(nodeId);
+  if(on&&v&&!sameInputs(v.input_versions,dependencies(after,n))&&(!mark||sameInputs(v.input_versions,dependencies(line,n))))renew.push(n.title+' v'+v.number);
+  else if(mark){if(now.state!=='skipped'&&now.reasons.some(mine)&&!was.reasons.some(mine))waits.push(n.title);}
+  else if(was.state!=='skipped'&&was.reasons.some(mine)){if(!waiting(now))opens.push(n.title);else if(on)held.push(n.title);}
+ }
+ const was=statusFor(line,'final',available),now=statusFor(after,'final',available);
+ return {withdraw:!!mark,opens,held,waits,renew,ends_final_review:was.approved_scopes.some(s=>!now.approved_scopes.includes(s)),ends_release:(line.final_cuts?.releases||[]).some(r=>!releaseReasons(line,r,was).length&&releaseReasons(after,r,now).length>0)};
+}
+// What a step takes, in the words its refusal uses. The session tool says the same of a file it will not offer. A script written as Markdown is taken
+// and shown as plain text. The end card is reviewed as a still.
+export function mediaTaken(role:Role):string{return role==='script'?'a .txt, .md or .pdf document':['reference','endcard'].includes(role)?'a .png, .jpg or .webp image':['voice','music'].includes(role)?'a .mp3, .m4a, .wav or .ogg sound file':'a .mp4, .webm or .mov video';}
+export function validateMedia(role:Role,mime:string){const ok=role==='script'?['text/plain','text/markdown','application/pdf'].includes(mime):['reference','endcard'].includes(role)?/^image\/(png|jpeg|webp)$/.test(mime):['voice','music'].includes(role)?/^audio\/(mpeg|mp4|wav|ogg|webm)$/.test(mime):/^video\/(mp4|webm|quicktime)$/.test(mime);if(!ok)throw new RuleError(422,'The correct file for this step is '+mediaTaken(role)+'.'+(role==='endcard'?' The end card is reviewed as a still.':''));}
+export function checkApproval(line:Line,version:Version,scopes:string[],available:Availability,attestation:{watched_entire?:boolean;heard_audio?:boolean}){
+ if(line.current[version.node_id]!==version.id)throw new RuleError(409,'This version has been replaced. Review the current version.');
+ const node=nodeFor(line,version.node_id);if(!scopes.length||scopes.some(s=>!node.scopes.includes(s)))throw new RuleError(400,'Choose valid review criteria');
+ const status=statusFor(line,node.id,available);if(status.reasons.length)throw new RuleError(422,status.reasons.join('. '));
+ if(!available[version.asset_id])throw new RuleError(422,'Upload and verify the complete asset first');
+ if(/^(video|audio)\//.test(version.mime)&&attestation.watched_entire!==true)throw new RuleError(422,'Confirm that you reviewed the entire exact version');
+ const requiresSound=/^audio\//.test(version.mime)||node.role==='clip'||node.role==='final'||(line.speech_required&&/^video\//.test(version.mime));
+ if(requiresSound&&attestation.heard_audio!==true)throw new RuleError(422,'Confirm that you heard and checked the sound');
+}
+export function validateNote(v:Version,b:{start_ms?:unknown;end_ms?:unknown;x?:unknown;y?:unknown}){
+ const num=(x:unknown)=>x===undefined||x===null||x===''?null:Number(x);const start=num(b.start_ms),end=num(b.end_ms),x=num(b.x),y=num(b.y);
+ if(start!==null&&(!Number.isSafeInteger(start)||start<0||v.duration_ms===null||start>v.duration_ms))throw new RuleError(400,'Use a time within the saved media duration');
+ if(end!==null&&(start===null||!Number.isSafeInteger(end)||end<start||v.duration_ms===null||end>v.duration_ms))throw new RuleError(400,'Use a valid time range');
+ if((x===null)!==(y===null)||(x!==null&&(y===null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>1||y<0||y>1)))throw new RuleError(400,'Image pins must be inside the image');
+ if(x!==null&&!v.mime.startsWith('image/'))throw new RuleError(400,'Pins are available on images');
+ if(start!==null&&!/^(video|audio)\//.test(v.mime))throw new RuleError(400,'Timecodes are available on video and audio');
+ return {start_ms:start,end_ms:end,x,y};
+}

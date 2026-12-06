@@ -1,0 +1,67 @@
+/* The three panels release 20 adds to Tools: Standing rules, Lessons and the Spend guard card. The look comes from glass.css; these rules place the few
+   things only the panels have. Every rule sits under .lg-pn, and each colour names its glass token first and a plain value second. */
+.line-app.line-refined.lg .lg-pn{display:grid;gap:12px;min-width:0}
+.line-app.line-refined.lg .lg-pn .lg-rv-quiet,.line-app.line-refined.lg .lg-pn .lg-rv-care{margin:0}
+.line-app.line-refined.lg .lg-pn .lg-rv-care{display:flex;align-items:flex-start;gap:8px}.line-app.line-refined.lg .lg-pn .lg-rv-care>.lg-icon{flex:none;width:16px;height:16px;margin-top:1px}
+.line-app.line-refined.lg .lg-pn .lg-card-k{margin:0;font-size:15px;font-weight:650;color:var(--lg-ink,#fff)}
+.line-app.line-refined.lg .lg-pn-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+.line-app.line-refined.lg .lg-pn-actions .lg-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+/* A tick and its words: the place a thumb can press is a full 44px. */
+.line-app.line-refined.lg .lg-pn-tick{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:0 10px;min-height:44px;padding:6px 8px;border-radius:5px;font-size:15px;font-weight:500;line-height:1.35;color:var(--lg-ink,#fff);cursor:pointer}
+.line-app.line-refined.lg .lg-pn-tick:hover{background:var(--lg-card-2,rgba(255,255,255,.06))}
+.line-app.line-refined.lg .lg-pn-tick input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#fff;cursor:inherit}
+.line-app.line-refined.lg .lg-pn-tick input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.line-app.line-refined.lg .lg-pn-tick:has(input:disabled){cursor:default;color:var(--lg-ink-3,#a8b2be)}
+.line-app.line-refined.lg .lg-pn-tick span{overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.lg .lg-pn :is(input[type=text],input:not([type]),select,textarea){width:100%;margin:0;padding:0 12px;border:0;border-radius:5px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34);color:var(--lg-ink,#fff);font-size:16px}
+.line-app.line-refined.lg .lg-pn :is(input[type=text],input:not([type]),select){height:44px}.line-app.line-refined.lg .lg-pn textarea{padding:10px 12px;line-height:1.45;resize:vertical}
+.line-app.line-refined.lg .lg-pn :is(input,select,textarea):focus-visible{outline:2px solid #fff;outline-offset:2px}
+.line-app.line-refined.lg .lg-pn label:not(.lg-pn-tick){display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--lg-ink-2,#d2d9e1)}
+
+/* Standing rules: one row per rule, the sentence that is always there, then what the save would change. */
+.line-app.line-refined.lg .lg-pn-form{display:grid;gap:12px;margin:0}
+.line-app.line-refined.lg .lg-pn-rows{display:grid;gap:2px}
+.line-app.line-refined.lg .lg-pn-row{display:grid;gap:4px;padding:4px 0;border-top:1px solid var(--lg-hair,rgba(255,255,255,.12))}.line-app.line-refined.lg .lg-pn-row:first-child{border-top:0}
+.line-app.line-refined.lg .lg-pn-row>.lg-rv-quiet{padding:0 8px 6px 40px}
+.line-app.line-refined.lg .lg-pn-rowk{margin:0;padding:10px 8px 0;font-size:15px;font-weight:500;color:var(--lg-ink,#fff)}
+.line-app.line-refined.lg .lg-pn-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 8px 8px 40px}
+.line-app.line-refined.lg .lg-pn-choices{display:flex;flex-wrap:wrap;gap:2px 6px;padding:0 0 4px 32px}
+.line-app.line-refined.lg .lg-pn-include{display:grid;gap:2px;margin-top:6px}.line-app.line-refined.lg .lg-pn-row>.lg-pn-include{padding-left:32px}
+.line-app.line-refined.lg .lg-pn-always{padding:10px 12px;border-radius:var(--lg-r-field,5px);box-shadow:inset 0 0 0 1px var(--lg-hair,rgba(255,255,255,.12))}
+.line-app.line-refined.lg .lg-pn-preview{display:grid;gap:8px;padding:12px;border-radius:var(--lg-r-field,5px);background:var(--lg-card-2,rgba(255,255,255,.06))}
+.line-app.line-refined.lg .lg-pn-sentences{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:var(--lg-ink,#fff)}
+.line-app.line-refined.lg .lg-pn-sentences li{margin:0;overflow-wrap:anywhere}.line-app.line-refined.lg .lg-pn-sentences b{font-weight:650}
+.line-app.line-refined.lg .lg-pn-warn{display:block;margin-top:4px;color:var(--lg-care,#f8dca3)}
+
+/* Lessons: his words first and whole, then the line sessions are sent, then where it reaches and where it came from. */
+.line-app.line-refined.lg .lg-pn-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.line-app.line-refined.lg .lg-pn-lesson{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;margin:0;padding:12px;border-radius:var(--lg-r-field,5px);background:var(--lg-card,rgba(255,255,255,.05))}
+.line-app.line-refined.lg .lg-pn-n{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--lg-line,rgba(255,255,255,.3));font-size:13px;font-weight:650;color:var(--lg-ink,#fff)}
+.line-app.line-refined.lg .lg-pn-body{display:grid;gap:6px;min-width:0}
+.line-app.line-refined.lg .lg-pn-words{margin:0;font-size:15px;line-height:1.45;color:var(--lg-ink,#fff);overflow-wrap:anywhere;unicode-bidi:isolate;white-space:pre-wrap}
+.line-app.line-refined.lg .lg-pn-rule{margin:0;font-size:14px;line-height:1.45;color:var(--lg-ink-2,#d2d9e1);overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.lg .lg-pn-k{font-size:13px;color:var(--lg-ink-3,#a8b2be)}
+.line-app.line-refined.lg .lg-pn-meta{margin:0;font-size:13px;line-height:1.4;color:var(--lg-ink-3,#a8b2be);overflow-wrap:anywhere}
+.line-app.line-refined.lg .lg-pn-shorten{display:grid;gap:8px;margin:2px 0}
+.line-app.line-refined.lg .lg-pn-lesson.is-retired{background:transparent;box-shadow:inset 0 0 0 1px var(--lg-hair,rgba(255,255,255,.12))}.line-app.line-refined.lg .lg-pn-lesson.is-retired .lg-pn-words{color:var(--lg-ink-2,#d2d9e1)}
+.line-app.line-refined.lg .lg-pn-add{display:grid;gap:10px;margin:0}.line-app.line-refined.lg .lg-pn-add .lg-btn{justify-self:start}
+.line-app.line-refined.lg .lg-pn-addrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:10px}
+.line-app.line-refined.lg .lg-pn-retired summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--lg-ink-2,#d2d9e1);cursor:pointer}
+.line-app.line-refined.lg .lg-pn-retired .lg-pn-list{margin-top:4px}
+
+/* The spend guard card: one word for where it stands, the sentence beside it, and the command when there is none. */
+.line-app.line-refined.lg .lg-pn-guard{margin:0}
+.line-app.line-refined.lg .lg-pn-fact{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}
+.line-app.line-refined.lg .lg-pn-word{font-size:var(--lg-t-head,17px);font-weight:650;color:var(--lg-ink,#fff)}
+.line-app.line-refined.lg .lg-pn-word:is(.is-none,.is-quiet){color:var(--lg-care,#f8dca3)}
+.line-app.line-refined.lg .lg-pn-said{flex:1 1 240px;font-size:14px;line-height:1.45;color:var(--lg-ink-2,#d2d9e1)}
+.line-app.line-refined.lg .lg-pn-install{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--lg-hair,rgba(255,255,255,.12))}
+.line-app.line-refined.lg .lg-pn-code{display:block;padding:10px 12px;border-radius:4px;background:rgba(0,0,0,.36);font-size:13px;line-height:1.5;color:var(--lg-ink,#fff);overflow-wrap:anywhere;user-select:all}
+@media(max-width:850px){
+  /* A phone: one column, and nothing beside a field. */
+  .line-app.line-refined.lg .lg-pn-fields,.line-app.line-refined.lg .lg-pn-addrow{grid-template-columns:minmax(0,1fr)}
+  .line-app.line-refined.lg .lg-pn-fields,.line-app.line-refined.lg .lg-pn-choices,.line-app.line-refined.lg .lg-pn-row>.lg-pn-include{padding-left:8px}
+  .line-app.line-refined.lg .lg-pn-row>.lg-rv-quiet{padding-left:8px}
+  .line-app.line-refined.lg .lg-pn-actions .lg-btn{flex:1 1 100%}
+  .line-app.line-refined.lg .lg-pn-lesson{grid-template-columns:minmax(0,1fr);gap:8px}
+}

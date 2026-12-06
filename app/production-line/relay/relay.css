@@ -1,0 +1,50 @@
+/* Relay window. The look comes from glass.css; these rules place the few things only this page has. Every rule sits under .relay-page.
+   Each colour names its glass token first and a plain value second, so the page stays readable where glass.css has not arrived. */
+/* The page behind the app is the glass system's own near black while this window is open. */
+html:has(.relay-page),body:has(.relay-page){background:#070c15}
+.line-app.line-refined.relay-page .lg-switch .lg-icon{width:16px;height:16px}
+.line-app.line-refined.relay-page .lg-hand{display:flex;flex-direction:column;gap:12px;padding-bottom:24px}
+.line-app.line-refined.relay-page .lg-pagehead{padding-bottom:8px}
+.line-app.line-refined.relay-page .relay-id{margin-top:10px;color:var(--lg-ink-3,#a8b2be)}
+.line-app.line-refined.relay-page .lg-folder{margin-bottom:0}
+.line-app.line-refined.relay-page .relay-folder.is-over{box-shadow:inset 0 0 0 1.5px var(--lg-you,#fff)}
+/* The folder card gives its small button a matte fill. The one white button on the screen keeps its own. */
+.line-app.line-refined.relay-page .lg-folder .lg-btn--primary{--lg-bg:linear-gradient(#fff,#e7ebee);--lg-bg-h:#fff;--lg-sh:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.4),0 10px 22px -10px rgba(0,0,0,.6)}
+.line-app.line-refined.relay-page .lg-folder-p.relay-words{font-family:var(--lg-font,Inter,Arial,sans-serif);font-size:var(--lg-t-body,15px);font-weight:600}
+.line-app.line-refined.relay-page .lg-folder-s{white-space:normal}
+.line-app.line-refined.relay-page .lg-card-foot{margin-top:12px}
+.line-app.line-refined.relay-page .relay-note{margin:0;padding:0 4px;font-size:var(--lg-t-sub,13px);line-height:1.4;color:var(--lg-care,#f8dca3);overflow-wrap:anywhere}
+.line-app.line-refined.relay-page .relay-fact{margin:0;font-size:var(--lg-t-head,17px);font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}
+.line-app.line-refined.relay-page .relay-dim{font-size:var(--lg-t-sub,13px);font-weight:400;color:var(--lg-ink-2,#d2d9e1)}
+.line-app.line-refined.relay-page p.relay-dim{margin:4px 0 0}
+.line-app.line-refined.relay-page .lg-card .lg-empty{padding:4px 0 2px}
+/* One row per thing carried. The words a session wrote wrap wherever they must and are never cut. */
+.line-app.line-refined.relay-page .relay-rows{list-style:none;margin:0;padding:0}
+.line-app.line-refined.relay-page .relay-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start;margin:0;padding:12px 0;border-top:1px solid var(--lg-hair,rgba(255,255,255,.12))}
+.line-app.line-refined.relay-page .relay-row:first-child{border-top:0;padding-top:2px}
+.line-app.line-refined.relay-page .relay-row-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.line-app.line-refined.relay-page .relay-row-title{font-size:var(--lg-t-body,15px);font-weight:600;line-height:1.3;overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.relay-page .relay-row-detail{font-size:var(--lg-t-sub,13px);line-height:1.4;color:var(--lg-ink-2,#d2d9e1);overflow-wrap:anywhere;unicode-bidi:isolate}
+.line-app.line-refined.relay-page .relay-row-side{display:flex;flex-direction:column;align-items:flex-end;gap:0;font-size:var(--lg-t-sub,13px);color:var(--lg-ink-2,#d2d9e1);white-space:nowrap}
+.line-app.line-refined.relay-page .relay-row-when{display:inline-flex;align-items:center;gap:10px}
+.line-app.line-refined.relay-page .relay-row-side .lg-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.line-app.line-refined.relay-page .relay-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:4px 0 0;padding:0 4px}
+.line-app.line-refined.relay-page .relay-foot .lg-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.line-app.line-refined.relay-page .relay-bar{flex-wrap:wrap;row-gap:12px}
+.line-app.line-refined.relay-page .relay-bar .lg-bar-line{flex:1 1 auto;white-space:normal}
+.line-app.line-refined.relay-page .relay-unavailable{margin-top:12vh;text-align:center}
+.line-app.line-refined.relay-page .relay-unavailable p{margin-top:14px}
+@media (max-width:850px){
+  /* The one white button has a long name: on a phone it takes a row of its own under the words. */
+  .line-app.line-refined.relay-page .lg-folder{grid-template-columns:auto minmax(0,1fr)}
+  .line-app.line-refined.relay-page .lg-folder .lg-btn--primary{grid-column:1/-1;grid-row:auto;width:100%;margin-top:10px}
+  .line-app.line-refined.relay-page .relay-bar{padding:14px 12px 12px}
+  .line-app.line-refined.relay-page .relay-bar .lg-bar-line{text-align:center}
+  .line-app.line-refined.relay-page .relay-bar .lg-btn{width:100%}
+  .line-app.line-refined.relay-page .relay-row{grid-template-columns:minmax(0,1fr)}
+  .line-app.line-refined.relay-page .relay-row-side{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+}
+
+.line-app.line-refined.relay-page .relay-projects{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.line-app.line-refined.relay-page .relay-projects .relay-id{overflow-wrap:anywhere;white-space:normal}
+.line-app.line-refined.relay-page .lg-card>button{min-height:44px;margin:8px 12px 0 0}
