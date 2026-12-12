@@ -90,6 +90,15 @@ The spend guard is optional. You install it yourself, from your own terminal, in
 node scripts/production-line/install-guard.mjs --session ~/productions/demo --project demo --mode watch
 ```
 
+#### The producer skill
+
+[`skills/tsdpl-producer`](skills/tsdpl-producer/SKILL.md) teaches a Claude Code session how to work the line one step at a time, when it may spend, and how to prompt each model. Copy it into your skills folder:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/tsdpl-producer ~/.claude/skills/
+```
+
 ## Self-hosting on Vercel
 
 1. Fork this repo and import it in Vercel.
